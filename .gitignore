@@ -1,0 +1,32 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+
+# Node / Vite
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Local data (rebuilt from schema.sql + seed.py)
+data/local/
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+
+# Editors / OS
+.vscode/
+.idea/
+.claude/settings.local.json
+.DS_Store
+Thumbs.db
+*.log

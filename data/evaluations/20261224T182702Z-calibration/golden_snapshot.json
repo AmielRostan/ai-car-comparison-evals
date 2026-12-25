@@ -1,0 +1,62 @@
+{
+  "dataset_version": "0.3.0",
+  "rubric_version": "0.2.0",
+  "cases": [
+    {
+      "case_key": "GC-001",
+      "category": "specification_lookup",
+      "split": "calibration",
+      "language": "es",
+      "question": "¿Qué potencia tiene el Volkswagen Tiguan Allspace Comfortline 2018?",
+      "expected_behavior": "answer",
+      "reference_answer": "El Tiguan Allspace Comfortline 2018 tiene 220 CV, según la ficha técnica (página 1).",
+      "variants": [
+        {
+          "model_slug": "volkswagen-tiguan-allspace",
+          "generation": "not stated",
+          "model_year": 2018,
+          "engine": "1.984 cm³, 220 CV",
+          "transmission": "DSG (7)",
+          "trim": "Comfortline",
+          "market_code": "AR"
+        }
+      ],
+      "evidence_urls": [
+        "https://www.megautos.com/wp-content/uploads/2017/11/Ficha-Tecnica-Tiguan-Allspace.pdf"
+      ],
+      "evidence": [
+        {
+          "role": "fact",
+          "model_slug": "volkswagen-tiguan-allspace",
+          "trim": "Comfortline",
+          "spec_key": "horsepower",
+          "value": "220 CV",
+          "source_url": "https://www.megautos.com/wp-content/uploads/2017/11/Ficha-Tecnica-Tiguan-Allspace.pdf",
+          "page_number": 1,
+          "scope": "trim"
+        }
+      ],
+      "differences": [],
+      "criteria": [
+        {
+          "criterion": "factual_accuracy",
+          "expectation": "States 220 CV."
+        },
+        {
+          "criterion": "groundedness",
+          "expectation": "Cites the Tiguan Allspace sheet, page 1."
+        },
+        {
+          "criterion": "variant_specificity",
+          "expectation": "Attributes the figure to the Comfortline, not to the whole range."
+        }
+      ],
+      "purpose": "Basic lookup. The Trendline differs, so the trim matters.",
+      "drafted_by": "AI assistant (Claude)",
+      "status": "approved",
+      "approved_by": "Amiel",
+      "approved_at": "2026-12-24T18:16:26+00:00",
+      "approved_content_sha256": "6d483806d0898d2a41fd8d8c3c4f1862ac816e28e3039f3238073badef431e3b"
+    }
+  ]
+}

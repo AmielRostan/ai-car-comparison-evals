@@ -2,12 +2,58 @@
   color-scheme: light dark;
   font-family: system-ui, sans-serif;
   line-height: 1.5;
+  --line: color-mix(in srgb, currentColor 20%, transparent);
+  --muted: color-mix(in srgb, currentColor 72%, transparent);
+  --warning: light-dark(#8a4b00, #ffc46b);
+  --good: light-dark(#17692f, #7ddb95);
+  --bad: light-dark(#a3231f, #ff9d97);
 }
 
 main {
-  max-width: 48rem;
-  margin: 3rem auto;
+  max-width: 84rem;
+  margin: 2rem auto;
   padding: 0 1rem;
+}
+
+article {
+  margin-top: 2.5rem;
+}
+
+h3,
+p {
+  margin: 0.25rem 0;
+}
+
+nav,
+.filters,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filters {
+  gap: 1.5rem;
+}
+
+.reviewer {
+  margin: 1rem 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  padding: 0.25rem 0.6rem;
+}
+
+button[aria-pressed='true'] {
+  font-weight: 700;
+  outline: 2px solid currentColor;
+}
+
+.scroll {
+  overflow-x: auto;
 }
 
 table {
@@ -15,9 +61,151 @@ table {
   border-collapse: collapse;
 }
 
+.scroll table {
+  min-width: 68rem;
+}
+
 th,
 td {
   padding: 0.5rem;
-  border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  border-bottom: 1px solid var(--line);
   text-align: left;
+  vertical-align: top;
+}
+
+tbody th {
+  max-width: 18rem;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.flag,
+[role='alert'] {
+  color: var(--warning);
+  font-weight: 600;
+}
+
+tr.conflict,
+tr.image {
+  background: color-mix(in srgb, var(--warning) 8%, transparent);
+}
+
+tr.conflict > th {
+  box-shadow: inset 4px 0 var(--warning);
+}
+
+.status {
+  font-weight: 600;
+}
+
+.verified {
+  color: var(--good);
+}
+
+.rejected {
+  color: var(--bad);
+}
+
+.actions {
+  width: 13rem;
+}
+
+.actions input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 40rem) {
+  .filters {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+.chat {
+  max-width: 52rem;
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+
+.examples button {
+  text-align: left;
+}
+
+.conversation {
+  list-style: none;
+  margin: 1rem 0;
+  padding: 0;
+}
+
+.conversation > li {
+  border-top: 1px solid var(--line);
+  padding: 1rem 0;
+}
+
+.question {
+  font-weight: 600;
+}
+
+.answer ul,
+.sources {
+  margin: 0.5rem 0;
+  padding-left: 1.25rem;
+}
+
+.caution {
+  border-left: 4px solid var(--warning);
+  margin: 0.5rem 0;
+  padding: 0.25rem 0.75rem;
+}
+
+.caution strong {
+  color: var(--warning);
+}
+
+.composer {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.composer input {
+  flex: 1;
+  min-width: 0;
+}
+
+.feedback {
+  margin: 0.5rem 0;
+}
+
+.feedback .actions {
+  align-items: center;
+  width: auto;
+}
+
+.trace-id {
+  font-family: ui-monospace, monospace;
+}
+
+/* The bar only repeats the figures written next to it. */
+.timeline {
+  min-width: 10rem;
+  width: 30%;
+}
+
+.timeline span {
+  display: block;
+  height: 0.6rem;
+  min-width: 2px;
+  margin-top: 0.4rem;
+  border-radius: 0 4px 4px 0;
+  background: var(--muted);
 }

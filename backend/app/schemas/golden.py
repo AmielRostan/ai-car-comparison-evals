@@ -4,6 +4,24 @@ from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+Category = Literal[
+    "specification_lookup",
+    "variant_comparison",
+    "multi_fact",
+    "missing_evidence",
+    "contradictory_sources",
+    "wrong_variant_trap",
+]
+# The criteria of docs/evaluation-rubric.md.
+Criterion = Literal[
+    "factual_accuracy",
+    "groundedness",
+    "variant_specificity",
+    "fact_opinion_separation",
+    "uncertainty_handling",
+    "completeness",
+]
+
 
 class StrictModel(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -16,13 +34,49 @@ class VariantReference(StrictModel):
     generation: str = Field(min_length=1)
     model_year: int
     engine: str = Field(min_length=1)
+    transmission: str = Field(min_length=1)
     trim: str = Field(min_length=1)
     market_code: Literal["AR"]
 
 
+class EvidenceReference(StrictModel):
+    """One database claim, identified by content because row ids are not portable."""
+
+    role: Literal["fact", "disputed", "missing"]
+    model_slug: str = Field(min_length=1)
+    trim: str = Field(min_length=1)
+    spec_key: str = Field(min_length=1)
+    value: str | None = None  # normalized, as shown on the review screen
+    source_url: str = Field(min_length=1)
+    page_number: int | None = Field(default=None, gt=0)
+    # 'model' = the source gives the value for the model without naming a trim.
+    scope: Literal["trim", "model"] = "trim"
+
+    @model_validator(mode="after")
+    def only_gaps_lack_a_value(self) -> Self:
+        located = self.value is not None and self.page_number is not None
+        empty = self.value is None and self.page_number is None
+        if not (empty if self.role == "missing" else located):
+            raise ValueError("facts and disputed claims need a value and page; gaps have neither")
+        return self
+
+
+class Difference(StrictModel):
+    """A subtraction used in the reference answer, so its result can be checked."""
+
+    minuend: float
+    subtrahend: float
+    result: float
+
+
+class CaseCriterion(StrictModel):
+    criterion: Criterion
+    expectation: str = Field(min_length=1)
+
+
 class GoldenCase(StrictModel):
     case_key: str = Field(min_length=1)
-    category: str = Field(min_length=1)
+    category: Category
     split: Literal["calibration", "test"]
     language: str = Field(min_length=2)
     question: str = Field(min_length=1)
@@ -30,9 +84,15 @@ class GoldenCase(StrictModel):
     reference_answer: str | None = None
     variants: list[VariantReference] = []
     evidence_urls: list[str] = []
+    evidence: list[EvidenceReference] = []
+    differences: list[Difference] = []
+    criteria: list[CaseCriterion] = []
+    purpose: str | None = None  # what the case tests, for the reviewer
+    drafted_by: str | None = None
     status: Literal["draft", "approved", "retired"] = "draft"
     approved_by: str | None = None
     approved_at: str | None = None
+    approved_content_sha256: str | None = None  # shows whether the case was edited afterwards
 
     @model_validator(mode="after")
     def approved_cases_are_complete(self) -> Self:

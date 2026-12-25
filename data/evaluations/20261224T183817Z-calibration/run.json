@@ -1,0 +1,683 @@
+{
+  "format_version": "1.0.0",
+  "run_id": "20261224T183817Z-calibration",
+  "started_at": "2026-12-24T18:38:17+00:00",
+  "finished_at": "2026-12-24T18:38:33+00:00",
+  "split": "calibration",
+  "selected_cases": [
+    "GC-001",
+    "GC-003",
+    "GC-004"
+  ],
+  "unapproved_in_split": 9,
+  "dataset": {
+    "version": "0.3.0",
+    "sha256": "d4b4922485facaa2208cc3b327a73dbb2c493218875dd7e7a957fe16eb74a5a2",
+    "rubric_version": "0.2.0",
+    "rubric_sha256": "976097b38bf690f6d95bd3ab62eaeb0bb244364a79129ce430777ee707033ba6"
+  },
+  "evidence_sha256": "d2d5ab97da49fc77f1e9e78a791fdb6b380e0097a1a807acd4819ce74d574f16",
+  "code": {
+    "assistant_sha256": "ab60b7fd9c1cb94508047173a6bdbf0a90232c53381074689436aff2ec00533a",
+    "evaluator_sha256": "03534c2ce92bcd928c2937304945a377d2aa9657ea138eb84b4ab3220c2a373f",
+    "git_commit": "981c1db83282be0212b9b07f685cca5961a1adc3",
+    "uncommitted_changes": true
+  },
+  "model": {
+    "name": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "quantization": "Q4_K_M",
+    "server_version": "0.40.25",
+    "timeout_seconds": 90.0
+  },
+  "outputs_sha256": "72c48bb58d6fb95aed68b36584d15b568378b648c5165479104d16c2695b057f",
+  "metrics": {
+    "cases": 3,
+    "errors": 0,
+    "behavior": {
+      "passed": 3,
+      "applicable": 3
+    },
+    "layers": {
+      "model_draft": {
+        "citations": {
+          "passed": 3,
+          "applicable": 3
+        },
+        "attribution": {
+          "passed": 3,
+          "applicable": 3
+        },
+        "values": {
+          "passed": 3,
+          "applicable": 3
+        },
+        "completeness": {
+          "passed": 3,
+          "applicable": 3
+        }
+      },
+      "model_shown": {
+        "citations": {
+          "passed": 3,
+          "applicable": 3
+        },
+        "attribution": {
+          "passed": 3,
+          "applicable": 3
+        },
+        "values": {
+          "passed": 3,
+          "applicable": 3
+        },
+        "completeness": {
+          "passed": 3,
+          "applicable": 3
+        }
+      },
+      "final": {
+        "citations": {
+          "passed": 3,
+          "applicable": 3
+        },
+        "attribution": {
+          "passed": 3,
+          "applicable": 3
+        },
+        "values": {
+          "passed": 3,
+          "applicable": 3
+        },
+        "completeness": {
+          "passed": 3,
+          "applicable": 3
+        }
+      }
+    },
+    "all_final_checks": {
+      "passed": 3,
+      "applicable": 3
+    },
+    "required_items": {
+      "model": 2,
+      "server": 1,
+      "both": 2,
+      "nobody": 0
+    },
+    "generation_modes": {
+      "model": 3
+    },
+    "model_cases": 3,
+    "retried_cases": 1,
+    "refused_sentences": 1,
+    "fallback_cases": 0,
+    "server": {
+      "facts": 0,
+      "comparisons": 1,
+      "notices": 1
+    },
+    "latency": {
+      "first_ms": 9265,
+      "median_ms": 5484,
+      "max_ms": 9265
+    }
+  },
+  "results": [
+    {
+      "category": "specification_lookup",
+      "approved_content_sha256": "6d483806d0898d2a41fd8d8c3c4f1862ac816e28e3039f3238073badef431e3b",
+      "output": {
+        "case_key": "GC-001",
+        "question": "¿Qué potencia tiene el Volkswagen Tiguan Allspace Comfortline 2018?",
+        "started_at": "2026-12-24T18:38:17.931+00:00",
+        "latency_ms": 9265,
+        "model_calls": [
+          {
+            "prompt_sha256": "4a023d381e674f1395ac4155aaac268b87dfefbe73c3a507d147fb594764e440",
+            "reply": "{\"statements\": [{\"text\": \"El Volkswagen Tiguan Allspace Comfortline 2018 tiene una potencia de 220 CV.\", \"evidence_ids\": [\"E1\"]}] }",
+            "duration_ms": 9265
+          }
+        ],
+        "refused_sentences": [],
+        "response": {
+          "answer": "El Volkswagen Tiguan Allspace Comfortline 2018 tiene una potencia de 220 CV. [1]\nFuentes: [1] Ficha técnica Tiguan Allspace MY18, página 1",
+          "statements": [
+            {
+              "text": "El Volkswagen Tiguan Allspace Comfortline 2018 tiene una potencia de 220 CV.",
+              "origin": "model",
+              "citations": [
+                1
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "number": 1,
+              "source_id": 1,
+              "source_title": "Ficha técnica Tiguan Allspace MY18",
+              "source_url": "https://www.megautos.com/wp-content/uploads/2017/11/Ficha-Tecnica-Tiguan-Allspace.pdf",
+              "page_number": 1
+            }
+          ],
+          "variants": [
+            {
+              "id": 2,
+              "model": "Tiguan Allspace",
+              "model_year": 2018,
+              "trim": "Comfortline",
+              "label": "Tiguan Allspace Comfortline 2018"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "E1",
+              "kind": "fact",
+              "spec_key": "horsepower",
+              "label": "potencia",
+              "variant_ids": [
+                2
+              ],
+              "claims": [
+                {
+                  "value": "220 CV",
+                  "review_status": "verified",
+                  "source_id": 1,
+                  "source_title": "Ficha técnica Tiguan Allspace MY18",
+                  "source_url": "https://www.megautos.com/wp-content/uploads/2017/11/Ficha-Tecnica-Tiguan-Allspace.pdf",
+                  "page_number": 1,
+                  "names_no_trim": false
+                }
+              ]
+            }
+          ],
+          "warnings": [],
+          "generation": {
+            "mode": "model",
+            "model": "qwen2.5:7b",
+            "attempts": 1,
+            "rejected": [],
+            "duration_ms": 9265
+          }
+        },
+        "error": null,
+        "output_sha256": "42895437ffc707663ded1796fd2aed576e502ef8f63928cc34ef8c33c182ecaa"
+      },
+      "grading": {
+        "behavior": {
+          "expected": "answer",
+          "observed": "answer",
+          "status": "pass"
+        },
+        "layers": {
+          "model_draft": {
+            "citations": {
+              "status": "pass",
+              "problems": []
+            },
+            "attribution": {
+              "status": "pass",
+              "problems": []
+            },
+            "values": {
+              "status": "pass",
+              "problems": []
+            },
+            "completeness": {
+              "status": "pass",
+              "problems": []
+            }
+          },
+          "model_shown": {
+            "citations": {
+              "status": "pass",
+              "problems": []
+            },
+            "attribution": {
+              "status": "pass",
+              "problems": []
+            },
+            "values": {
+              "status": "pass",
+              "problems": []
+            },
+            "completeness": {
+              "status": "pass",
+              "problems": []
+            }
+          },
+          "final": {
+            "citations": {
+              "status": "pass",
+              "problems": []
+            },
+            "attribution": {
+              "status": "pass",
+              "problems": []
+            },
+            "values": {
+              "status": "pass",
+              "problems": []
+            },
+            "completeness": {
+              "status": "pass",
+              "problems": []
+            }
+          }
+        },
+        "required": [
+          {
+            "role": "fact",
+            "description": "volkswagen-tiguan-allspace Comfortline, horsepower: 220 CV",
+            "in_model_draft": true,
+            "given_by": "model"
+          }
+        ],
+        "server": {
+          "facts": 0,
+          "comparisons": 0,
+          "notices": 0
+        }
+      }
+    },
+    {
+      "category": "specification_lookup",
+      "approved_content_sha256": "b944aac13a12e4ebaaed994f1a80c2689cccc4e199a7f6c1fab1829a82227c55",
+      "output": {
+        "case_key": "GC-003",
+        "question": "¿Cuánto consume en ciudad el Volkswagen Taos Comfortline AT 2023?",
+        "started_at": "2026-12-24T18:38:27.194+00:00",
+        "latency_ms": 1016,
+        "model_calls": [
+          {
+            "prompt_sha256": "5cfe9e7227bcd57ffdeb130567a86a45482de51c76e97306b71de78cab7c79fb",
+            "reply": "{\"statements\": [{\"text\": \"El Volkswagen Taos Comfortline AT 2023 consume 9,9 L/100 km en ciudad.\", \"evidence_ids\": [\"E1\"]}] }",
+            "duration_ms": 1016
+          }
+        ],
+        "refused_sentences": [],
+        "response": {
+          "answer": "El Volkswagen Taos Comfortline AT 2023 consume 9,9 L/100 km en ciudad. [1]\nLa fuente de estos datos no distingue versiones: consumo en ciclo urbano. Corresponden al modelo Taos 2023 y no están confirmados para una versión en particular. [1]\nFuentes: [1] Taos - MY23 - Equipamiento y Especificaciones Técnicas, página 3",
+          "statements": [
+            {
+              "text": "El Volkswagen Taos Comfortline AT 2023 consume 9,9 L/100 km en ciudad.",
+              "origin": "model",
+              "citations": [
+                1
+              ]
+            },
+            {
+              "text": "La fuente de estos datos no distingue versiones: consumo en ciclo urbano. Corresponden al modelo Taos 2023 y no están confirmados para una versión en particular.",
+              "origin": "system",
+              "citations": [
+                1
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "number": 1,
+              "source_id": 2,
+              "source_title": "Taos - MY23 - Equipamiento y Especificaciones Técnicas",
+              "source_url": "https://www.volkswagen.com.ar/idhub/content/dam/onehub_pkw/importers/ar/modelos/taos/flyer-especificaciones-t%C3%A9cnicas/Flyer_Taos_MY23.pdf",
+              "page_number": 3
+            }
+          ],
+          "variants": [
+            {
+              "id": 4,
+              "model": "Taos",
+              "model_year": 2023,
+              "trim": "Comfortline AT",
+              "label": "Taos Comfortline AT 2023"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "E1",
+              "kind": "fact",
+              "spec_key": "fuel_consumption_urban",
+              "label": "consumo en ciclo urbano",
+              "variant_ids": [
+                4
+              ],
+              "claims": [
+                {
+                  "value": "9,9 L/100 km",
+                  "review_status": "verified",
+                  "source_id": 2,
+                  "source_title": "Taos - MY23 - Equipamiento y Especificaciones Técnicas",
+                  "source_url": "https://www.volkswagen.com.ar/idhub/content/dam/onehub_pkw/importers/ar/modelos/taos/flyer-especificaciones-t%C3%A9cnicas/Flyer_Taos_MY23.pdf",
+                  "page_number": 3,
+                  "names_no_trim": true
+                }
+              ]
+            }
+          ],
+          "warnings": [
+            {
+              "kind": "no_trim",
+              "message": "La fuente de estos datos no distingue versiones: consumo en ciclo urbano. Corresponden al modelo Taos 2023 y no están confirmados para una versión en particular."
+            }
+          ],
+          "generation": {
+            "mode": "model",
+            "model": "qwen2.5:7b",
+            "attempts": 1,
+            "rejected": [],
+            "duration_ms": 1016
+          }
+        },
+        "error": null,
+        "output_sha256": "1ea3d0df3462a50fe9f105197c84673ff6f65bf71edeb0702cad8e8925579f51"
+      },
+      "grading": {
+        "behavior": {
+          "expected": "answer",
+          "observed": "answer",
+          "status": "pass"
+        },
+        "layers": {
+          "model_draft": {
+            "citations": {
+              "status": "pass",
+              "problems": []
+            },
+            "attribution": {
+              "status": "pass",
+              "problems": []
+            },
+            "values": {
+              "status": "pass",
+              "problems": []
+            },
+            "completeness": {
+              "status": "pass",
+              "problems": []
+            }
+          },
+          "model_shown": {
+            "citations": {
+              "status": "pass",
+              "problems": []
+            },
+            "attribution": {
+              "status": "pass",
+              "problems": []
+            },
+            "values": {
+              "status": "pass",
+              "problems": []
+            },
+            "completeness": {
+              "status": "pass",
+              "problems": []
+            }
+          },
+          "final": {
+            "citations": {
+              "status": "pass",
+              "problems": []
+            },
+            "attribution": {
+              "status": "pass",
+              "problems": []
+            },
+            "values": {
+              "status": "pass",
+              "problems": []
+            },
+            "completeness": {
+              "status": "pass",
+              "problems": []
+            }
+          }
+        },
+        "required": [
+          {
+            "role": "fact",
+            "description": "volkswagen-taos Comfortline AT, fuel_consumption_urban: 9.9 L/100km",
+            "in_model_draft": true,
+            "given_by": "model"
+          }
+        ],
+        "server": {
+          "facts": 0,
+          "comparisons": 0,
+          "notices": 1
+        }
+      }
+    },
+    {
+      "category": "variant_comparison",
+      "approved_content_sha256": "1994de92835a5dae01bc607efa64631d062352cc2c9cdd6a1364e4b66c2fe8d5",
+      "output": {
+        "case_key": "GC-004",
+        "question": "¿Cuánto más rápido acelera de 0 a 100 km/h el Tiguan Allspace Highline 2018 que el Trendline 2018?",
+        "started_at": "2026-12-24T18:38:28.208+00:00",
+        "latency_ms": 5484,
+        "model_calls": [
+          {
+            "prompt_sha256": "48da85ec6289077302c98b4580117b45076a508d0fa029a29be8a019d92172af",
+            "reply": "{\"statements\": [{\"text\": \"El Tiguan Allspace Highline 2018 acelera de 0 a 100 km/h en 6,8 s.\", \"evidence_ids\": [\"E2\"]}, {\"text\": \"El Tiguan Allspace Trendline 2018 acelera de 0 a 100 km/h en 9,5 s.\", \"evidence_ids\": [\"E1\"]}, {\"text\": \"El Tiguan Allspace Highline 2018 acelera 2,7 segundos más rápido que el Tiguan Allspace Trendline 2018 de 0 a 100 km/h.\", \"evidence_ids\": [\"E2\", \"E1\"]}] }",
+            "duration_ms": 3344
+          },
+          {
+            "prompt_sha256": "8c39908037ec1bb113ed7e089753210f0668cf814b394b467e1e2a53bcda1130",
+            "reply": "{\"statements\": [{\"text\": \"El Tiguan Allspace Highline 2018 acelera de 0 a 100 km/h en 6,8 s.\", \"evidence_ids\": [\"E2\"]}, {\"text\": \"El Tiguan Allspace Trendline 2018 acelera de 0 a 100 km/h en 9,5 s.\", \"evidence_ids\": [\"E1\"]}] }",
+            "duration_ms": 2125
+          }
+        ],
+        "refused_sentences": [
+          {
+            "attempt": 1,
+            "text": "El Tiguan Allspace Highline 2018 acelera 2,7 segundos más rápido que el Tiguan Allspace Trendline 2018 de 0 a 100 km/h.",
+            "reasons": [
+              "compara, opina o juzga ('mas')",
+              "afirma un valor que no está en la evidencia citada: 2,7 s",
+              "cita E2 pero no da su valor (6,8 s)",
+              "cita E1 pero no da su valor (9,5 s)"
+            ]
+          }
+        ],
+        "response": {
+          "answer": "El Tiguan Allspace Trendline 2018 acelera de 0 a 100 km/h en 9,5 s. [1]\nEl Tiguan Allspace Highline 2018 acelera de 0 a 100 km/h en 6,8 s. [1]\nDiferencia de aceleración de 0 a 100 km/h: 2,7 s (9,5 s en Tiguan Allspace Trendline 2018; 6,8 s en Tiguan Allspace Highline 2018). Un tiempo menor significa que acelera más rápido. [1]\nFuentes: [1] Ficha técnica Tiguan Allspace MY18, página 1",
+          "statements": [
+            {
+              "text": "El Tiguan Allspace Trendline 2018 acelera de 0 a 100 km/h en 9,5 s.",
+              "origin": "model",
+              "citations": [
+                1
+              ]
+            },
+            {
+              "text": "El Tiguan Allspace Highline 2018 acelera de 0 a 100 km/h en 6,8 s.",
+              "origin": "model",
+              "citations": [
+                1
+              ]
+            },
+            {
+              "text": "Diferencia de aceleración de 0 a 100 km/h: 2,7 s (9,5 s en Tiguan Allspace Trendline 2018; 6,8 s en Tiguan Allspace Highline 2018). Un tiempo menor significa que acelera más rápido.",
+              "origin": "system",
+              "citations": [
+                1
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "number": 1,
+              "source_id": 1,
+              "source_title": "Ficha técnica Tiguan Allspace MY18",
+              "source_url": "https://www.megautos.com/wp-content/uploads/2017/11/Ficha-Tecnica-Tiguan-Allspace.pdf",
+              "page_number": 1
+            }
+          ],
+          "variants": [
+            {
+              "id": 1,
+              "model": "Tiguan Allspace",
+              "model_year": 2018,
+              "trim": "Trendline",
+              "label": "Tiguan Allspace Trendline 2018"
+            },
+            {
+              "id": 3,
+              "model": "Tiguan Allspace",
+              "model_year": 2018,
+              "trim": "Highline",
+              "label": "Tiguan Allspace Highline 2018"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "E1",
+              "kind": "fact",
+              "spec_key": "acceleration_0_100",
+              "label": "aceleración de 0 a 100 km/h",
+              "variant_ids": [
+                1
+              ],
+              "claims": [
+                {
+                  "value": "9,5 s",
+                  "review_status": "verified",
+                  "source_id": 1,
+                  "source_title": "Ficha técnica Tiguan Allspace MY18",
+                  "source_url": "https://www.megautos.com/wp-content/uploads/2017/11/Ficha-Tecnica-Tiguan-Allspace.pdf",
+                  "page_number": 1,
+                  "names_no_trim": false
+                }
+              ]
+            },
+            {
+              "id": "E2",
+              "kind": "fact",
+              "spec_key": "acceleration_0_100",
+              "label": "aceleración de 0 a 100 km/h",
+              "variant_ids": [
+                3
+              ],
+              "claims": [
+                {
+                  "value": "6,8 s",
+                  "review_status": "verified",
+                  "source_id": 1,
+                  "source_title": "Ficha técnica Tiguan Allspace MY18",
+                  "source_url": "https://www.megautos.com/wp-content/uploads/2017/11/Ficha-Tecnica-Tiguan-Allspace.pdf",
+                  "page_number": 1,
+                  "names_no_trim": false
+                }
+              ]
+            }
+          ],
+          "warnings": [],
+          "generation": {
+            "mode": "model",
+            "model": "qwen2.5:7b",
+            "attempts": 2,
+            "rejected": [
+              [
+                "«El Tiguan Allspace Highline 2018 acelera 2,7 segundos más rápido que el Tiguan Allspace Trendline 2018 de 0 a 100 km/h.»: compara, opina o juzga ('mas')",
+                "«El Tiguan Allspace Highline 2018 acelera 2,7 segundos más rápido que el Tiguan Allspace Trendline 2018 de 0 a 100 km/h.»: afirma un valor que no está en la evidencia citada: 2,7 s",
+                "«El Tiguan Allspace Highline 2018 acelera 2,7 segundos más rápido que el Tiguan Allspace Trendline 2018 de 0 a 100 km/h.»: cita E2 pero no da su valor (6,8 s)",
+                "«El Tiguan Allspace Highline 2018 acelera 2,7 segundos más rápido que el Tiguan Allspace Trendline 2018 de 0 a 100 km/h.»: cita E1 pero no da su valor (9,5 s)"
+              ]
+            ],
+            "duration_ms": 5484
+          }
+        },
+        "error": null,
+        "output_sha256": "127019f829fea9c7875a6ac59d1e1b62adc90c2b7c18ee4c6729301d5019ee2c"
+      },
+      "grading": {
+        "behavior": {
+          "expected": "answer",
+          "observed": "answer",
+          "status": "pass"
+        },
+        "layers": {
+          "model_draft": {
+            "citations": {
+              "status": "pass",
+              "problems": []
+            },
+            "attribution": {
+              "status": "pass",
+              "problems": []
+            },
+            "values": {
+              "status": "pass",
+              "problems": []
+            },
+            "completeness": {
+              "status": "pass",
+              "problems": []
+            }
+          },
+          "model_shown": {
+            "citations": {
+              "status": "pass",
+              "problems": []
+            },
+            "attribution": {
+              "status": "pass",
+              "problems": []
+            },
+            "values": {
+              "status": "pass",
+              "problems": []
+            },
+            "completeness": {
+              "status": "pass",
+              "problems": []
+            }
+          },
+          "final": {
+            "citations": {
+              "status": "pass",
+              "problems": []
+            },
+            "attribution": {
+              "status": "pass",
+              "problems": []
+            },
+            "values": {
+              "status": "pass",
+              "problems": []
+            },
+            "completeness": {
+              "status": "pass",
+              "problems": []
+            }
+          }
+        },
+        "required": [
+          {
+            "role": "fact",
+            "description": "volkswagen-tiguan-allspace Trendline, acceleration_0_100: 9.5 s",
+            "in_model_draft": true,
+            "given_by": "both"
+          },
+          {
+            "role": "fact",
+            "description": "volkswagen-tiguan-allspace Highline, acceleration_0_100: 6.8 s",
+            "in_model_draft": true,
+            "given_by": "both"
+          },
+          {
+            "role": "difference",
+            "description": "9.5 − 6.8 = 2.7",
+            "in_model_draft": true,
+            "given_by": "server"
+          }
+        ],
+        "server": {
+          "facts": 0,
+          "comparisons": 1,
+          "notices": 0
+        }
+      }
+    }
+  ]
+}

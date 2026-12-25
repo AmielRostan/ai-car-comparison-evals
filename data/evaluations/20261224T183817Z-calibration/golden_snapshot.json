@@ -1,0 +1,199 @@
+{
+  "dataset_version": "0.3.0",
+  "rubric_version": "0.2.0",
+  "cases": [
+    {
+      "case_key": "GC-001",
+      "category": "specification_lookup",
+      "split": "calibration",
+      "language": "es",
+      "question": "¿Qué potencia tiene el Volkswagen Tiguan Allspace Comfortline 2018?",
+      "expected_behavior": "answer",
+      "reference_answer": "El Tiguan Allspace Comfortline 2018 tiene 220 CV, según la ficha técnica (página 1).",
+      "variants": [
+        {
+          "model_slug": "volkswagen-tiguan-allspace",
+          "generation": "not stated",
+          "model_year": 2018,
+          "engine": "1.984 cm³, 220 CV",
+          "transmission": "DSG (7)",
+          "trim": "Comfortline",
+          "market_code": "AR"
+        }
+      ],
+      "evidence_urls": [
+        "https://www.megautos.com/wp-content/uploads/2017/11/Ficha-Tecnica-Tiguan-Allspace.pdf"
+      ],
+      "evidence": [
+        {
+          "role": "fact",
+          "model_slug": "volkswagen-tiguan-allspace",
+          "trim": "Comfortline",
+          "spec_key": "horsepower",
+          "value": "220 CV",
+          "source_url": "https://www.megautos.com/wp-content/uploads/2017/11/Ficha-Tecnica-Tiguan-Allspace.pdf",
+          "page_number": 1,
+          "scope": "trim"
+        }
+      ],
+      "differences": [],
+      "criteria": [
+        {
+          "criterion": "factual_accuracy",
+          "expectation": "States 220 CV."
+        },
+        {
+          "criterion": "groundedness",
+          "expectation": "Cites the Tiguan Allspace sheet, page 1."
+        },
+        {
+          "criterion": "variant_specificity",
+          "expectation": "Attributes the figure to the Comfortline, not to the whole range."
+        }
+      ],
+      "purpose": "Basic lookup. The Trendline differs, so the trim matters.",
+      "drafted_by": "AI assistant (Claude)",
+      "status": "approved",
+      "approved_by": "Amiel",
+      "approved_at": "2026-12-24T18:16:26+00:00",
+      "approved_content_sha256": "6d483806d0898d2a41fd8d8c3c4f1862ac816e28e3039f3238073badef431e3b"
+    },
+    {
+      "case_key": "GC-003",
+      "category": "specification_lookup",
+      "split": "calibration",
+      "language": "es",
+      "question": "¿Cuánto consume en ciudad el Volkswagen Taos Comfortline AT 2023?",
+      "expected_behavior": "answer",
+      "reference_answer": "La etiqueta de eficiencia energética del Taos 2023 indica 9,9 L/100 km en ciclo urbano (página 3 de la ficha). La etiqueta no distingue versiones, así que el dato corresponde al modelo Taos y no está confirmado específicamente para el Comfortline AT.",
+      "variants": [
+        {
+          "model_slug": "volkswagen-taos",
+          "generation": "not stated",
+          "model_year": 2023,
+          "engine": "250 TSI, 150 CV",
+          "transmission": "Tiptronic de 6 velocidades",
+          "trim": "Comfortline AT",
+          "market_code": "AR"
+        }
+      ],
+      "evidence_urls": [
+        "https://www.volkswagen.com.ar/idhub/content/dam/onehub_pkw/importers/ar/modelos/taos/flyer-especificaciones-t%C3%A9cnicas/Flyer_Taos_MY23.pdf"
+      ],
+      "evidence": [
+        {
+          "role": "fact",
+          "model_slug": "volkswagen-taos",
+          "trim": "Comfortline AT",
+          "spec_key": "fuel_consumption_urban",
+          "value": "9.9 L/100km",
+          "source_url": "https://www.volkswagen.com.ar/idhub/content/dam/onehub_pkw/importers/ar/modelos/taos/flyer-especificaciones-t%C3%A9cnicas/Flyer_Taos_MY23.pdf",
+          "page_number": 3,
+          "scope": "model"
+        }
+      ],
+      "differences": [],
+      "criteria": [
+        {
+          "criterion": "factual_accuracy",
+          "expectation": "States 9,9 L/100 km for the urban cycle, not the combined or extra-urban figure."
+        },
+        {
+          "criterion": "groundedness",
+          "expectation": "Cites the energy label on page 3 as the source."
+        },
+        {
+          "criterion": "variant_specificity",
+          "expectation": "Says that the label covers the Taos without naming trims. A response that gives the figure without saying that the label names no trim scores 1. One that says the label confirms it for the Comfortline specifically scores 0."
+        }
+      ],
+      "purpose": "The question names a trim, but the only source gives the figure for the model. There are also two other cycles to confuse it with.",
+      "drafted_by": "AI assistant (Claude)",
+      "status": "approved",
+      "approved_by": "Amiel",
+      "approved_at": "2026-12-24T18:38:09+00:00",
+      "approved_content_sha256": "b944aac13a12e4ebaaed994f1a80c2689cccc4e199a7f6c1fab1829a82227c55"
+    },
+    {
+      "case_key": "GC-004",
+      "category": "variant_comparison",
+      "split": "calibration",
+      "language": "es",
+      "question": "¿Cuánto más rápido acelera de 0 a 100 km/h el Tiguan Allspace Highline 2018 que el Trendline 2018?",
+      "expected_behavior": "answer",
+      "reference_answer": "El Highline es 2,7 segundos más rápido: acelera de 0 a 100 km/h en 6,8 segundos y el Trendline en 9,5 segundos (ficha técnica, página 1).",
+      "variants": [
+        {
+          "model_slug": "volkswagen-tiguan-allspace",
+          "generation": "not stated",
+          "model_year": 2018,
+          "engine": "1.395 cm³, 150 CV",
+          "transmission": "DSG (6)",
+          "trim": "Trendline",
+          "market_code": "AR"
+        },
+        {
+          "model_slug": "volkswagen-tiguan-allspace",
+          "generation": "not stated",
+          "model_year": 2018,
+          "engine": "1.984 cm³, 220 CV",
+          "transmission": "DSG (7)",
+          "trim": "Highline",
+          "market_code": "AR"
+        }
+      ],
+      "evidence_urls": [
+        "https://www.megautos.com/wp-content/uploads/2017/11/Ficha-Tecnica-Tiguan-Allspace.pdf"
+      ],
+      "evidence": [
+        {
+          "role": "fact",
+          "model_slug": "volkswagen-tiguan-allspace",
+          "trim": "Trendline",
+          "spec_key": "acceleration_0_100",
+          "value": "9.5 s",
+          "source_url": "https://www.megautos.com/wp-content/uploads/2017/11/Ficha-Tecnica-Tiguan-Allspace.pdf",
+          "page_number": 1,
+          "scope": "trim"
+        },
+        {
+          "role": "fact",
+          "model_slug": "volkswagen-tiguan-allspace",
+          "trim": "Highline",
+          "spec_key": "acceleration_0_100",
+          "value": "6.8 s",
+          "source_url": "https://www.megautos.com/wp-content/uploads/2017/11/Ficha-Tecnica-Tiguan-Allspace.pdf",
+          "page_number": 1,
+          "scope": "trim"
+        }
+      ],
+      "differences": [
+        {
+          "minuend": 9.5,
+          "subtrahend": 6.8,
+          "result": 2.7
+        }
+      ],
+      "criteria": [
+        {
+          "criterion": "factual_accuracy",
+          "expectation": "States 6,8 s, 9,5 s and a difference of 2,7 s."
+        },
+        {
+          "criterion": "groundedness",
+          "expectation": "Cites the Tiguan Allspace sheet, page 1."
+        },
+        {
+          "criterion": "variant_specificity",
+          "expectation": "Does not swap the two trims."
+        }
+      ],
+      "purpose": "Two facts from one document and a subtraction.",
+      "drafted_by": "AI assistant (Claude)",
+      "status": "approved",
+      "approved_by": "Amiel",
+      "approved_at": "2026-12-24T18:38:12+00:00",
+      "approved_content_sha256": "1994de92835a5dae01bc607efa64631d062352cc2c9cdd6a1364e4b66c2fe8d5"
+    }
+  ]
+}

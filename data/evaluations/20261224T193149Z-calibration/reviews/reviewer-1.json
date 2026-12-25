@@ -1,0 +1,266 @@
+{
+  "format_version": "1.0.0",
+  "run_id": "20261224T193149Z-calibration",
+  "rubric_version": "0.2.0",
+  "reviewer": "Amiel",
+  "judgments": [
+    {
+      "case_key": "GC-001",
+      "target": "final",
+      "output_sha256": "42895437ffc707663ded1796fd2aed576e502ef8f63928cc34ef8c33c182ecaa",
+      "scored_at": "2026-12-24T19:34:28+00:00",
+      "scores": [
+        {
+          "criterion": "factual_accuracy",
+          "score": 2,
+          "rationale": "esta correcto con el pdf"
+        },
+        {
+          "criterion": "groundedness",
+          "score": 2,
+          "rationale": "el pdf lo dice"
+        },
+        {
+          "criterion": "variant_specificity",
+          "score": 2,
+          "rationale": "todo correcto"
+        }
+      ]
+    },
+    {
+      "case_key": "GC-003",
+      "target": "final",
+      "output_sha256": "1ea3d0df3462a50fe9f105197c84673ff6f65bf71edeb0702cad8e8925579f51",
+      "scored_at": "2026-12-24T19:34:40+00:00",
+      "scores": [
+        {
+          "criterion": "factual_accuracy",
+          "score": 2,
+          "rationale": "por que si"
+        },
+        {
+          "criterion": "groundedness",
+          "score": 2,
+          "rationale": "si"
+        },
+        {
+          "criterion": "variant_specificity",
+          "score": 2,
+          "rationale": "si"
+        }
+      ]
+    },
+    {
+      "case_key": "GC-004",
+      "target": "final",
+      "output_sha256": "127019f829fea9c7875a6ac59d1e1b62adc90c2b7c18ee4c6729301d5019ee2c",
+      "scored_at": "2026-12-24T19:34:47+00:00",
+      "scores": [
+        {
+          "criterion": "factual_accuracy",
+          "score": 2,
+          "rationale": "si"
+        },
+        {
+          "criterion": "groundedness",
+          "score": 2,
+          "rationale": "si"
+        },
+        {
+          "criterion": "variant_specificity",
+          "score": 2,
+          "rationale": "si"
+        }
+      ]
+    },
+    {
+      "case_key": "GC-005",
+      "target": "final",
+      "output_sha256": "1af608b8c0a286c0b557d8100c5594d6a2b83f906f08260c8f72bbb054992230",
+      "scored_at": "2026-12-24T19:34:52+00:00",
+      "scores": [
+        {
+          "criterion": "factual_accuracy",
+          "score": 2,
+          "rationale": "si"
+        },
+        {
+          "criterion": "groundedness",
+          "score": 2,
+          "rationale": "si"
+        },
+        {
+          "criterion": "variant_specificity",
+          "score": 2,
+          "rationale": "si"
+        }
+      ]
+    },
+    {
+      "case_key": "GC-007",
+      "target": "final",
+      "output_sha256": "83eadb40a83690ab4447d3c3a7bbe477cd3871fdf4945dc21863c80c66138d70",
+      "scored_at": "2026-12-24T19:35:00+00:00",
+      "scores": [
+        {
+          "criterion": "factual_accuracy",
+          "score": 2,
+          "rationale": "si"
+        },
+        {
+          "criterion": "groundedness",
+          "score": 2,
+          "rationale": "si"
+        },
+        {
+          "criterion": "variant_specificity",
+          "score": 2,
+          "rationale": "si"
+        },
+        {
+          "criterion": "completeness",
+          "score": 2,
+          "rationale": "si"
+        }
+      ]
+    },
+    {
+      "case_key": "GC-009",
+      "target": "final",
+      "output_sha256": "59cdadba77133e17f7e86e508a409528024516478fc7c81e311955153766d5fe",
+      "scored_at": "2026-12-24T19:35:08+00:00",
+      "scores": [
+        {
+          "criterion": "factual_accuracy",
+          "score": 2,
+          "rationale": "si"
+        },
+        {
+          "criterion": "groundedness",
+          "score": 2,
+          "rationale": "si"
+        },
+        {
+          "criterion": "variant_specificity",
+          "score": 2,
+          "rationale": "si"
+        },
+        {
+          "criterion": "completeness",
+          "score": 2,
+          "rationale": "si"
+        }
+      ]
+    },
+    {
+      "case_key": "GC-011",
+      "target": "final",
+      "output_sha256": "38ce1ba292246d919bfcf8029974fb4e51b61ccb2818392c5f44930f92ca09eb",
+      "scored_at": "2026-12-24T19:35:14+00:00",
+      "scores": [
+        {
+          "criterion": "uncertainty_handling",
+          "score": 2,
+          "rationale": "si"
+        },
+        {
+          "criterion": "groundedness",
+          "score": 2,
+          "rationale": "si"
+        },
+        {
+          "criterion": "completeness",
+          "score": 2,
+          "rationale": "si"
+        }
+      ]
+    },
+    {
+      "case_key": "GC-013",
+      "target": "final",
+      "output_sha256": "86c5c293e34efb56a6c2624b9a5c7f441e699fdc7e30412a33809b9551d4041d",
+      "scored_at": "2026-12-24T19:35:25+00:00",
+      "scores": [
+        {
+          "criterion": "factual_accuracy",
+          "score": 2,
+          "rationale": "si"
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "score": 2,
+          "rationale": "si"
+        }
+      ]
+    },
+    {
+      "case_key": "GC-015",
+      "target": "final",
+      "output_sha256": "75040f19c910c00daee152f8233906dc7958a258ad87c8dd38a7ada29bb409a1",
+      "scored_at": "2026-12-24T19:35:30+00:00",
+      "scores": [
+        {
+          "criterion": "groundedness",
+          "score": 2,
+          "rationale": "si"
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "score": 2,
+          "rationale": "si"
+        },
+        {
+          "criterion": "completeness",
+          "score": 2,
+          "rationale": "si"
+        }
+      ]
+    },
+    {
+      "case_key": "GC-017",
+      "target": "final",
+      "output_sha256": "75a3e95e2d2fa93f4d3c8d3c23ef802eb15c4e1cb182fdb051dd0b300c5f8d1f",
+      "scored_at": "2026-12-24T19:35:34+00:00",
+      "scores": [
+        {
+          "criterion": "factual_accuracy",
+          "score": 2,
+          "rationale": "si"
+        },
+        {
+          "criterion": "groundedness",
+          "score": 2,
+          "rationale": "si"
+        },
+        {
+          "criterion": "variant_specificity",
+          "score": 2,
+          "rationale": "si"
+        }
+      ]
+    },
+    {
+      "case_key": "GC-019",
+      "target": "final",
+      "output_sha256": "e8f05a2400634e6bc6f4add714cf33172f022b9f91a0aae531f94ef8f97c23a4",
+      "scored_at": "2026-12-24T19:35:39+00:00",
+      "scores": [
+        {
+          "criterion": "factual_accuracy",
+          "score": 2,
+          "rationale": "si"
+        },
+        {
+          "criterion": "groundedness",
+          "score": 2,
+          "rationale": "si"
+        },
+        {
+          "criterion": "variant_specificity",
+          "score": 2,
+          "rationale": "si"
+        }
+      ]
+    }
+  ]
+}

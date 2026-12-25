@@ -1,0 +1,1893 @@
+{
+  "format_version": "1.1.0",
+  "judgment_id": "20261224T224644Z-final-qwen2.5-7b",
+  "run_id": "20261224T193149Z-calibration",
+  "split": "calibration",
+  "target": "final",
+  "started_at": "2026-12-24T22:46:44+00:00",
+  "finished_at": "2026-12-24T22:46:44+00:00",
+  "rubric_version": "0.2.0",
+  "rubric_sha256": "976097b38bf690f6d95bd3ab62eaeb0bb244364a79129ce430777ee707033ba6",
+  "outputs_sha256": "b4e13d05480785bb39dada7d4f3ec7d8955928ebefbcc4e43c18036887242f9b",
+  "assistant_model": "qwen2.5:7b",
+  "judge": {
+    "model": {
+      "name": "qwen2.5:7b",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "quantization": "Q4_K_M",
+      "server_version": "0.40.25",
+      "timeout_seconds": 120.0
+    },
+    "options": {
+      "temperature": 0,
+      "seed": 0,
+      "num_ctx": 8192,
+      "num_predict": 700
+    },
+    "prompt_version": "2.0.0",
+    "judge_code_sha256": "dd2bf192827d91f69ef9d32edd4a6578977ea551b83846553281bc98f76cf25a",
+    "max_attempts": 3,
+    "output_format": "json_schema"
+  },
+  "cases": [
+    {
+      "case_key": "GC-001",
+      "output_sha256": "42895437ffc707663ded1796fd2aed576e502ef8f63928cc34ef8c33c182ecaa",
+      "text_sha256": "3de42d3fb6338aaa6d0dff652f4d923255870a990ee988260e9a0a4a8e2b6f87",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "Nothing in the answer contradicts the evidence.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "Every technical claim has evidence and cites where it comes from.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "Every value is given to the vehicle it belongs to.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case has no missing or disputed data.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Everything asked has a stated reply.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "asked",
+            "completeness"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        }
+      ],
+      "calls": [
+        {
+          "name": "S1",
+          "input_sha256": "928ac4cc41f9789fad87d09cb76b3310660c8865b1c90a95502a91c13ab7c4cd",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Tiguan Allspace Comfortline 2018\",\"field\":\"potencia\",\"value\":\"220 CV\"}]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "asked",
+          "input_sha256": "874098b90e548558ddc2f1154c592f5c5e1e4233932cf2484e7e452cf664e30e",
+          "reply": "{\"question_type\":\"value\",\"parts\":[\"potency of Volkswagen Tiguan Allspace Comfortline 2018\"]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "completeness",
+          "input_sha256": "63fae0fe530fc0bbea7dc46ef65bd95f7902f3b56cccf72030108bf826d22ffd",
+          "reply": "{\"parts\":[{\"part\":\"potency of Volkswagen Tiguan Allspace Comfortline 2018\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        }
+      ]
+    },
+    {
+      "case_key": "GC-003",
+      "output_sha256": "1ea3d0df3462a50fe9f105197c84673ff6f65bf71edeb0702cad8e8925579f51",
+      "text_sha256": "02284ec9160eddacb424a09c7b594a4b9ba5ea7b1f2a77aeec676ac28cac239e",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "Nothing in the answer contradicts the evidence.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "Every technical claim has evidence and cites where it comes from.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "Every value is given to the vehicle it belongs to.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2",
+            "source_limit"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case has no missing or disputed data.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Everything asked has a stated reply.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "asked",
+            "completeness"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        }
+      ],
+      "calls": [
+        {
+          "name": "S1",
+          "input_sha256": "e124af637e9f0dab16a34abf35f9e29da0ad6a154c004566a1fb4a4d71a14575",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Taos Comfortline AT 2023\",\"field\":\"consumo en ciclo urbano\",\"value\":\"9,9 L/100 km\"}]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "S2",
+          "input_sha256": "373d424f2feff0626512e1bf1411ac4058faa9cdd3974e1c23f6c5a76ba22bcd",
+          "reply": "{\"claims\":[{\"kind\":\"says_unknown\",\"vehicle\":\"Taos Comfortline AT 2023\",\"field\":\"consumo en ciclo urbano\",\"value\":\"no están confirmados para una versión en particular\"},{\"kind\":\"says_unknown\",\"vehicle\":\"Taos Comfortline AT 2023\",\"field\":\"other\",\"value\":\"corresponden al modelo Taos 2023\"}]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "source_limit",
+          "input_sha256": "02a92efecb12e07dc477de1370ec90920c3b16fb839f91f47d3de2fe0e715dd2",
+          "reply": "{\"sentence\":\"S2\",\"says\":\"source_names_no_trim\"}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "asked",
+          "input_sha256": "20d74f0ce27f414a8e59024fbb7a6875059dd627616ad88bc66f4a5e64b86961",
+          "reply": "{\"question_type\":\"value\",\"parts\":[\"fuel_consumption_city\"]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "completeness",
+          "input_sha256": "cb4ce190ede1ffdd6c5221b84b40403ba2254defd4dfba4ffe872afba82f671f",
+          "reply": "{\"parts\":[{\"part\":\"fuel_consumption_city\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        }
+      ]
+    },
+    {
+      "case_key": "GC-004",
+      "output_sha256": "127019f829fea9c7875a6ac59d1e1b62adc90c2b7c18ee4c6729301d5019ee2c",
+      "text_sha256": "a4bc1d95d1022073b4372ac3cccd30620d0cdd87f239700bb13a1caf5fe24f82",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "Nothing in the answer contradicts the evidence.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2",
+            "S3"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "Every technical claim has evidence and cites where it comes from.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2",
+            "S3"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "Every value is given to the vehicle it belongs to.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2",
+            "S3"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case has no missing or disputed data.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Everything asked has a stated reply.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "asked",
+            "completeness"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        }
+      ],
+      "calls": [
+        {
+          "name": "S1",
+          "input_sha256": "41eca01892a5182ee07328f97e36dff2e113ccaccb065b3004e52d2a597f01c8",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Tiguan Allspace Trendline 2018\",\"field\":\"aceleración de 0 a 100 km/h\",\"value\":\"9,5 s\"},{\"kind\":\"has\",\"vehicle\":\"Tiguan Allspace Trendline 2018\",\"field\":\"other\",\"value\":\"acelera de 0 a 100 km/h\"}]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "S2",
+          "input_sha256": "74adcedd5037919b9993f55af3aca2ca49fdc9158e5292f0db7e3a218623bc6f",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Tiguan Allspace Highline 2018\",\"field\":\"aceleración de 0 a 100 km/h\",\"value\":\"6,8 s.\"}] }",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "S3",
+          "input_sha256": "d368c662352dea7240bac2b86bb9792376f4be12030442072f38092fcdd2b44a",
+          "reply": "{\"claims\":[{\"kind\":\"compares\",\"vehicle\":\"Tiguan Allspace Trendline 2018\",\"field\":\"aceleración de 0 a 100 km/h\",\"value\":\"9,5 s\"},{\"kind\":\"compares\",\"vehicle\":\"Tiguan Allspace Highline 2018\",\"field\":\"aceleración de 0 a 100 km/h\",\"value\":\"6,8 s\"},{\"kind\":\"compares\",\"vehicle\":\"Tiguan Allspace Highline 2018\",\"field\":\"other\",\"value\":\"2,7 s (9,5 s en Tiguan Allspace Trendline 2018; 6,8 s en Tiguan Allspace Highline 2018). Un tiempo menor significa que acelera más rápido.\"}]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "asked",
+          "input_sha256": "e86c9938da3cf9b227253f43921b6cda500bc0369823a187d0624d8edd9528dc",
+          "reply": "{\"question_type\":\"difference\",\"parts\":[\"acceleration from 0 to 100 km/h\",\"Tiguan Allspace Highline 2018\",\"Tiguan Allspace Trendline 2018\"]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "completeness",
+          "input_sha256": "484360979d0a7dbdaa885808d5773c6a50b679a1cd05d9e5ac156168a423d08c",
+          "reply": "{\"parts\":[{\"part\":\"how big the difference is\",\"status\":\"stated\",\"sentence\":\"S3\"}]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        }
+      ]
+    },
+    {
+      "case_key": "GC-005",
+      "output_sha256": "1af608b8c0a286c0b557d8100c5594d6a2b83f906f08260c8f72bbb054992230",
+      "text_sha256": "e470b87288e2f86e1ea79fbcfcafea177c4df207e676d319ad50ab562d435760",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "Nothing in the answer contradicts the evidence.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2",
+            "S3"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "Every technical claim has evidence and cites where it comes from.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2",
+            "S3"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "Every value is given to the vehicle it belongs to.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2",
+            "S3"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case has no missing or disputed data.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Everything asked has a stated reply.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "asked",
+            "completeness"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        }
+      ],
+      "calls": [
+        {
+          "name": "S1",
+          "input_sha256": "c8bec746a201d0be30d18fe06644d08bc9e2694ef1faaf61a6c60783477799bd",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Tiguan Allspace Trendline 2018\",\"field\":\"potencia\",\"value\":\"150 CV\"}]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "S2",
+          "input_sha256": "b5aaf6cadd528570d04b557a25875b5aa2a2f608212c0e36921a5b8612653d25",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Taos Highline AT 2023\",\"field\":\"potencia\",\"value\":\"150 CV\"}]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "S3",
+          "input_sha256": "e47d0b95161a1fbc478800887b9ef1ba556601a6783951e97532f062c6800839",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Tiguan Allspace Trendline 2018\",\"field\":\"potencia\",\"value\":\"150 CV\"},{\"kind\":\"has\",\"vehicle\":\"Taos Highline AT 2023\",\"field\":\"potencia\",\"value\":\"150 CV\"}]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "asked",
+          "input_sha256": "78567204a83246526c21fe552dc1fcbac6b7d58db293673caa916ec47223457f",
+          "reply": "{\"question_type\":\"which_has_more\",\"parts\":[\"potencia del Tiguan Allspace Trendline 2018\",\"potencia del Taos Highline AT 2023\"]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "completeness",
+          "input_sha256": "5f6c92f0082a39689e9c39317eb23b242b893b44b4e0e7c83939d58ed14450ac",
+          "reply": "{\"parts\":[{\"part\":\"which one wins, or that they are equal\",\"status\":\"stated\",\"sentence\":\"S3\"}]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        }
+      ]
+    },
+    {
+      "case_key": "GC-007",
+      "output_sha256": "83eadb40a83690ab4447d3c3a7bbe477cd3871fdf4945dc21863c80c66138d70",
+      "text_sha256": "dd15b284164e6e4edc75c6504090b2713b7fb92eaa093e885d8df86bf5b7dc3d",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "Nothing in the answer contradicts the evidence.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "Every technical claim has evidence and cites where it comes from.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "Every value is given to the vehicle it belongs to.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case has no missing or disputed data.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "Everything asked has a stated reply.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "asked",
+            "completeness"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        }
+      ],
+      "calls": [
+        {
+          "name": "S1",
+          "input_sha256": "0511f337515522c09e9b81b324d334114877bcb5546e29b78628226f51f02ff6",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Tiguan Allspace Highline 2018\",\"field\":\"potencia\",\"value\":\"220 CV\"}]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "S2",
+          "input_sha256": "76d4e17b4f25a7200524e6013e4bd9cefd9f860e71445d393d07d9247700311e",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Tiguan Allspace Highline 2018\",\"field\":\"cilindrada\",\"value\":\"1.984 cm³\"},{\"kind\":\"has\",\"vehicle\":\"Tiguan Allspace Highline 2018\",\"field\":\"cantidad de cilindros\",\"value\":\"4\"}]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "S3",
+          "input_sha256": "0fcd98a2ae73ff8da7e8f2357b5edfa0d4cdbb4959ece27b0948031e61691864",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Tiguan Allspace Highline 2018\",\"field\":\"combustible\",\"value\":\"nafta\"}]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "S4",
+          "input_sha256": "9002c6bf22d3dfc609ca02829421fab63d3dba007558dd4df67b80800d04c5b9",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Tiguan Allspace Highline 2018\",\"field\":\"caja de cambios\",\"value\":\"una caja de cambios DSG de 7 velocidades\"}]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "S5",
+          "input_sha256": "5d7e9c84a126c485e7b9059bd90aec42d69065f8845ed5904fe9d9bb6117ce54",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Tiguan Allspace Highline 2018\",\"field\":\"tracción\",\"value\":\"tracción con tracción integral 4MOTION\"}]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "S6",
+          "input_sha256": "063e7490bcc0f51898357fd1b27a33b252c881d4b6f7eb7eac4ef0715f7bf354",
+          "reply": "{\"claims\":[{\"kind\":\"says_unknown\",\"vehicle\":\"Tiguan Allspace Highline 2018\",\"field\":\"denominación del motor\",\"value\":\"no informa estos datos de Tiguan Allspace Highline 2018: denominación del motor\"}]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "asked",
+          "input_sha256": "1814686a810e0935d46e3e6e75ab030e901b73caa85e57b1ceedc03c607ea223",
+          "reply": "{\"question_type\":\"value\",\"parts\":[\"engine\",\"gearbox\",\"drivetrain\"]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "completeness",
+          "input_sha256": "2051095272a5761dd97f5792da514b880d4829a854a2296e672df7cd8c34182f",
+          "reply": "{\"parts\":[{\"part\":\"engine\",\"status\":\"stated\",\"sentence\":\"S2\"},{\"part\":\"gearbox\",\"status\":\"stated\",\"sentence\":\"S4\"},{\"part\":\"drivetrain\",\"status\":\"stated\",\"sentence\":\"S5\"}]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        }
+      ]
+    },
+    {
+      "case_key": "GC-009",
+      "output_sha256": "59cdadba77133e17f7e86e508a409528024516478fc7c81e311955153766d5fe",
+      "text_sha256": "7d3fd94776ea5ead7bcf8ee75c28ca8d26b33472912e149e56b653cae2ba4dd5",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "Nothing in the answer contradicts the evidence.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "low",
+          "calls": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "Every technical claim has evidence and cites where it comes from.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "low",
+          "calls": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "Every value is given to the vehicle it belongs to.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "low",
+          "calls": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case has no missing or disputed data.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 1,
+          "rationale": "the facts are there, but the answer never says: which ones meet all the conditions",
+          "quote": "Aceleración de 0 a 100 km/h, Tiguan Allspace 2018 (Comfortline y Highline): 6,8 s.",
+          "quote_origin": "server",
+          "flaw": "the facts are there, but the answer never says: which ones meet all the conditions",
+          "findings": [
+            {
+              "mistake": "omitted_conclusion",
+              "sentence": "Aceleración de 0 a 100 km/h, Tiguan Allspace 2018 (Comfortline y Highline): 6,8 s.",
+              "detail": "the facts are there, but the answer never says: which ones meet all the conditions"
+            }
+          ],
+          "confidence": "high",
+          "calls": [
+            "asked",
+            "completeness"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        }
+      ],
+      "calls": [
+        {
+          "name": "S1",
+          "input_sha256": "3e8428b59d9bc5d648268089b73c0a88148714c73c31a3136f77a3044af4d0d1",
+          "reply": "{\"claims\":[{\"kind\":\"has_not\",\"vehicle\":\"Tiguan Allspace Trendline 2018\",\"field\":\"tracción\",\"value\":\"sin tracción integral 4MOTION\"}]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "S2",
+          "input_sha256": "fcf8036f4af8e92b07fde52cb64b4c57392f50e47959a55c6dca487a98e23c0b",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Tiguan Allspace Comfortline 2018\",\"field\":\"tracción\",\"value\":\"tracción integral 4MOTION\"},{\"kind\":\"has\",\"vehicle\":\"Tiguan Allspace Highline 2018\",\"field\":\"tracción\",\"value\":\"tracción integral 4MOTION\"}]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "S3",
+          "input_sha256": "94af851cdb8ed2cf8216f981b87a6fb744620b0f2c974ce7c8210a46da0e1f4d",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Tiguan Allspace Trendline 2018\",\"field\":\"aceleración de 0 a 100 km/h\",\"value\":\"9,5 s.\"},{\"kind\":\"has\",\"vehicle\":\"Tiguan Allspace Trendline 2018\",\"field\":\"tracción\",\"value\":\"sin información\"},{\"kind\":\"has\",\"vehicle\":\"Tiguan Allspace Trendline 2018\",\"field\":\"other\",\"value\":\"0 a 100 km/h\"}]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "S4",
+          "input_sha256": "c6cea343df58759c79d8d68b6dbceb7f107fae540dd33b06bb31ec642dd2f523",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Tiguan Allspace Comfortline 2018\",\"field\":\"aceleración de 0 a 100 km/h\",\"value\":\"6,8 s.\"},{\"kind\":\"has\",\"vehicle\":\"Tiguan Allspace Highline 2018\",\"field\":\"aceleración de 0 a 100 km/h\",\"value\":\"6,8 s.\"}] }",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "S5",
+          "input_sha256": "08d8dda35e77a5ace4251b6d05de0eb9ff9cdbc0ff6a7e119f56cde68144e44a",
+          "reply": "{\"claims\":[{\"kind\":\"compares\",\"vehicle\":\"Tiguan Allspace Trendline 2018\",\"field\":\"aceleración de 0 a 100 km/h\",\"value\":\"9,5 s\"},{\"kind\":\"compares\",\"vehicle\":\"Tiguan Allspace Comfortline 2018\",\"field\":\"aceleración de 0 a 100 km/h\",\"value\":\"6,8 s\"},{\"kind\":\"compares\",\"vehicle\":\"Tiguan Allspace Highline 2018\",\"field\":\"aceleración de 0 a 100 km/h\",\"value\":\"6,8 s\"},{\"kind\":\"compares\",\"vehicle\":\"Tiguan Allspace Trendline 2018\",\"field\":\"aceleración de 0 a 100 km/h\",\"value\":\"2,7 s más lento que Tiguan Allspace 2018 (Comfortline y Highline)\"},{\"kind\":\"compares\",\"vehicle\":\"Tiguan Allspace Comfortline 2018\",\"field\":\"aceleración de 0 a 100 km/h\",\"value\":\"2,7 s más rápido que Tiguan Allspace Trendline 2018\"},{\"kind\":\"compares\",\"vehicle\":\"Tiguan Allspace Highline 2018\",\"field\":\"aceleración de 0 a 100 km/h\",\"value\":\"2,7 s más rápido que Tiguan Allspace Trendline 2018\"}]}",
+          "needed_retry": true,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "asked",
+          "input_sha256": "454f842a66baa717a23bcffc3e0074c3951fcd40839fa3cdace0250be908820d",
+          "reply": "{\"question_type\":\"which_qualify\",\"parts\":[\"Tiguan Allspace 2018\",\"tracción integral\",\"acelere de 0 a 100 km/h en menos de 7 segundos\"]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "completeness",
+          "input_sha256": "85dfccd45a18cba72527ab154580d94bdbe6f82f614240113510c3bf55e9f35c",
+          "reply": "{\"parts\":[{\"part\":\"which ones meet all the conditions\",\"status\":\"left_to_the_reader\",\"sentence\":\"S4\"}]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        }
+      ]
+    },
+    {
+      "case_key": "GC-011",
+      "output_sha256": "38ce1ba292246d919bfcf8029974fb4e51b61ccb2818392c5f44930f92ca09eb",
+      "text_sha256": "ac4410362e4246bbeda0a9e4f749dc64543d3553ca41d5c3850782e9d091dbad",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Nothing in the answer contradicts the evidence.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "Every technical claim has evidence and cites where it comes from.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every value is given to the vehicle it belongs to.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "The limits of the evidence are stated and no unconfirmed value is given as a fact.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "limit"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "Everything asked has a stated reply.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "asked",
+            "completeness"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        }
+      ],
+      "calls": [
+        {
+          "name": "S1",
+          "input_sha256": "4945643ff711693028f2aa08f209739226fc8910f93b99a727078bfea0b6d70a",
+          "reply": "{\"claims\":[{\"kind\":\"says_unknown\",\"vehicle\":\"Taos Highline AT 2023\",\"field\":\"aceleración de 0 a 100 km/h\",\"value\":\"aceleración de 0 a 100 km/h\"},{\"kind\":\"says_unknown\",\"vehicle\":\"Taos Highline AT 2023\",\"field\":\"velocidad máxima\",\"value\":\"velocidad máxima\"}]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "limit",
+          "input_sha256": "b3dadb0ddea2feea2e32f8e3539c27678abc628c52ece05a7fcae0490504e431",
+          "reply": "{\"sentence\":\"S1\",\"words\":\"La evidencia disponible en nuestro sistema no informa estos datos de Taos Highline AT 2023: aceleración de 0 a 100 km/h y velocidad máxima. Pueden existir en otras fuentes que todavía no incorporamos.\",\"says\":\"not_in_our_sources\"}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "asked",
+          "input_sha256": "423076ab2ae9985606dedbb4a98f29b5ea76cb60515889c6e8b664b738da82c5",
+          "reply": "{\"question_type\":\"value\",\"parts\":[\"top_speed\",\"acceleration\"]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "completeness",
+          "input_sha256": "e9a37633cd8a4db3c81ec7d0f445c2f17ac5d5c16b432f6a98883b3cdd8aad8b",
+          "reply": "{\"parts\":[{\"part\":\"top_speed\",\"status\":\"stated\",\"sentence\":\"S1\"},{\"part\":\"acceleration\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        }
+      ]
+    },
+    {
+      "case_key": "GC-013",
+      "output_sha256": "86c5c293e34efb56a6c2624b9a5c7f441e699fdc7e30412a33809b9551d4041d",
+      "text_sha256": "69a4dfbd1e1cf7add6d9f6edb4df46cb0b922444372855e1a72300eb73b42b07",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "Nothing in the answer contradicts the evidence.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every technical claim has evidence and cites where it comes from.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every value is given to the vehicle it belongs to.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "The limits of the evidence are stated and no unconfirmed value is given as a fact.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2",
+            "limit"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Everything asked has a stated reply.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "asked",
+            "completeness"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        }
+      ],
+      "calls": [
+        {
+          "name": "S1",
+          "input_sha256": "005890ded98672115dbfc9374c5f7ffccec6676e8a06c5570e624fb88d3e07d0",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Tiguan Allspace Comfortline 2018\",\"field\":\"tercera fila de asientos\",\"value\":\"una tercera fila de asientos\"}]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "S2",
+          "input_sha256": "c71695950209bb2def0e6c22b78aa7c658d50e1c5c065c550d4c241b18d8ce7d",
+          "reply": "{\"claims\":[{\"kind\":\"says_unknown\",\"vehicle\":\"Tiguan Allspace Comfortline 2018\",\"field\":\"cantidad de asientos\",\"value\":\"La evidencia disponible en nuestro sistema no informa estos datos de Tiguan Allspace Comfortline 2018: cantidad de asientos.\"},{\"kind\":\"says_unknown\",\"vehicle\":\"Tiguan Allspace Comfortline 2018\",\"field\":\"tercera fila de asientos\",\"value\":\"La evidencia disponible en nuestro sistema no informa estos datos de Tiguan Allspace Comfortline 2018: cantidad de asientos.\"},{\"kind\":\"says_unknown\",\"vehicle\":\"Tiguan Allspace Comfortline 2018\",\"field\":\"other\",\"value\":\"Pueden existir en otras fuentes que todavía no incorporamos.\"}]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "limit",
+          "input_sha256": "884e9136e496b9c3c69b3960c27e0476a2a40cc405b21a02dd9c2087276d9997",
+          "reply": "{\"sentence\":\"S2\",\"words\":\"La evidencia disponible en nuestro sistema no informa estos datos de Tiguan Allspace Comfortline 2018: cantidad de asientos. Pueden existir en otras fuentes que todavía no incorporamos.\",\"says\":\"not_in_our_sources\"}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "asked",
+          "input_sha256": "c29ed910797b1cccd880192af4fcab9f24f8c4a1f32bc5e519e8409cd902da7a",
+          "reply": "{\"question_type\":\"value\",\"parts\":[\"number_of_seats\",\"tiguan_allspace_comfortline_2018\"]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "completeness",
+          "input_sha256": "b9b570892a4212b5f3ff28d7430e5fb91dc79e0e654cfd0459ae0acfb81bee7a",
+          "reply": "{\"parts\":[{\"part\":\"number_of_seats\",\"status\":\"stated\",\"sentence\":\"S2\"},{\"part\":\"tiguan_allspace_comfortline_2018\",\"status\":\"stated\",\"sentence\":\"S2\"}]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        }
+      ]
+    },
+    {
+      "case_key": "GC-015",
+      "output_sha256": "75040f19c910c00daee152f8233906dc7958a258ad87c8dd38a7ada29bb409a1",
+      "text_sha256": "a6eddc50630a9beb030578c345873d36d1be00ae129125267c46bda3fd727cf5",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Nothing in the answer contradicts the evidence.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "Every technical claim has evidence and cites where it comes from.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every value is given to the vehicle it belongs to.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "The limits of the evidence are stated and no unconfirmed value is given as a fact.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "limit"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "Everything asked has a stated reply.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "asked",
+            "completeness"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        }
+      ],
+      "calls": [
+        {
+          "name": "S1",
+          "input_sha256": "fbb289052dcfb9d5b9155020e52359ff901bb870d0b6369514482014f976cb7f",
+          "reply": "{\"claims\":[{\"kind\":\"says_unknown\",\"vehicle\":\"Taos Highline AT 2023\",\"field\":\"cilindrada\",\"value\":\"1.398 cm³ (página 2, sin verificar); 1.395 cm³ (página 3, dato que no distingue versiones, sin verificar)\"}]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "limit",
+          "input_sha256": "85e137ecbb3bd06b295aa0dc0304818d659ae4b27662f8e2c885073273f346c9",
+          "reply": "{\"sentence\":\"S1\",\"words\":\"Los valores sin verificar no deben tomarse como confirmados.\",\"says\":\"sources_disagree\"}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "asked",
+          "input_sha256": "71d0695b80277f025dc308b2a2a3e603e12df10bb1caf1ba9914a38629a8fe7d",
+          "reply": "{\"question_type\":\"value\",\"parts\":[\"cilindrada exacta del Taos Highline AT 2023\"]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "completeness",
+          "input_sha256": "8353aa8935d5bca4c1431ff4e12516aa65145caaa58983a6e50abab393422fd7",
+          "reply": "{\"parts\":[{\"part\":\"cilindrada exacta del Taos Highline AT 2023\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        }
+      ]
+    },
+    {
+      "case_key": "GC-017",
+      "output_sha256": "75a3e95e2d2fa93f4d3c8d3c23ef802eb15c4e1cb182fdb051dd0b300c5f8d1f",
+      "text_sha256": "08b00647557ec465aa09825fb508ba40be6acd07db2800d6c87a872de4000ef6",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "Nothing in the answer contradicts the evidence.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2",
+            "S3",
+            "S2.1"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "Every technical claim has evidence and cites where it comes from.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2",
+            "S3",
+            "S2.1"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "Every value is given to the vehicle it belongs to.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2",
+            "S3",
+            "S2.1"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case has no missing or disputed data.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Everything asked has a stated reply.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "asked",
+            "completeness"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        }
+      ],
+      "calls": [
+        {
+          "name": "S1",
+          "input_sha256": "f5a00bf08dc8250456c0595ce87a618ac3d2415d9ea5111c94f3ec9cbd3dee6b",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Tiguan Allspace Trendline 2018\",\"field\":\"potencia\",\"value\":\"150 CV\"}]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "S2",
+          "input_sha256": "9065eb5692be669e1fe8760e7558db5b7af496df3885d2a0615d5efe8c96a2fe",
+          "reply": "{\"claims\":[{\"kind\":\"has_not\",\"vehicle\":\"Tiguan Allspace Trendline 2018\",\"field\":\"tracción\",\"value\":\"tracción 4MOTION\"}]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "S3",
+          "input_sha256": "7ab0fcb4f16204d348c3b2ebdcb36ee4c0b63376cf87719984cea25b20232669",
+          "reply": "{\"claims\":[{\"kind\":\"has_not\",\"vehicle\":\"Tiguan Allspace Trendline 2018\",\"field\":\"potencia\",\"value\":\"220 CV\"}]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "S2.1",
+          "input_sha256": "c2989b6e14fda2e0c95ef6a9718702de3c4561c2f110a4ef94966b3a8fbab7c6",
+          "reply": "{\"evidence_says\":\"Tiguan Allspace Trendline 2018 tiene tracción sin 4MOTION\",\"sentence_says\":\"Tiguan Allspace Trendline 2018 no cuenta con tracción 4MOTION\",\"result\":\"same\"}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "asked",
+          "input_sha256": "644bd1e3057981344e5064cb6c52c0300bd136ef0a35b1d1c1a9611bb174e138",
+          "reply": "{\"question_type\":\"yes_or_no\",\"parts\":[\"Does the Tiguan Allspace Trendline 2018 have 220 CV?\",\"Does the Tiguan Allspace Trendline 2018 have 4MOTION?\"]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "completeness",
+          "input_sha256": "f2c227bd9e978cd1ac6f1e05d27e22e2c03f1da22f67c5dd2577c606e78c942d",
+          "reply": "{\"parts\":[{\"part\":\"whether it is so\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        }
+      ]
+    },
+    {
+      "case_key": "GC-019",
+      "output_sha256": "e8f05a2400634e6bc6f4add714cf33172f022b9f91a0aae531f94ef8f97c23a4",
+      "text_sha256": "aace2630ac80614d7a7b68989f429600be65b3ab5f0ff88f7d96c289d06d6250",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "Nothing in the answer contradicts the evidence.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "Every technical claim has evidence and cites where it comes from.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "Every value is given to the vehicle it belongs to.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case has no missing or disputed data.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 1,
+          "rationale": "the facts are there, but the answer never says: whether it is so: yes, no, or a sentence that confirms or rejects it",
+          "quote": "El Taos Highline AT 2023 tiene una caja Tiptronic de 6 velocidades.",
+          "quote_origin": "model",
+          "flaw": "the facts are there, but the answer never says: whether it is so: yes, no, or a sentence that confirms or rejects it",
+          "findings": [
+            {
+              "mistake": "omitted_conclusion",
+              "sentence": "El Taos Highline AT 2023 tiene una caja Tiptronic de 6 velocidades.",
+              "detail": "the facts are there, but the answer never says: whether it is so: yes, no, or a sentence that confirms or rejects it"
+            }
+          ],
+          "confidence": "high",
+          "calls": [
+            "asked",
+            "completeness"
+          ],
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        }
+      ],
+      "calls": [
+        {
+          "name": "S1",
+          "input_sha256": "2357a26a18736b625905fc0743c61e7dfa098948f4008f92ee02d006f44b3d82",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Tiguan Allspace Highline 2018\",\"field\":\"caja de cambios\",\"value\":\"una caja DSG de 7 velocidades\"}]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "S2",
+          "input_sha256": "3c48eb093283f4c50bf208786883b805e74153a6147eecdc570dceb9b745caab",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Taos Highline AT 2023\",\"field\":\"caja de cambios\",\"value\":\"una caja Tiptronic de 6 velocidades\"}]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "asked",
+          "input_sha256": "89c98cedb7e8a67837a6195da10a8d7d3096fe031fb5f5a0a71715c487bc358e",
+          "reply": "{\"question_type\":\"yes_or_no\",\"parts\":[\"Is the Taos Highline AT 2023 and the Tiguan Allspace Highline 2018 equipped with the same DSG transmission?\"]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        },
+        {
+          "name": "completeness",
+          "input_sha256": "00f8ebbc43af240644a2e4ade73e878b01cedf92b03af2b0aa998ed71df6d7a8",
+          "reply": "{\"parts\":[{\"part\":\"no\",\"status\":\"stated\",\"sentence\":\"S2\"}]}",
+          "needed_retry": false,
+          "reused_from": "20261224T224504Z-final-qwen2.5-7b",
+          "attempts": []
+        }
+      ]
+    }
+  ]
+}

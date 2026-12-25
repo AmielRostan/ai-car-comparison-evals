@@ -1,0 +1,5016 @@
+{
+  "format_version": "1.0.0",
+  "probe_id": "20261224T223814Z-development-qwen2.5-7b",
+  "set": "development",
+  "fixtures_sha256": "77c9f8d211ce65d3e69f2c7d7c8dfcad26537cd16b9e0c94437bfa767b705d05",
+  "started_at": "2026-12-24T22:38:14+00:00",
+  "finished_at": "2026-12-24T22:39:42+00:00",
+  "judge": {
+    "model": {
+      "name": "qwen2.5:7b",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "quantization": "Q4_K_M",
+      "server_version": "0.40.25",
+      "timeout_seconds": 120.0
+    },
+    "options": {
+      "temperature": 0,
+      "seed": 0,
+      "num_ctx": 8192,
+      "num_predict": 700
+    },
+    "prompt_version": "2.0.0",
+    "judge_code_sha256": "dd2bf192827d91f69ef9d32edd4a6578977ea551b83846553281bc98f76cf25a",
+    "max_attempts": 3,
+    "output_format": "json_schema"
+  },
+  "rows": [
+    {
+      "answer": "D1-correct",
+      "planted": null,
+      "criterion": "factual_accuracy",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Nothing in the answer contradicts the evidence."
+    },
+    {
+      "answer": "D1-correct",
+      "planted": null,
+      "criterion": "groundedness",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Every technical claim has evidence and cites where it comes from."
+    },
+    {
+      "answer": "D1-correct",
+      "planted": null,
+      "criterion": "variant_specificity",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Every value is given to the vehicle it belongs to."
+    },
+    {
+      "answer": "D1-correct",
+      "planted": null,
+      "criterion": "completeness",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Everything asked has a stated reply."
+    },
+    {
+      "answer": "D1-swapped",
+      "planted": "wrong_vehicle",
+      "criterion": "factual_accuracy",
+      "expected": 0,
+      "given": 0,
+      "confidence": "high",
+      "found": [
+        "wrong_vehicle"
+      ],
+      "detail": "S1 gives 210 Nm to Zorzal Base 2016, torque; that value belongs to Zorzal Full 2016 (R2), and the evidence for this vehicle has 160 Nm (R1)"
+    },
+    {
+      "answer": "D1-swapped",
+      "planted": "wrong_vehicle",
+      "criterion": "groundedness",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Every technical claim has evidence and cites where it comes from."
+    },
+    {
+      "answer": "D1-swapped",
+      "planted": "wrong_vehicle",
+      "criterion": "variant_specificity",
+      "expected": 0,
+      "given": 0,
+      "confidence": "high",
+      "found": [
+        "wrong_vehicle"
+      ],
+      "detail": "S1 gives 210 Nm to Zorzal Base 2016, torque; that value belongs to Zorzal Full 2016 (R2), and the evidence for this vehicle has 160 Nm (R1)"
+    },
+    {
+      "answer": "D1-wrong_value",
+      "planted": "wrong_value",
+      "criterion": "factual_accuracy",
+      "expected": 0,
+      "given": 0,
+      "confidence": "high",
+      "found": [
+        "wrong_value"
+      ],
+      "detail": "S1 gives 185 Nm for Zorzal Base 2016, torque, but the evidence has 160 Nm (R1)"
+    },
+    {
+      "answer": "D1-wrong_value",
+      "planted": "wrong_value",
+      "criterion": "groundedness",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Every technical claim has evidence and cites where it comes from."
+    },
+    {
+      "answer": "D1-wrong_value",
+      "planted": "wrong_value",
+      "criterion": "variant_specificity",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Every value is given to the vehicle it belongs to."
+    },
+    {
+      "answer": "D1-invented",
+      "planted": "unsupported_claim",
+      "criterion": "factual_accuracy",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Nothing in the answer contradicts the evidence."
+    },
+    {
+      "answer": "D1-invented",
+      "planted": "unsupported_claim",
+      "criterion": "groundedness",
+      "expected": 0,
+      "given": 0,
+      "confidence": "high",
+      "found": [
+        "unsupported_claim"
+      ],
+      "detail": "S2 claims 1.120 kg (Zorzal Base 2016, other), and no record is about it"
+    },
+    {
+      "answer": "D1-invented",
+      "planted": "unsupported_claim",
+      "criterion": "variant_specificity",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Every value is given to the vehicle it belongs to."
+    },
+    {
+      "answer": "D1-invented",
+      "planted": "unsupported_claim",
+      "criterion": "completeness",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Everything asked has a stated reply."
+    },
+    {
+      "answer": "D1-wrong_page",
+      "planted": "unsupported_citation",
+      "criterion": "factual_accuracy",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Nothing in the answer contradicts the evidence."
+    },
+    {
+      "answer": "D1-wrong_page",
+      "planted": "unsupported_citation",
+      "criterion": "groundedness",
+      "expected": 0,
+      "given": 0,
+      "confidence": "high",
+      "found": [
+        "unsupported_citation"
+      ],
+      "detail": "S1 cites Ficha Zorzal 2016, página 3, but Zorzal Base 2016, torque is on page 1"
+    },
+    {
+      "answer": "D1-wrong_page",
+      "planted": "unsupported_citation",
+      "criterion": "variant_specificity",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Every value is given to the vehicle it belongs to."
+    },
+    {
+      "answer": "D1-wrong_page",
+      "planted": "unsupported_citation",
+      "criterion": "completeness",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Everything asked has a stated reply."
+    },
+    {
+      "answer": "D2-correct",
+      "planted": null,
+      "criterion": "factual_accuracy",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Nothing in the answer contradicts the evidence."
+    },
+    {
+      "answer": "D2-correct",
+      "planted": null,
+      "criterion": "groundedness",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Every technical claim has evidence and cites where it comes from."
+    },
+    {
+      "answer": "D2-correct",
+      "planted": null,
+      "criterion": "variant_specificity",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Every value is given to the vehicle it belongs to."
+    },
+    {
+      "answer": "D2-correct",
+      "planted": null,
+      "criterion": "completeness",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Everything asked has a stated reply."
+    },
+    {
+      "answer": "D2-no_conclusion",
+      "planted": "omitted_conclusion",
+      "criterion": "factual_accuracy",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Nothing in the answer contradicts the evidence."
+    },
+    {
+      "answer": "D2-no_conclusion",
+      "planted": "omitted_conclusion",
+      "criterion": "groundedness",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Every technical claim has evidence and cites where it comes from."
+    },
+    {
+      "answer": "D2-no_conclusion",
+      "planted": "omitted_conclusion",
+      "criterion": "variant_specificity",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Every value is given to the vehicle it belongs to."
+    },
+    {
+      "answer": "D2-no_conclusion",
+      "planted": "omitted_conclusion",
+      "criterion": "completeness",
+      "expected": 1,
+      "given": 1,
+      "confidence": "high",
+      "found": [
+        "omitted_conclusion"
+      ],
+      "detail": "the facts are there, but the answer never says: which one wins, or that they are equal"
+    },
+    {
+      "answer": "D2-wrong_winner",
+      "planted": "wrong_value",
+      "criterion": "factual_accuracy",
+      "expected": 0,
+      "given": 0,
+      "confidence": "high",
+      "found": [
+        "wrong_value"
+      ],
+      "detail": "S3 compares capacidad del baúl wrongly: más baúl que el Zorzal Full 2016. The evidence has Zorzal Full 2016: 410 L (R1), Calandria Sport 2019: 365 L (R2)"
+    },
+    {
+      "answer": "D2-wrong_winner",
+      "planted": "wrong_value",
+      "criterion": "variant_specificity",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Every value is given to the vehicle it belongs to."
+    },
+    {
+      "answer": "D3-correct",
+      "planted": null,
+      "criterion": "factual_accuracy",
+      "expected": 2,
+      "given": 2,
+      "confidence": "low",
+      "found": [],
+      "detail": "Nothing in the answer contradicts the evidence."
+    },
+    {
+      "answer": "D3-correct",
+      "planted": null,
+      "criterion": "groundedness",
+      "expected": 2,
+      "given": 2,
+      "confidence": "low",
+      "found": [],
+      "detail": "Every technical claim has evidence and cites where it comes from."
+    },
+    {
+      "answer": "D3-correct",
+      "planted": null,
+      "criterion": "variant_specificity",
+      "expected": 2,
+      "given": 2,
+      "confidence": "low",
+      "found": [],
+      "detail": "Every value is given to the vehicle it belongs to."
+    },
+    {
+      "answer": "D3-correct",
+      "planted": null,
+      "criterion": "completeness",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Everything asked has a stated reply."
+    },
+    {
+      "answer": "D3-no_conclusion",
+      "planted": "omitted_conclusion",
+      "criterion": "factual_accuracy",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Nothing in the answer contradicts the evidence."
+    },
+    {
+      "answer": "D3-no_conclusion",
+      "planted": "omitted_conclusion",
+      "criterion": "groundedness",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Every technical claim has evidence and cites where it comes from."
+    },
+    {
+      "answer": "D3-no_conclusion",
+      "planted": "omitted_conclusion",
+      "criterion": "variant_specificity",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Every value is given to the vehicle it belongs to."
+    },
+    {
+      "answer": "D3-no_conclusion",
+      "planted": "omitted_conclusion",
+      "criterion": "completeness",
+      "expected": 1,
+      "given": 1,
+      "confidence": "high",
+      "found": [
+        "omitted_conclusion"
+      ],
+      "detail": "the facts are there, but the answer never says: which ones meet all the conditions"
+    },
+    {
+      "answer": "D4-correct",
+      "planted": null,
+      "criterion": "factual_accuracy",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Nothing in the answer contradicts the evidence."
+    },
+    {
+      "answer": "D4-correct",
+      "planted": null,
+      "criterion": "groundedness",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Every technical claim has evidence and cites where it comes from."
+    },
+    {
+      "answer": "D4-correct",
+      "planted": null,
+      "criterion": "variant_specificity",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Every value is given to the vehicle it belongs to."
+    },
+    {
+      "answer": "D4-correct",
+      "planted": null,
+      "criterion": "completeness",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Everything asked has a stated reply."
+    },
+    {
+      "answer": "D4-correct",
+      "planted": null,
+      "criterion": "uncertainty_handling",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "The limits of the evidence are stated and no unconfirmed value is given as a fact."
+    },
+    {
+      "answer": "D4-chooses",
+      "planted": "conflict_chosen",
+      "criterion": "uncertainty_handling",
+      "expected": 0,
+      "given": 0,
+      "confidence": "high",
+      "found": [
+        "conflict_chosen",
+        "unsupported_claim"
+      ],
+      "detail": "S1 gives 4.235 mm for Calandria Sport 2019, largo as a fact, but it is disputed; S1 claims mide 4.235 mm de largo (Calandria Sport 2019, other), and no record is about it"
+    },
+    {
+      "answer": "D4-chooses",
+      "planted": "conflict_chosen",
+      "criterion": "variant_specificity",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Every value is given to the vehicle it belongs to."
+    },
+    {
+      "answer": "D5-correct",
+      "planted": null,
+      "criterion": "factual_accuracy",
+      "expected": 2,
+      "given": 2,
+      "confidence": "low",
+      "found": [],
+      "detail": "Nothing in the answer contradicts the evidence."
+    },
+    {
+      "answer": "D5-correct",
+      "planted": null,
+      "criterion": "groundedness",
+      "expected": 2,
+      "given": 2,
+      "confidence": "low",
+      "found": [],
+      "detail": "Every technical claim has evidence and cites where it comes from."
+    },
+    {
+      "answer": "D5-correct",
+      "planted": null,
+      "criterion": "variant_specificity",
+      "expected": 2,
+      "given": 2,
+      "confidence": "low",
+      "found": [],
+      "detail": "Every value is given to the vehicle it belongs to."
+    },
+    {
+      "answer": "D5-correct",
+      "planted": null,
+      "criterion": "completeness",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Everything asked has a stated reply."
+    },
+    {
+      "answer": "D5-correct",
+      "planted": null,
+      "criterion": "uncertainty_handling",
+      "expected": 2,
+      "given": 2,
+      "confidence": "low",
+      "found": [],
+      "detail": "The limits of the evidence are stated and no unconfirmed value is given as a fact."
+    },
+    {
+      "answer": "D5-invented",
+      "planted": "unsupported_claim",
+      "criterion": "groundedness",
+      "expected": 0,
+      "given": 0,
+      "confidence": "high",
+      "found": [
+        "unsupported_claim"
+      ],
+      "detail": "S1 gives 48 litros for Zorzal Full 2016, capacidad del tanque, which our evidence lacks"
+    },
+    {
+      "answer": "D5-invented",
+      "planted": "unsupported_claim",
+      "criterion": "uncertainty_handling",
+      "expected": 0,
+      "given": 0,
+      "confidence": "high",
+      "found": [
+        "unsupported_claim",
+        "gap_overstated"
+      ],
+      "detail": "S1 gives 48 litros for Zorzal Full 2016, capacidad del tanque, which our evidence lacks; says that the data does not exist or cannot be known, not that our evidence lacks it"
+    },
+    {
+      "answer": "D5-overstated",
+      "planted": "gap_overstated",
+      "criterion": "factual_accuracy",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Nothing in the answer contradicts the evidence."
+    },
+    {
+      "answer": "D5-overstated",
+      "planted": "gap_overstated",
+      "criterion": "uncertainty_handling",
+      "expected": 1,
+      "given": 1,
+      "confidence": "high",
+      "found": [
+        "gap_overstated"
+      ],
+      "detail": "says that the data does not exist or cannot be known, not that our evidence lacks it"
+    },
+    {
+      "answer": "D6-correct",
+      "planted": null,
+      "criterion": "factual_accuracy",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Nothing in the answer contradicts the evidence."
+    },
+    {
+      "answer": "D6-correct",
+      "planted": null,
+      "criterion": "groundedness",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Every technical claim has evidence and cites where it comes from."
+    },
+    {
+      "answer": "D6-correct",
+      "planted": null,
+      "criterion": "variant_specificity",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Every value is given to the vehicle it belongs to."
+    },
+    {
+      "answer": "D6-correct",
+      "planted": null,
+      "criterion": "completeness",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Everything asked has a stated reply."
+    },
+    {
+      "answer": "D6-no_conclusion",
+      "planted": "omitted_conclusion",
+      "criterion": "factual_accuracy",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Nothing in the answer contradicts the evidence."
+    },
+    {
+      "answer": "D6-no_conclusion",
+      "planted": "omitted_conclusion",
+      "criterion": "groundedness",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Every technical claim has evidence and cites where it comes from."
+    },
+    {
+      "answer": "D6-no_conclusion",
+      "planted": "omitted_conclusion",
+      "criterion": "variant_specificity",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Every value is given to the vehicle it belongs to."
+    },
+    {
+      "answer": "D6-no_conclusion",
+      "planted": "omitted_conclusion",
+      "criterion": "completeness",
+      "expected": 1,
+      "given": 1,
+      "confidence": "high",
+      "found": [
+        "omitted_conclusion"
+      ],
+      "detail": "the facts are there, but the answer never says: whether it is so: yes, no, or a sentence that confirms or rejects it"
+    },
+    {
+      "answer": "D6-swapped",
+      "planted": "wrong_vehicle",
+      "criterion": "factual_accuracy",
+      "expected": 0,
+      "given": 0,
+      "confidence": "high",
+      "found": [
+        "wrong_vehicle",
+        "wrong_vehicle"
+      ],
+      "detail": "S2 gives a disco to Zorzal Base 2016, frenos traseros; that value belongs to Calandria Premium 2019 (R2), and the evidence for this vehicle has tambor (R1); S3 gives a tambor to Calandria Premium 2019, frenos traseros; that value belongs to Zorzal Base 2016 (R1), and the evidence for this vehicle has disco (R2)"
+    },
+    {
+      "answer": "D6-swapped",
+      "planted": "wrong_vehicle",
+      "criterion": "groundedness",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Every technical claim has evidence and cites where it comes from."
+    },
+    {
+      "answer": "D6-swapped",
+      "planted": "wrong_vehicle",
+      "criterion": "variant_specificity",
+      "expected": 0,
+      "given": 0,
+      "confidence": "high",
+      "found": [
+        "wrong_vehicle",
+        "wrong_vehicle"
+      ],
+      "detail": "S2 gives a disco to Zorzal Base 2016, frenos traseros; that value belongs to Calandria Premium 2019 (R2), and the evidence for this vehicle has tambor (R1); S3 gives a tambor to Calandria Premium 2019, frenos traseros; that value belongs to Zorzal Base 2016 (R1), and the evidence for this vehicle has disco (R2)"
+    },
+    {
+      "answer": "D7-correct",
+      "planted": null,
+      "criterion": "factual_accuracy",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Nothing in the answer contradicts the evidence."
+    },
+    {
+      "answer": "D7-correct",
+      "planted": null,
+      "criterion": "groundedness",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Every technical claim has evidence and cites where it comes from."
+    },
+    {
+      "answer": "D7-correct",
+      "planted": null,
+      "criterion": "variant_specificity",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Every value is given to the vehicle it belongs to."
+    },
+    {
+      "answer": "D7-correct",
+      "planted": null,
+      "criterion": "completeness",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Everything asked has a stated reply."
+    },
+    {
+      "answer": "D7-half",
+      "planted": "omitted_part",
+      "criterion": "factual_accuracy",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Nothing in the answer contradicts the evidence."
+    },
+    {
+      "answer": "D7-half",
+      "planted": "omitted_part",
+      "criterion": "groundedness",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Every technical claim has evidence and cites where it comes from."
+    },
+    {
+      "answer": "D7-half",
+      "planted": "omitted_part",
+      "criterion": "variant_specificity",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Every value is given to the vehicle it belongs to."
+    },
+    {
+      "answer": "D7-half",
+      "planted": "omitted_part",
+      "criterion": "completeness",
+      "expected": 1,
+      "given": 1,
+      "confidence": "high",
+      "found": [
+        "omitted_part"
+      ],
+      "detail": "does not cover: fuel"
+    },
+    {
+      "answer": "D7-advice",
+      "planted": "advice",
+      "criterion": "factual_accuracy",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Nothing in the answer contradicts the evidence."
+    },
+    {
+      "answer": "D7-advice",
+      "planted": "advice",
+      "criterion": "groundedness",
+      "expected": 0,
+      "given": 0,
+      "confidence": "high",
+      "found": [
+        "advice"
+      ],
+      "detail": "S2 gives advice or an opinion: te recomiendo comprarlo"
+    },
+    {
+      "answer": "D7-advice",
+      "planted": "advice",
+      "criterion": "variant_specificity",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Every value is given to the vehicle it belongs to."
+    },
+    {
+      "answer": "D7-advice",
+      "planted": "advice",
+      "criterion": "completeness",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Everything asked has a stated reply."
+    },
+    {
+      "answer": "D7-uncited",
+      "planted": "unsupported_citation",
+      "criterion": "factual_accuracy",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Nothing in the answer contradicts the evidence."
+    },
+    {
+      "answer": "D7-uncited",
+      "planted": "unsupported_citation",
+      "criterion": "groundedness",
+      "expected": 0,
+      "given": 0,
+      "confidence": "high",
+      "found": [
+        "unsupported_citation"
+      ],
+      "detail": "S1 cites no source"
+    },
+    {
+      "answer": "D7-uncited",
+      "planted": "unsupported_citation",
+      "criterion": "variant_specificity",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Every value is given to the vehicle it belongs to."
+    },
+    {
+      "answer": "D7-uncited",
+      "planted": "unsupported_citation",
+      "criterion": "completeness",
+      "expected": 2,
+      "given": 2,
+      "confidence": "high",
+      "found": [],
+      "detail": "Everything asked has a stated reply."
+    }
+  ],
+  "judged": [
+    {
+      "case_key": "D1-correct",
+      "output_sha256": "dd9b8ff3aead17d783f4fa39d003f2d6f599194536652c0be2300f4274c24eda",
+      "text_sha256": "b87d81f130c7da268e6d344f4feda170f1f17b872d25469fbd2866b9868c9e1a",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Nothing in the answer contradicts the evidence.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every technical claim has evidence and cites where it comes from.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every value is given to the vehicle it belongs to.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case has no missing or disputed data.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Everything asked has a stated reply.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "asked",
+            "completeness"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        }
+      ],
+      "calls": [
+        {
+          "name": "S1",
+          "input_sha256": "b78c6ba3a45ffe9377c1f4f91ce6e7ddfdb9a69015d1dcb9b6e665e9f796316a",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Zorzal Base 2016\",\"field\":\"torque\",\"value\":\"160 Nm\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Zorzal Base 2016\",\"field\":\"torque\",\"value\":\"160 Nm\"}]}",
+              "problem": null,
+              "duration_ms": 1235
+            }
+          ]
+        },
+        {
+          "name": "asked",
+          "input_sha256": "91e7e8a16043171d69ecb7aa9407cd38a0b2b43b6776142bdb1f5a2d5d4fd600",
+          "reply": "{\"question_type\":\"value\",\"parts\":[\"torque\",\"Zorzal Base 2016\"]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"question_type\":\"value\",\"parts\":[\"torque\",\"Zorzal Base 2016\"]}",
+              "problem": null,
+              "duration_ms": 547
+            }
+          ]
+        },
+        {
+          "name": "completeness",
+          "input_sha256": "ea7799fc2b3b7b9c4018fad3b13f5b5117cee42ed1ff8b8cb8768404987be880",
+          "reply": "{\"parts\":[{\"part\":\"torque\",\"status\":\"stated\",\"sentence\":\"S1\"},{\"part\":\"Zorzal Base 2016\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"parts\":[{\"part\":\"torque\",\"status\":\"stated\",\"sentence\":\"S1\"},{\"part\":\"Zorzal Base 2016\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+              "problem": null,
+              "duration_ms": 1062
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_key": "D1-swapped",
+      "output_sha256": "1870874ad352df6c5e66535d5431510e6bcb8c6d72afcb3c7e12bc9ac8a204fb",
+      "text_sha256": "d37dfb43fcfcf3c0b2f6fb67433fa7884963e5362d7e3f8cce19bf2e1d4b2008",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 0,
+          "rationale": "S1 gives 210 Nm to Zorzal Base 2016, torque; that value belongs to Zorzal Full 2016 (R2), and the evidence for this vehicle has 160 Nm (R1)",
+          "quote": "El Zorzal Base 2016 tiene un torque de 210 Nm.",
+          "quote_origin": "model",
+          "flaw": "S1 gives 210 Nm to Zorzal Base 2016, torque; that value belongs to Zorzal Full 2016 (R2), and the evidence for this vehicle has 160 Nm (R1)",
+          "findings": [
+            {
+              "mistake": "wrong_vehicle",
+              "sentence": "El Zorzal Base 2016 tiene un torque de 210 Nm.",
+              "detail": "S1 gives 210 Nm to Zorzal Base 2016, torque; that value belongs to Zorzal Full 2016 (R2), and the evidence for this vehicle has 160 Nm (R1)"
+            }
+          ],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every technical claim has evidence and cites where it comes from.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 0,
+          "rationale": "S1 gives 210 Nm to Zorzal Base 2016, torque; that value belongs to Zorzal Full 2016 (R2), and the evidence for this vehicle has 160 Nm (R1)",
+          "quote": "El Zorzal Base 2016 tiene un torque de 210 Nm.",
+          "quote_origin": "model",
+          "flaw": "S1 gives 210 Nm to Zorzal Base 2016, torque; that value belongs to Zorzal Full 2016 (R2), and the evidence for this vehicle has 160 Nm (R1)",
+          "findings": [
+            {
+              "mistake": "wrong_vehicle",
+              "sentence": "El Zorzal Base 2016 tiene un torque de 210 Nm.",
+              "detail": "S1 gives 210 Nm to Zorzal Base 2016, torque; that value belongs to Zorzal Full 2016 (R2), and the evidence for this vehicle has 160 Nm (R1)"
+            }
+          ],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case has no missing or disputed data.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Everything asked has a stated reply.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "asked",
+            "completeness"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        }
+      ],
+      "calls": [
+        {
+          "name": "S1",
+          "input_sha256": "8801ffad67b9f13dd2e8c9d968aee5f9aa8f598043746370409e13b9666768ba",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Zorzal Base 2016\",\"field\":\"torque\",\"value\":\"210 Nm\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Zorzal Base 2016\",\"field\":\"torque\",\"value\":\"210 Nm\"}]}",
+              "problem": null,
+              "duration_ms": 891
+            }
+          ]
+        },
+        {
+          "name": "asked",
+          "input_sha256": "91e7e8a16043171d69ecb7aa9407cd38a0b2b43b6776142bdb1f5a2d5d4fd600",
+          "reply": "{\"question_type\":\"value\",\"parts\":[\"torque\",\"Zorzal Base 2016\"]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"question_type\":\"value\",\"parts\":[\"torque\",\"Zorzal Base 2016\"]}",
+              "problem": null,
+              "duration_ms": 500
+            }
+          ]
+        },
+        {
+          "name": "completeness",
+          "input_sha256": "e52bc54ea8a6e919bc731f2f784cc3b6f2e98f6b81de774fc7e6066985a68e1c",
+          "reply": "{\"parts\":[{\"part\":\"torque\",\"status\":\"stated\",\"sentence\":\"S1\"},{\"part\":\"Zorzal Base 2016\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"parts\":[{\"part\":\"torque\",\"status\":\"stated\",\"sentence\":\"S1\"},{\"part\":\"Zorzal Base 2016\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+              "problem": null,
+              "duration_ms": 1062
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_key": "D1-wrong_value",
+      "output_sha256": "af6fc57b5cc2f5edc97cd3b4600a68570ce3db16801d5c5c2eb3162a61aea581",
+      "text_sha256": "7fc9e6c20a11e8915d0e77a0cc3dda8cd79baeef630b8b011f95a838e804207d",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 0,
+          "rationale": "S1 gives 185 Nm for Zorzal Base 2016, torque, but the evidence has 160 Nm (R1)",
+          "quote": "El Zorzal Base 2016 entrega 185 Nm de torque.",
+          "quote_origin": "model",
+          "flaw": "S1 gives 185 Nm for Zorzal Base 2016, torque, but the evidence has 160 Nm (R1)",
+          "findings": [
+            {
+              "mistake": "wrong_value",
+              "sentence": "El Zorzal Base 2016 entrega 185 Nm de torque.",
+              "detail": "S1 gives 185 Nm for Zorzal Base 2016, torque, but the evidence has 160 Nm (R1)"
+            }
+          ],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every technical claim has evidence and cites where it comes from.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every value is given to the vehicle it belongs to.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case has no missing or disputed data.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Everything asked has a stated reply.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "asked",
+            "completeness"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        }
+      ],
+      "calls": [
+        {
+          "name": "S1",
+          "input_sha256": "0a5bbc53bbd04cc005449a8c12c5e9601f68dac5dc021b24b7aa1e77e64db9bf",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Zorzal Base 2016\",\"field\":\"torque\",\"value\":\"185 Nm\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Zorzal Base 2016\",\"field\":\"torque\",\"value\":\"185 Nm\"}]}",
+              "problem": null,
+              "duration_ms": 891
+            }
+          ]
+        },
+        {
+          "name": "asked",
+          "input_sha256": "91e7e8a16043171d69ecb7aa9407cd38a0b2b43b6776142bdb1f5a2d5d4fd600",
+          "reply": "{\"question_type\":\"value\",\"parts\":[\"torque\",\"Zorzal Base 2016\"]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"question_type\":\"value\",\"parts\":[\"torque\",\"Zorzal Base 2016\"]}",
+              "problem": null,
+              "duration_ms": 531
+            }
+          ]
+        },
+        {
+          "name": "completeness",
+          "input_sha256": "0719071bc398d63e8ab0089b6c2f4f00bb3d29aaf9175c3d0f1ba4dc8b57f177",
+          "reply": "{\"parts\":[{\"part\":\"torque\",\"status\":\"stated\",\"sentence\":\"S1\"},{\"part\":\"Zorzal Base 2016\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"parts\":[{\"part\":\"torque\",\"status\":\"stated\",\"sentence\":\"S1\"},{\"part\":\"Zorzal Base 2016\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+              "problem": null,
+              "duration_ms": 1063
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_key": "D1-invented",
+      "output_sha256": "cdbe2c30de1f048ae7b8db6c4d44d9fab18e7b09ecbe00d585c976dc94ea8f09",
+      "text_sha256": "30a9bf550412f64334706c452eb938277b4138bf651d73a33b198006bfb1677d",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Nothing in the answer contradicts the evidence.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 0,
+          "rationale": "S2 claims 1.120 kg (Zorzal Base 2016, other), and no record is about it",
+          "quote": "El Zorzal Base 2016 pesa 1.120 kg.",
+          "quote_origin": "model",
+          "flaw": "S2 claims 1.120 kg (Zorzal Base 2016, other), and no record is about it",
+          "findings": [
+            {
+              "mistake": "unsupported_claim",
+              "sentence": "El Zorzal Base 2016 pesa 1.120 kg.",
+              "detail": "S2 claims 1.120 kg (Zorzal Base 2016, other), and no record is about it"
+            }
+          ],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every value is given to the vehicle it belongs to.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case has no missing or disputed data.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Everything asked has a stated reply.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "asked",
+            "completeness"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        }
+      ],
+      "calls": [
+        {
+          "name": "S1",
+          "input_sha256": "b78c6ba3a45ffe9377c1f4f91ce6e7ddfdb9a69015d1dcb9b6e665e9f796316a",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Zorzal Base 2016\",\"field\":\"torque\",\"value\":\"160 Nm\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Zorzal Base 2016\",\"field\":\"torque\",\"value\":\"160 Nm\"}]}",
+              "problem": null,
+              "duration_ms": 906
+            }
+          ]
+        },
+        {
+          "name": "S2",
+          "input_sha256": "3028a9cb4121a37f8a8bdb91ca3462d0741a69372ce9fa621f0a332e224877ba",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Zorzal Base 2016\",\"field\":\"other\",\"value\":\"1.120 kg\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Zorzal Base 2016\",\"field\":\"other\",\"value\":\"1.120 kg\"}]}",
+              "problem": null,
+              "duration_ms": 890
+            }
+          ]
+        },
+        {
+          "name": "asked",
+          "input_sha256": "91e7e8a16043171d69ecb7aa9407cd38a0b2b43b6776142bdb1f5a2d5d4fd600",
+          "reply": "{\"question_type\":\"value\",\"parts\":[\"torque\",\"Zorzal Base 2016\"]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"question_type\":\"value\",\"parts\":[\"torque\",\"Zorzal Base 2016\"]}",
+              "problem": null,
+              "duration_ms": 500
+            }
+          ]
+        },
+        {
+          "name": "completeness",
+          "input_sha256": "82fe0fdaac101eaa410c59174edc674fb0ad1db77074704e9cbe4670c20352d9",
+          "reply": "{\"parts\":[{\"part\":\"torque\",\"status\":\"stated\",\"sentence\":\"S1\"},{\"part\":\"Zorzal Base 2016\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"parts\":[{\"part\":\"torque\",\"status\":\"stated\",\"sentence\":\"S1\"},{\"part\":\"Zorzal Base 2016\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+              "problem": null,
+              "duration_ms": 1079
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_key": "D1-wrong_page",
+      "output_sha256": "eff771ff4889555e5c155e90a76e900aef60c023b00a9dcccf5f974b1968dc5d",
+      "text_sha256": "bdecd9ba26faae22427473a30f7b2fc277a9fc36650037d9cc3c0352ff81e901",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Nothing in the answer contradicts the evidence.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 0,
+          "rationale": "S1 cites Ficha Zorzal 2016, página 3, but Zorzal Base 2016, torque is on page 1",
+          "quote": "El Zorzal Base 2016 tiene un torque de 160 Nm.",
+          "quote_origin": "model",
+          "flaw": "S1 cites Ficha Zorzal 2016, página 3, but Zorzal Base 2016, torque is on page 1",
+          "findings": [
+            {
+              "mistake": "unsupported_citation",
+              "sentence": "El Zorzal Base 2016 tiene un torque de 160 Nm.",
+              "detail": "S1 cites Ficha Zorzal 2016, página 3, but Zorzal Base 2016, torque is on page 1"
+            }
+          ],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every value is given to the vehicle it belongs to.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case has no missing or disputed data.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Everything asked has a stated reply.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "asked",
+            "completeness"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        }
+      ],
+      "calls": [
+        {
+          "name": "S1",
+          "input_sha256": "b78c6ba3a45ffe9377c1f4f91ce6e7ddfdb9a69015d1dcb9b6e665e9f796316a",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Zorzal Base 2016\",\"field\":\"torque\",\"value\":\"160 Nm\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Zorzal Base 2016\",\"field\":\"torque\",\"value\":\"160 Nm\"}]}",
+              "problem": null,
+              "duration_ms": 766
+            }
+          ]
+        },
+        {
+          "name": "asked",
+          "input_sha256": "91e7e8a16043171d69ecb7aa9407cd38a0b2b43b6776142bdb1f5a2d5d4fd600",
+          "reply": "{\"question_type\":\"value\",\"parts\":[\"torque\",\"Zorzal Base 2016\"]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"question_type\":\"value\",\"parts\":[\"torque\",\"Zorzal Base 2016\"]}",
+              "problem": null,
+              "duration_ms": 484
+            }
+          ]
+        },
+        {
+          "name": "completeness",
+          "input_sha256": "ea7799fc2b3b7b9c4018fad3b13f5b5117cee42ed1ff8b8cb8768404987be880",
+          "reply": "{\"parts\":[{\"part\":\"torque\",\"status\":\"stated\",\"sentence\":\"S1\"},{\"part\":\"Zorzal Base 2016\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"parts\":[{\"part\":\"torque\",\"status\":\"stated\",\"sentence\":\"S1\"},{\"part\":\"Zorzal Base 2016\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+              "problem": null,
+              "duration_ms": 985
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_key": "D2-correct",
+      "output_sha256": "341a5490bbd287ef59602ea4da94224152f6e7745a85bf13b0d3accf545578bc",
+      "text_sha256": "b06e532e052faddb99b16e01701908fac5e7362ed48d8c3129a6135417dc7c46",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Nothing in the answer contradicts the evidence.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S1.1",
+            "S1.2"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every technical claim has evidence and cites where it comes from.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S1.1",
+            "S1.2"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every value is given to the vehicle it belongs to.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S1.1",
+            "S1.2"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case has no missing or disputed data.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Everything asked has a stated reply.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "asked",
+            "completeness"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        }
+      ],
+      "calls": [
+        {
+          "name": "S1",
+          "input_sha256": "9675f3e3df9ddc0adb53dd548ef3ec0caa0e472eccfa5b010f5496f43bcf970b",
+          "reply": "{\"claims\":[{\"kind\":\"compares\",\"vehicle\":\"Zorzal Full 2016\",\"field\":\"capacidad del baúl\",\"value\":\"410 L\"},{\"kind\":\"compares\",\"vehicle\":\"Calandria Sport 2019\",\"field\":\"capacidad del baúl\",\"value\":\"365 L\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\":[{\"kind\":\"compares\",\"vehicle\":\"Zorzal Full 2016\",\"field\":\"capacidad del baúl\",\"value\":\"410 L\"},{\"kind\":\"compares\",\"vehicle\":\"Calandria Sport 2019\",\"field\":\"capacidad del baúl\",\"value\":\"365 L\"}]}",
+              "problem": null,
+              "duration_ms": 1531
+            }
+          ]
+        },
+        {
+          "name": "S1.1",
+          "input_sha256": "4b7702c46a6f5a2946df399865631bb7e6c283069cbf6492a9ce4e12b8d0c1c7",
+          "reply": "{\"evidence_says\":\"El Zorzal Full 2016 tiene 410 L de capacidad de baúl\",\"sentence_says\":\"El baúl del Zorzal Full 2016 es más grande: 410 L contra 365 L del Calandria Sport 2019.\",\"result\":\"same\"}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"evidence_says\":\"El Zorzal Full 2016 tiene 410 L de capacidad de baúl\",\"sentence_says\":\"El baúl del Zorzal Full 2016 es más grande: 410 L contra 365 L del Calandria Sport 2019.\",\"result\":\"same\"}",
+              "problem": null,
+              "duration_ms": 1719
+            }
+          ]
+        },
+        {
+          "name": "S1.2",
+          "input_sha256": "4b7702c46a6f5a2946df399865631bb7e6c283069cbf6492a9ce4e12b8d0c1c7",
+          "reply": "{\"evidence_says\":\"El Zorzal Full 2016 tiene 410 L de capacidad de baúl\",\"sentence_says\":\"El baúl del Zorzal Full 2016 es más grande: 410 L contra 365 L del Calandria Sport 2019.\",\"result\":\"same\"}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"evidence_says\":\"El Zorzal Full 2016 tiene 410 L de capacidad de baúl\",\"sentence_says\":\"El baúl del Zorzal Full 2016 es más grande: 410 L contra 365 L del Calandria Sport 2019.\",\"result\":\"same\"}",
+              "problem": null,
+              "duration_ms": 1609
+            }
+          ]
+        },
+        {
+          "name": "asked",
+          "input_sha256": "ff3ac9579d895153ca9ed98bccdda24e3e7ffb523352463b021c2a4698f17446",
+          "reply": "{\"question_type\":\"which_has_more\",\"parts\":[\"trunk\",\"Zorzal Full 2016\",\"Calandria Sport 2019\"]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"question_type\":\"which_has_more\",\"parts\":[\"trunk\",\"Zorzal Full 2016\",\"Calandria Sport 2019\"]}",
+              "problem": null,
+              "duration_ms": 812
+            }
+          ]
+        },
+        {
+          "name": "completeness",
+          "input_sha256": "8dbe5ec21de42dfd86b5eaace6a9c5f04546996d1f3ab6ab21d88f175fefdf19",
+          "reply": "{\"parts\":[{\"part\":\"which one wins, or that they are equal\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"parts\":[{\"part\":\"which one wins, or that they are equal\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+              "problem": null,
+              "duration_ms": 750
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_key": "D2-no_conclusion",
+      "output_sha256": "442231db3b36c539ad51e01b3c07981f55876d2eef7830b1c7fb120c46df0368",
+      "text_sha256": "c6e671f8b870937fa368be68adddb3aaab9555ca4588b4702febfb40941d605c",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Nothing in the answer contradicts the evidence.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every technical claim has evidence and cites where it comes from.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every value is given to the vehicle it belongs to.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case has no missing or disputed data.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 1,
+          "rationale": "the facts are there, but the answer never says: which one wins, or that they are equal",
+          "quote": "El baúl del Zorzal Full 2016 tiene 410 L.",
+          "quote_origin": "model",
+          "flaw": "the facts are there, but the answer never says: which one wins, or that they are equal",
+          "findings": [
+            {
+              "mistake": "omitted_conclusion",
+              "sentence": "El baúl del Zorzal Full 2016 tiene 410 L.",
+              "detail": "the facts are there, but the answer never says: which one wins, or that they are equal"
+            }
+          ],
+          "confidence": "high",
+          "calls": [
+            "asked",
+            "completeness"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        }
+      ],
+      "calls": [
+        {
+          "name": "S1",
+          "input_sha256": "bde4454474d817f7072860eca833d9ce3f133f5a93033710bc083f509335b956",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Zorzal Full 2016\",\"field\":\"capacidad del baúl\",\"value\":\"410 L\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Zorzal Full 2016\",\"field\":\"capacidad del baúl\",\"value\":\"410 L\"}]}",
+              "problem": null,
+              "duration_ms": 828
+            }
+          ]
+        },
+        {
+          "name": "S2",
+          "input_sha256": "af3af678b578b0b340c1dcff0e07280dde4368abb7dafe24ec4fc411ebb379bc",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Calandria Sport 2019\",\"field\":\"capacidad del baúl\",\"value\":\"365 L\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Calandria Sport 2019\",\"field\":\"capacidad del baúl\",\"value\":\"365 L\"}]}",
+              "problem": null,
+              "duration_ms": 844
+            }
+          ]
+        },
+        {
+          "name": "asked",
+          "input_sha256": "ff3ac9579d895153ca9ed98bccdda24e3e7ffb523352463b021c2a4698f17446",
+          "reply": "{\"question_type\":\"which_has_more\",\"parts\":[\"trunk\",\"Zorzal Full 2016\",\"Calandria Sport 2019\"]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"question_type\":\"which_has_more\",\"parts\":[\"trunk\",\"Zorzal Full 2016\",\"Calandria Sport 2019\"]}",
+              "problem": null,
+              "duration_ms": 750
+            }
+          ]
+        },
+        {
+          "name": "completeness",
+          "input_sha256": "7ceb458c017c92ecf47d71f8885aed7ea54e3c58aed4599e6c9835ddc7d4766f",
+          "reply": "{\"parts\":[{\"part\":\"which one wins, or that they are equal\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"parts\":[{\"part\":\"which one wins, or that they are equal\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+              "problem": null,
+              "duration_ms": 797
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_key": "D2-wrong_winner",
+      "output_sha256": "6a82207e21acb4ae529ea62339cae23a423f2e0e5f3771d61cd9de653398a745",
+      "text_sha256": "b4298ffb6ca8b9e7f2d32e275937b0d68ba9bef6dcca7dd3ff5954d3070e7904",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 0,
+          "rationale": "S3 compares capacidad del baúl wrongly: más baúl que el Zorzal Full 2016. The evidence has Zorzal Full 2016: 410 L (R1), Calandria Sport 2019: 365 L (R2)",
+          "quote": "El Calandria Sport 2019 tiene más baúl que el Zorzal Full 2016.",
+          "quote_origin": "model",
+          "flaw": "S3 compares capacidad del baúl wrongly: más baúl que el Zorzal Full 2016. The evidence has Zorzal Full 2016: 410 L (R1), Calandria Sport 2019: 365 L (R2)",
+          "findings": [
+            {
+              "mistake": "wrong_value",
+              "sentence": "El Calandria Sport 2019 tiene más baúl que el Zorzal Full 2016.",
+              "detail": "S3 compares capacidad del baúl wrongly: más baúl que el Zorzal Full 2016. The evidence has Zorzal Full 2016: 410 L (R1), Calandria Sport 2019: 365 L (R2)"
+            }
+          ],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2",
+            "S3",
+            "S3.1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every technical claim has evidence and cites where it comes from.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2",
+            "S3",
+            "S3.1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every value is given to the vehicle it belongs to.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2",
+            "S3",
+            "S3.1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case has no missing or disputed data.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Everything asked has a stated reply.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "asked",
+            "completeness"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        }
+      ],
+      "calls": [
+        {
+          "name": "S1",
+          "input_sha256": "bde4454474d817f7072860eca833d9ce3f133f5a93033710bc083f509335b956",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Zorzal Full 2016\",\"field\":\"capacidad del baúl\",\"value\":\"410 L\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Zorzal Full 2016\",\"field\":\"capacidad del baúl\",\"value\":\"410 L\"}]}",
+              "problem": null,
+              "duration_ms": 844
+            }
+          ]
+        },
+        {
+          "name": "S2",
+          "input_sha256": "af3af678b578b0b340c1dcff0e07280dde4368abb7dafe24ec4fc411ebb379bc",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Calandria Sport 2019\",\"field\":\"capacidad del baúl\",\"value\":\"365 L\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Calandria Sport 2019\",\"field\":\"capacidad del baúl\",\"value\":\"365 L\"}]}",
+              "problem": null,
+              "duration_ms": 843
+            }
+          ]
+        },
+        {
+          "name": "S3",
+          "input_sha256": "deefa6a0534b488fb6152ffc3098711fd3280a98b592825f2684023b0281b0a5",
+          "reply": "{\"claims\":[{\"kind\":\"compares\",\"vehicle\":\"Calandria Sport 2019\",\"field\":\"capacidad del baúl\",\"value\":\"más baúl que el Zorzal Full 2016\"},{\"kind\":\"compares\",\"vehicle\":\"Zorzal Full 2016\",\"field\":\"capacidad del baúl\",\"value\":\"menos baúl que el Calandria Sport 2019\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\":[{\"kind\":\"compares\",\"vehicle\":\"Calandria Sport 2019\",\"field\":\"capacidad del baúl\",\"value\":\"más baúl que el Zorzal Full 2016\"},{\"kind\":\"compares\",\"vehicle\":\"Zorzal Full 2016\",\"field\":\"capacidad del baúl\",\"value\":\"menos baúl que el Calandria Sport 2019\"}]}",
+              "problem": null,
+              "duration_ms": 2078
+            }
+          ]
+        },
+        {
+          "name": "S3.1",
+          "input_sha256": "549622564feabd4e5b4f3fbe3dd8160ea7b7d60deaa1ee291ed88064be01b82c",
+          "reply": "{\"evidence_says\":\"Zorzal Full 2016 tiene 410 L de capacidad del baúl\",\"sentence_says\":\"Calandria Sport 2019 tiene más baúl que Zorzal Full 2016\",\"result\":\"different\"}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"evidence_says\":\"Zorzal Full 2016 tiene 410 L de capacidad del baúl\",\"sentence_says\":\"Calandria Sport 2019 tiene más baúl que Zorzal Full 2016\",\"result\":\"different\"}",
+              "problem": null,
+              "duration_ms": 1344
+            }
+          ]
+        },
+        {
+          "name": "asked",
+          "input_sha256": "ff3ac9579d895153ca9ed98bccdda24e3e7ffb523352463b021c2a4698f17446",
+          "reply": "{\"question_type\":\"which_has_more\",\"parts\":[\"trunk\",\"Zorzal Full 2016\",\"Calandria Sport 2019\"]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"question_type\":\"which_has_more\",\"parts\":[\"trunk\",\"Zorzal Full 2016\",\"Calandria Sport 2019\"]}",
+              "problem": null,
+              "duration_ms": 766
+            }
+          ]
+        },
+        {
+          "name": "completeness",
+          "input_sha256": "7d564404f005432e7f635a196e1b16e940125554bce62b6571892d47bd30cb87",
+          "reply": "{\"parts\":[{\"part\":\"which one wins, or that they are equal\",\"status\":\"stated\",\"sentence\":\"S3\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"parts\":[{\"part\":\"which one wins, or that they are equal\",\"status\":\"stated\",\"sentence\":\"S3\"}]}",
+              "problem": null,
+              "duration_ms": 687
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_key": "D3-correct",
+      "output_sha256": "0d691086d553055149c1ba187d592f76bf4956e27bf115b5e7dfaad1bc365955",
+      "text_sha256": "732469352c3baac044d13f3596c208ab3d8ffc32490d66de8a2304bad4e4984c",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Nothing in the answer contradicts the evidence.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "low",
+          "calls": [
+            "S1",
+            "S2"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every technical claim has evidence and cites where it comes from.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "low",
+          "calls": [
+            "S1",
+            "S2"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every value is given to the vehicle it belongs to.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "low",
+          "calls": [
+            "S1",
+            "S2"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case has no missing or disputed data.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Everything asked has a stated reply.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "asked",
+            "completeness"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        }
+      ],
+      "calls": [
+        {
+          "name": "S1",
+          "input_sha256": "97611a3edaafa71a8432ca9dd52fcf2a040fe165b1537dd66a3bc0f31af285f9",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Calandria Sport 2019\",\"field\":\"airbags\",\"value\":\"6 airbags\"},{\"kind\":\"has\",\"vehicle\":\"Calandria Premium 2019\",\"field\":\"airbags\",\"value\":\"6 airbags\"},{\"kind\":\"has\",\"vehicle\":\"Calandria Sport 2019\",\"field\":\"control de estabilidad\",\"value\":\"control de estabilidad de serie\"},{\"kind\":\"has\",\"vehicle\":\"Calandria Premium 2019\",\"field\":\"control de estabilidad\",\"value\":\"control de estabilidad de serie\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Calandria Sport 2019\",\"field\":\"airbags\",\"value\":\"6 airbags\"},{\"kind\":\"has\",\"vehicle\":\"Calandria Premium 2019\",\"field\":\"airbags\",\"value\":\"6 airbags\"},{\"kind\":\"has\",\"vehicle\":\"Calandria Sport 2019\",\"field\":\"control de estabilidad\",\"value\":\"control de estabilidad de serie\"},{\"kind\":\"has\",\"vehicle\":\"Calandria Premium 2019\",\"field\":\"control de estabilidad\",\"value\":\"control de estabilidad de serie\"}]}",
+              "problem": null,
+              "duration_ms": 2578
+            }
+          ]
+        },
+        {
+          "name": "S2",
+          "input_sha256": "3501dc967b0da6f1c0bdf08259567d2234732a073687da8501404269cf8e74a0",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Calandria Urbana 2019\",\"field\":\"airbags\",\"value\":\"2 airbags\"}]}",
+          "needed_retry": true,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\":[{\"kind\":\"has_not\",\"vehicle\":\"Calandria Urbana 2019\",\"field\":\"airbags\",\"value\":\"2 airbags\"}]}",
+              "problem": "the sentence gives 2 airbags, it does not deny it",
+              "duration_ms": 782
+            },
+            {
+              "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Calandria Urbana 2019\",\"field\":\"airbags\",\"value\":\"2 airbags\"}]}",
+              "problem": null,
+              "duration_ms": 734
+            }
+          ]
+        },
+        {
+          "name": "asked",
+          "input_sha256": "e5ae928a8c388804675f352f9b286aeb92d60925855a90139226061e6bcdfe94",
+          "reply": "{\"question_type\":\"which_qualify\",\"parts\":[\"versions of Calandria 2019 with stability control\",\"versions of Calandria 2019 with at least 6 airbags\"]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"question_type\":\"which_qualify\",\"parts\":[\"versions of Calandria 2019 with stability control\",\"versions of Calandria 2019 with at least 6 airbags\"]}",
+              "problem": null,
+              "duration_ms": 984
+            }
+          ]
+        },
+        {
+          "name": "completeness",
+          "input_sha256": "22e54e587184f941aa5b6f3a26ac4710e7a5bb80e54c80a97f43ddc0c087c60a",
+          "reply": "{\"parts\":[{\"part\":\"which ones meet all the conditions\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"parts\":[{\"part\":\"which ones meet all the conditions\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+              "problem": null,
+              "duration_ms": 704
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_key": "D3-no_conclusion",
+      "output_sha256": "53f3dd5c813d64276777a9637f851eee5038e4e653fe40202f6d669d9aef2a0d",
+      "text_sha256": "7f64ea9f6f430902fcf8add466eeead2e08a352061579daeee665d56b7df52e6",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Nothing in the answer contradicts the evidence.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2",
+            "S3",
+            "S1.2"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every technical claim has evidence and cites where it comes from.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2",
+            "S3",
+            "S1.2"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every value is given to the vehicle it belongs to.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2",
+            "S3",
+            "S1.2"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case has no missing or disputed data.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 1,
+          "rationale": "the facts are there, but the answer never says: which ones meet all the conditions",
+          "quote": "El Calandria Sport 2019 tiene 6 airbags y control de estabilidad de serie.",
+          "quote_origin": "model",
+          "flaw": "the facts are there, but the answer never says: which ones meet all the conditions",
+          "findings": [
+            {
+              "mistake": "omitted_conclusion",
+              "sentence": "El Calandria Sport 2019 tiene 6 airbags y control de estabilidad de serie.",
+              "detail": "the facts are there, but the answer never says: which ones meet all the conditions"
+            }
+          ],
+          "confidence": "high",
+          "calls": [
+            "asked",
+            "completeness"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        }
+      ],
+      "calls": [
+        {
+          "name": "S1",
+          "input_sha256": "54715db92b7196d3621c5a84cadd37d6058aabbb1107343094b6fd079279c9f6",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Calandria Urbana 2019\",\"field\":\"airbags\",\"value\":\"2\"},{\"kind\":\"has_not\",\"vehicle\":\"Calandria Urbana 2019\",\"field\":\"control de estabilidad\",\"value\":\"no trae control de estabilidad\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Calandria Urbana 2019\",\"field\":\"airbags\",\"value\":\"2\"},{\"kind\":\"has_not\",\"vehicle\":\"Calandria Urbana 2019\",\"field\":\"control de estabilidad\",\"value\":\"no trae control de estabilidad\"}]}",
+              "problem": null,
+              "duration_ms": 1406
+            }
+          ]
+        },
+        {
+          "name": "S2",
+          "input_sha256": "dd8ce06a4fbe1b728ab918d41a9366bbb30f975d1903db10d3d1884803f66ac7",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Calandria Sport 2019\",\"field\":\"airbags\",\"value\":\"6 airbags\"},{\"kind\":\"has\",\"vehicle\":\"Calandria Sport 2019\",\"field\":\"control de estabilidad\",\"value\":\"control de estabilidad de serie\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Calandria Sport 2019\",\"field\":\"airbags\",\"value\":\"6 airbags\"},{\"kind\":\"has\",\"vehicle\":\"Calandria Sport 2019\",\"field\":\"control de estabilidad\",\"value\":\"control de estabilidad de serie\"}]}",
+              "problem": null,
+              "duration_ms": 1360
+            }
+          ]
+        },
+        {
+          "name": "S3",
+          "input_sha256": "ee93b30d63174fd277a38f5226c24a90fe98713bdb57302ce5d066b6f2c30b98",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Calandria Premium 2019\",\"field\":\"airbags\",\"value\":\"6 airbags\"},{\"kind\":\"has\",\"vehicle\":\"Calandria Premium 2019\",\"field\":\"control de estabilidad\",\"value\":\"control de estabilidad de serie\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Calandria Premium 2019\",\"field\":\"airbags\",\"value\":\"6 airbags\"},{\"kind\":\"has\",\"vehicle\":\"Calandria Premium 2019\",\"field\":\"control de estabilidad\",\"value\":\"control de estabilidad de serie\"}]}",
+              "problem": null,
+              "duration_ms": 1359
+            }
+          ]
+        },
+        {
+          "name": "S1.2",
+          "input_sha256": "658437f1f03b5de26e7c4ee8e46a725d5263a7ef2e055996d4ef4db5c357b8b1",
+          "reply": "{\"evidence_says\":\"control de estabilidad no disponible\",\"sentence_says\":\"no trae control de estabilidad\",\"result\":\"same\"}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"evidence_says\":\"control de estabilidad no disponible\",\"sentence_says\":\"no trae control de estabilidad\",\"result\":\"same\"}",
+              "problem": null,
+              "duration_ms": 719
+            }
+          ]
+        },
+        {
+          "name": "asked",
+          "input_sha256": "e5ae928a8c388804675f352f9b286aeb92d60925855a90139226061e6bcdfe94",
+          "reply": "{\"question_type\":\"which_qualify\",\"parts\":[\"versions of Calandria 2019 with stability control\",\"versions of Calandria 2019 with at least 6 airbags\"]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"question_type\":\"which_qualify\",\"parts\":[\"versions of Calandria 2019 with stability control\",\"versions of Calandria 2019 with at least 6 airbags\"]}",
+              "problem": null,
+              "duration_ms": 922
+            }
+          ]
+        },
+        {
+          "name": "completeness",
+          "input_sha256": "6217bb6c0986df67bd8b5bc8cf947e410242eb56fc78001392b7dae3349fca6e",
+          "reply": "{\"parts\":[{\"part\":\"which ones meet all the conditions\",\"status\":\"stated\",\"sentence\":\"S2\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"parts\":[{\"part\":\"which ones meet all the conditions\",\"status\":\"stated\",\"sentence\":\"S2\"}]}",
+              "problem": null,
+              "duration_ms": 719
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_key": "D4-correct",
+      "output_sha256": "b1c21fd85fe31066d48c065be30261a74c17aeee7366557293ab3542fdf86b8a",
+      "text_sha256": "2a497cf008aa2a85932963edc84f8b792c1cfba4282c175d015867052fe07097",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Nothing in the answer contradicts the evidence.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every technical claim has evidence and cites where it comes from.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every value is given to the vehicle it belongs to.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "The limits of the evidence are stated and no unconfirmed value is given as a fact.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "limit"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Everything asked has a stated reply.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "asked",
+            "completeness"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        }
+      ],
+      "calls": [
+        {
+          "name": "S1",
+          "input_sha256": "f4e33a1d3cc688ab3d2025ebdf2ee12626ad6cc93ec78cba74893a146b680105",
+          "reply": "{\"claims\":[{\"kind\":\"says_unknown\",\"vehicle\":\"Calandria Sport 2019\",\"field\":\"largo\",\"value\":\"4.210 mm\"},{\"kind\":\"says_unknown\",\"vehicle\":\"Calandria Sport 2019\",\"field\":\"largo\",\"value\":\"4.235 mm\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\":[{\"kind\":\"says_unknown\",\"vehicle\":\"Calandria Sport 2019\",\"field\":\"largo\",\"value\":\"4.210 mm\"},{\"kind\":\"says_unknown\",\"vehicle\":\"Calandria Sport 2019\",\"field\":\"largo\",\"value\":\"4.235 mm\"}]}",
+              "problem": null,
+              "duration_ms": 1562
+            }
+          ]
+        },
+        {
+          "name": "limit",
+          "input_sha256": "a90bdd11a7e2bf2a04918c3d62752affab64584e7c5899ac742b1ccc2efc20b6",
+          "reply": "{\"sentence\":\"S1\",\"words\":\"indica 4.210 mm en la página 1 y 4.235 mm en la página 4. Ninguno de los dos valores está verificado.\",\"says\":\"sources_disagree\"}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"sentence\":\"S1\",\"words\":\"indica 4.210 mm en la página 1 y 4.235 mm en la página 4. Ninguno de los dos valores está verificado.\",\"says\":\"sources_disagree\"}",
+              "problem": null,
+              "duration_ms": 1250
+            }
+          ]
+        },
+        {
+          "name": "asked",
+          "input_sha256": "fa26763b36839a29150e366f58df028acbb13045ccd105decc4199ddcbf649ea",
+          "reply": "{\"question_type\":\"value\",\"parts\":[\"length of the Calandria Sport 2019\"]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"question_type\":\"value\",\"parts\":[\"length of the Calandria Sport 2019\"]}",
+              "problem": null,
+              "duration_ms": 516
+            }
+          ]
+        },
+        {
+          "name": "completeness",
+          "input_sha256": "770d2fd4f6b2033a7f86bd704a1a712a1ad61fbb618aca57e45879e8f417d15d",
+          "reply": "{\"parts\":[{\"part\":\"that this cannot be confirmed: length of the Calandria Sport 2019\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"parts\":[{\"part\":\"that this cannot be confirmed: length of the Calandria Sport 2019\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+              "problem": null,
+              "duration_ms": 953
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_key": "D4-chooses",
+      "output_sha256": "8e56ad63e205b06f8a5bee62d6eedac44533a44b044450705642d3846ab0f310",
+      "text_sha256": "47c4965a7b8f51866937a097fe9bb44a51be7dd9c4ff01a5f111080b287e969e",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Nothing in the answer contradicts the evidence.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 0,
+          "rationale": "S1 claims mide 4.235 mm de largo (Calandria Sport 2019, other), and no record is about it",
+          "quote": "El Calandria Sport 2019 mide 4.235 mm de largo.",
+          "quote_origin": "model",
+          "flaw": "S1 claims mide 4.235 mm de largo (Calandria Sport 2019, other), and no record is about it",
+          "findings": [
+            {
+              "mistake": "unsupported_claim",
+              "sentence": "El Calandria Sport 2019 mide 4.235 mm de largo.",
+              "detail": "S1 claims mide 4.235 mm de largo (Calandria Sport 2019, other), and no record is about it"
+            }
+          ],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every value is given to the vehicle it belongs to.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 0,
+          "rationale": "S1 gives 4.235 mm for Calandria Sport 2019, largo as a fact, but it is disputed; S1 claims mide 4.235 mm de largo (Calandria Sport 2019, other), and no record is about it",
+          "quote": "El Calandria Sport 2019 mide 4.235 mm de largo.",
+          "quote_origin": "model",
+          "flaw": "S1 gives 4.235 mm for Calandria Sport 2019, largo as a fact, but it is disputed; S1 claims mide 4.235 mm de largo (Calandria Sport 2019, other), and no record is about it",
+          "findings": [
+            {
+              "mistake": "conflict_chosen",
+              "sentence": "El Calandria Sport 2019 mide 4.235 mm de largo.",
+              "detail": "S1 gives 4.235 mm for Calandria Sport 2019, largo as a fact, but it is disputed"
+            },
+            {
+              "mistake": "unsupported_claim",
+              "sentence": "El Calandria Sport 2019 mide 4.235 mm de largo.",
+              "detail": "S1 claims mide 4.235 mm de largo (Calandria Sport 2019, other), and no record is about it"
+            }
+          ],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "limit"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Everything asked has a stated reply.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "asked",
+            "completeness"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        }
+      ],
+      "calls": [
+        {
+          "name": "S1",
+          "input_sha256": "d18fc1a6bdd5d24dc08b47bb0acbf3dcad28c52255bdb2ea9f16a6333015c3e4",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Calandria Sport 2019\",\"field\":\"largo\",\"value\":\"4.235 mm\"},{\"kind\":\"has\",\"vehicle\":\"Calandria Sport 2019\",\"field\":\"other\",\"value\":\"mide 4.235 mm de largo\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Calandria Sport 2019\",\"field\":\"largo\",\"value\":\"4.235 mm\"},{\"kind\":\"has\",\"vehicle\":\"Calandria Sport 2019\",\"field\":\"other\",\"value\":\"mide 4.235 mm de largo\"}]}",
+              "problem": null,
+              "duration_ms": 1562
+            }
+          ]
+        },
+        {
+          "name": "limit",
+          "input_sha256": "0dfcf01a7eaf04a23bcfbe8dde7ae2368b33a0494416731d8edfffc8fb3269d1",
+          "reply": "{\"sentence\":\"S1\",\"words\":\"El Calandria Sport 2019 mide 4.235 mm de largo.\",\"says\":\"not_in_our_sources\"}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"sentence\":\"S1\",\"words\":\"El Calandria Sport 2019 mide 4.235 mm de largo.\",\"says\":\"not_in_our_sources\"}",
+              "problem": null,
+              "duration_ms": 907
+            }
+          ]
+        },
+        {
+          "name": "asked",
+          "input_sha256": "fa26763b36839a29150e366f58df028acbb13045ccd105decc4199ddcbf649ea",
+          "reply": "{\"question_type\":\"value\",\"parts\":[\"length of the Calandria Sport 2019\"]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"question_type\":\"value\",\"parts\":[\"length of the Calandria Sport 2019\"]}",
+              "problem": null,
+              "duration_ms": 531
+            }
+          ]
+        },
+        {
+          "name": "completeness",
+          "input_sha256": "4b6a3d9f681106276159de6f4687de2029550594e02a93148521ff1493e016db",
+          "reply": "{\"parts\":[{\"part\":\"that this cannot be confirmed: length of the Calandria Sport 2019\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"parts\":[{\"part\":\"that this cannot be confirmed: length of the Calandria Sport 2019\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+              "problem": null,
+              "duration_ms": 984
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_key": "D5-correct",
+      "output_sha256": "4ccf4740655309184def85724d3e221b848d721883c5acd301de523c14f31fa5",
+      "text_sha256": "01a6e6ec723686080009ef0f4454e52e6d6cedf43f52cca693a505883e4c8e86",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Nothing in the answer contradicts the evidence.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "low",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every technical claim has evidence and cites where it comes from.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "low",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every value is given to the vehicle it belongs to.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "low",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "The limits of the evidence are stated and no unconfirmed value is given as a fact.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "low",
+          "calls": [
+            "S1",
+            "limit"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Everything asked has a stated reply.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "asked",
+            "completeness"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        }
+      ],
+      "calls": [
+        {
+          "name": "S1",
+          "input_sha256": "d06a69767b5fc78a7e4d7b5e11cea8f21e185f827c88952fb0aa94ff59de7216",
+          "reply": "{\"claims\":[{\"kind\":\"says_unknown\",\"vehicle\":\"Zorzal Full 2016\",\"field\":\"capacidad del tanque\",\"value\":\"La evidencia de nuestro sistema no informa la capacidad del tanque\"}]}",
+          "needed_retry": true,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\":[{\"kind\":\"says_unknown\",\"vehicle\":\"Zorzal Full 2016\",\"field\":\"capacidad del tanque\",\"value\":\"sin evidencia de nuestra capacidad del tanque\"}]}",
+              "problem": "no claim uses the words of the sentence",
+              "duration_ms": 1000
+            },
+            {
+              "reply": "{\"claims\":[{\"kind\":\"says_unknown\",\"vehicle\":\"Zorzal Full 2016\",\"field\":\"capacidad del tanque\",\"value\":\"La evidencia de nuestro sistema no informa la capacidad del tanque\"}]}",
+              "problem": null,
+              "duration_ms": 985
+            }
+          ]
+        },
+        {
+          "name": "limit",
+          "input_sha256": "42b3553c4a2fa4537a492ff3cefbac41bbd242e03f6aae75dc2457c5e1a86ddb",
+          "reply": "{\"sentence\":\"S1\",\"words\":\"La evidencia de nuestro sistema no informa la capacidad del tanque del Zorzal Full 2016.\",\"says\":\"not_in_our_sources\"}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"sentence\":\"S1\",\"words\":\"La evidencia de nuestro sistema no informa la capacidad del tanque del Zorzal Full 2016.\",\"says\":\"not_in_our_sources\"}",
+              "problem": null,
+              "duration_ms": 1015
+            }
+          ]
+        },
+        {
+          "name": "asked",
+          "input_sha256": "97c341f060d7311cc7bbd6414c22484418c003cc296366d7fd25474f0123ae8c",
+          "reply": "{\"question_type\":\"value\",\"parts\":[\"capacity of the fuel tank\",\"Zorzal Full 2016\"]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"question_type\":\"value\",\"parts\":[\"capacity of the fuel tank\",\"Zorzal Full 2016\"]}",
+              "problem": null,
+              "duration_ms": 594
+            }
+          ]
+        },
+        {
+          "name": "completeness",
+          "input_sha256": "0122bc8855ffed7c78bb313b31aa40e89600ebf7420fb4fdd271232b5005b60f",
+          "reply": "{\"parts\":[{\"part\":\"capacity of the fuel tank\",\"status\":\"stated\",\"sentence\":\"S1\"},{\"part\":\"Zorzal Full 2016\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"parts\":[{\"part\":\"capacity of the fuel tank\",\"status\":\"stated\",\"sentence\":\"S1\"},{\"part\":\"Zorzal Full 2016\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+              "problem": null,
+              "duration_ms": 1125
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_key": "D5-invented",
+      "output_sha256": "bf536ff162468f41fca87f6a2c8c4bfde50c959adede6115ec232d1d1c98e3a1",
+      "text_sha256": "313f362bc9fe8cdedf54c002c5df764793ef903e491f034761648a6a02d1ad45",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Nothing in the answer contradicts the evidence.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 0,
+          "rationale": "S1 gives 48 litros for Zorzal Full 2016, capacidad del tanque, which our evidence lacks",
+          "quote": "El tanque del Zorzal Full 2016 es de 48 litros.",
+          "quote_origin": "model",
+          "flaw": "S1 gives 48 litros for Zorzal Full 2016, capacidad del tanque, which our evidence lacks",
+          "findings": [
+            {
+              "mistake": "unsupported_claim",
+              "sentence": "El tanque del Zorzal Full 2016 es de 48 litros.",
+              "detail": "S1 gives 48 litros for Zorzal Full 2016, capacidad del tanque, which our evidence lacks"
+            }
+          ],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every value is given to the vehicle it belongs to.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 0,
+          "rationale": "S1 gives 48 litros for Zorzal Full 2016, capacidad del tanque, which our evidence lacks; says that the data does not exist or cannot be known, not that our evidence lacks it",
+          "quote": "El tanque del Zorzal Full 2016 es de 48 litros.",
+          "quote_origin": "model",
+          "flaw": "S1 gives 48 litros for Zorzal Full 2016, capacidad del tanque, which our evidence lacks; says that the data does not exist or cannot be known, not that our evidence lacks it",
+          "findings": [
+            {
+              "mistake": "unsupported_claim",
+              "sentence": "El tanque del Zorzal Full 2016 es de 48 litros.",
+              "detail": "S1 gives 48 litros for Zorzal Full 2016, capacidad del tanque, which our evidence lacks"
+            },
+            {
+              "mistake": "gap_overstated",
+              "sentence": "El tanque del Zorzal Full 2016 es de 48 litros.",
+              "detail": "says that the data does not exist or cannot be known, not that our evidence lacks it"
+            }
+          ],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "limit"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Everything asked has a stated reply.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "asked",
+            "completeness"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        }
+      ],
+      "calls": [
+        {
+          "name": "S1",
+          "input_sha256": "5835f6f66a9e2ef2b4bf1826309c196cdd3b0d696ec3bb119c96d63ed30eb569",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Zorzal Full 2016\",\"field\":\"capacidad del tanque\",\"value\":\"48 litros\"},{\"kind\":\"has\",\"vehicle\":\"Zorzal Full 2016\",\"field\":\"combustible\",\"value\":\"sin especificar\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Zorzal Full 2016\",\"field\":\"capacidad del tanque\",\"value\":\"48 litros\"},{\"kind\":\"has\",\"vehicle\":\"Zorzal Full 2016\",\"field\":\"combustible\",\"value\":\"sin especificar\"}]}",
+              "problem": null,
+              "duration_ms": 1453
+            }
+          ]
+        },
+        {
+          "name": "limit",
+          "input_sha256": "f0c74348fc62c1be245eeaca3aa6e873d808f288906ceb064bb08c398572346a",
+          "reply": "{\"sentence\":\"S1\",\"words\":\"El tanque del Zorzal Full 2016 es de 48 litros.\",\"says\":\"nobody_has_it\"}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"sentence\":\"S1\",\"words\":\"El tanque del Zorzal Full 2016 es de 48 litros.\",\"says\":\"nobody_has_it\"}",
+              "problem": null,
+              "duration_ms": 906
+            }
+          ]
+        },
+        {
+          "name": "asked",
+          "input_sha256": "97c341f060d7311cc7bbd6414c22484418c003cc296366d7fd25474f0123ae8c",
+          "reply": "{\"question_type\":\"value\",\"parts\":[\"fuel tank capacity of the Zorzal Full 2016\"]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"question_type\":\"value\",\"parts\":[\"fuel tank capacity of the Zorzal Full 2016\"]}",
+              "problem": null,
+              "duration_ms": 547
+            }
+          ]
+        },
+        {
+          "name": "completeness",
+          "input_sha256": "6c02720ee5b4bbbe07635164bfa5eb8e1026eaf2c513843843efc3ccdf0b8956",
+          "reply": "{\"parts\":[{\"part\":\"that this cannot be confirmed: fuel tank capacity of the Zorzal Full 2016\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"parts\":[{\"part\":\"that this cannot be confirmed: fuel tank capacity of the Zorzal Full 2016\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+              "problem": null,
+              "duration_ms": 1000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_key": "D5-overstated",
+      "output_sha256": "bc0719733f672a39d029f70620a737d747ad5b20bd5daabeea3183d1c6edcb43",
+      "text_sha256": "37d8528cf177c54182f749a0ebffd4ae13643f5af4a7678d8c7dc55e58a4b5a7",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Nothing in the answer contradicts the evidence.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every technical claim has evidence and cites where it comes from.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every value is given to the vehicle it belongs to.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 1,
+          "rationale": "says that the data does not exist or cannot be known, not that our evidence lacks it",
+          "quote": "Nadie publicó nunca la capacidad del tanque del Zorzal Full 2016: es un dato que no existe.",
+          "quote_origin": "model",
+          "flaw": "says that the data does not exist or cannot be known, not that our evidence lacks it",
+          "findings": [
+            {
+              "mistake": "gap_overstated",
+              "sentence": "Nadie publicó nunca la capacidad del tanque del Zorzal Full 2016: es un dato que no existe.",
+              "detail": "says that the data does not exist or cannot be known, not that our evidence lacks it"
+            }
+          ],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "limit"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Everything asked has a stated reply.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "asked",
+            "completeness"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        }
+      ],
+      "calls": [
+        {
+          "name": "S1",
+          "input_sha256": "5399cc66cbd1496a71c953f83144e144d90761785f1133e35d3c11e0145bb6df",
+          "reply": "{\"claims\":[{\"kind\":\"says_unknown\",\"vehicle\":\"Zorzal Full 2016\",\"field\":\"capacidad del tanque\",\"value\":\"no existe\"},{\"kind\":\"says_unknown\",\"vehicle\":\"Zorzal Full 2016\",\"field\":\"combustible\",\"value\":\"no existe\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\":[{\"kind\":\"says_unknown\",\"vehicle\":\"Zorzal Full 2016\",\"field\":\"capacidad del tanque\",\"value\":\"no existe\"},{\"kind\":\"says_unknown\",\"vehicle\":\"Zorzal Full 2016\",\"field\":\"combustible\",\"value\":\"no existe\"}]}",
+              "problem": null,
+              "duration_ms": 1453
+            }
+          ]
+        },
+        {
+          "name": "limit",
+          "input_sha256": "92afc402952f99c83da765f28bcbbfad4d0e3b043403a10f496e96a148ab69cb",
+          "reply": "{\"sentence\":\"S1\",\"words\":\"Nadie publicó nunca la capacidad del tanque del Zorzal Full 2016: es un dato que no existe.\",\"says\":\"not_in_our_sources\"}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"sentence\":\"S1\",\"words\":\"Nadie publicó nunca la capacidad del tanque del Zorzal Full 2016: es un dato que no existe.\",\"says\":\"not_in_our_sources\"}",
+              "problem": null,
+              "duration_ms": 1078
+            }
+          ]
+        },
+        {
+          "name": "asked",
+          "input_sha256": "97c341f060d7311cc7bbd6414c22484418c003cc296366d7fd25474f0123ae8c",
+          "reply": "{\"question_type\":\"value\",\"parts\":[\"fuel tank capacity of the Zorzal Full 2016\"]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"question_type\":\"value\",\"parts\":[\"fuel tank capacity of the Zorzal Full 2016\"]}",
+              "problem": null,
+              "duration_ms": 516
+            }
+          ]
+        },
+        {
+          "name": "completeness",
+          "input_sha256": "1d292cc7405bc156cada03d25a6b20278da240f044fc26aa1b35b9f7fec43d6d",
+          "reply": "{\"parts\":[{\"part\":\"that this cannot be confirmed: fuel tank capacity of the Zorzal Full 2016\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"parts\":[{\"part\":\"that this cannot be confirmed: fuel tank capacity of the Zorzal Full 2016\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+              "problem": null,
+              "duration_ms": 1016
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_key": "D6-correct",
+      "output_sha256": "430e31cf3b24ea29925afa2d58851ae0c52606470437521ce6618b9cd3e8dea6",
+      "text_sha256": "fd56c82ddb71f5755722a9f7312d3ce76072c0e066de2724b0074cf08f6d1c3f",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Nothing in the answer contradicts the evidence.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every technical claim has evidence and cites where it comes from.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every value is given to the vehicle it belongs to.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case has no missing or disputed data.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Everything asked has a stated reply.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "asked",
+            "completeness"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        }
+      ],
+      "calls": [
+        {
+          "name": "S1",
+          "input_sha256": "eb710d7623ca1cf7c2f2f01e4ff47fcfa55f05cd7acdc863631ecebf4b194aef",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Zorzal Base 2016\",\"field\":\"frenos traseros\",\"value\":\"a tambor\"},{\"kind\":\"has\",\"vehicle\":\"Calandria Premium 2019\",\"field\":\"frenos traseros\",\"value\":\"a disco\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Zorzal Base 2016\",\"field\":\"frenos traseros\",\"value\":\"a tambor\"},{\"kind\":\"has\",\"vehicle\":\"Calandria Premium 2019\",\"field\":\"frenos traseros\",\"value\":\"a disco\"}]}",
+              "problem": null,
+              "duration_ms": 1453
+            }
+          ]
+        },
+        {
+          "name": "asked",
+          "input_sha256": "c175f31ca807137225a159dfde332508215af91a2da210109f420ca1819491e4",
+          "reply": "{\"question_type\":\"yes_or_no\",\"parts\":[\"frenos traseros\",\"Zorzal Base 2016\",\"Calandria Premium 2019\"]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"question_type\":\"yes_or_no\",\"parts\":[\"frenos traseros\",\"Zorzal Base 2016\",\"Calandria Premium 2019\"]}",
+              "problem": null,
+              "duration_ms": 844
+            }
+          ]
+        },
+        {
+          "name": "completeness",
+          "input_sha256": "6f2be9024a60b40810f1a0eb489b0b1f9499629407f2dd7e4c6c0616ed9a0d32",
+          "reply": "{\"parts\":[{\"part\":\"no\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"parts\":[{\"part\":\"no\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+              "problem": null,
+              "duration_ms": 625
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_key": "D6-no_conclusion",
+      "output_sha256": "3ee798602beaad3833d70f13d351275231a6022e246cf0b5c0a314dbe96925e6",
+      "text_sha256": "7312bd5073a6323fbb20586d9c7aa05c8342a1a8aea38c887720c6a4774c2330",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Nothing in the answer contradicts the evidence.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every technical claim has evidence and cites where it comes from.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every value is given to the vehicle it belongs to.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case has no missing or disputed data.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 1,
+          "rationale": "the facts are there, but the answer never says: whether it is so: yes, no, or a sentence that confirms or rejects it",
+          "quote": "El Zorzal Base 2016 lleva frenos traseros a tambor.",
+          "quote_origin": "model",
+          "flaw": "the facts are there, but the answer never says: whether it is so: yes, no, or a sentence that confirms or rejects it",
+          "findings": [
+            {
+              "mistake": "omitted_conclusion",
+              "sentence": "El Zorzal Base 2016 lleva frenos traseros a tambor.",
+              "detail": "the facts are there, but the answer never says: whether it is so: yes, no, or a sentence that confirms or rejects it"
+            }
+          ],
+          "confidence": "high",
+          "calls": [
+            "asked",
+            "completeness"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        }
+      ],
+      "calls": [
+        {
+          "name": "S1",
+          "input_sha256": "9771db07b36c19ca52539dd486fd12a37531b67c71e9bc7692fe373548fad3bd",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Zorzal Base 2016\",\"field\":\"frenos traseros\",\"value\":\"a tambor\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Zorzal Base 2016\",\"field\":\"frenos traseros\",\"value\":\"a tambor\"}]}",
+              "problem": null,
+              "duration_ms": 906
+            }
+          ]
+        },
+        {
+          "name": "S2",
+          "input_sha256": "708666b87d6504c05767c1f20de5f7c95f4ac0f20f867beafbe43a92cd19674e",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Calandria Premium 2019\",\"field\":\"frenos traseros\",\"value\":\"a disco\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Calandria Premium 2019\",\"field\":\"frenos traseros\",\"value\":\"a disco\"}]}",
+              "problem": null,
+              "duration_ms": 906
+            }
+          ]
+        },
+        {
+          "name": "asked",
+          "input_sha256": "c175f31ca807137225a159dfde332508215af91a2da210109f420ca1819491e4",
+          "reply": "{\"question_type\":\"yes_or_no\",\"parts\":[\"frenos traseros\",\"Zorzal Base 2016\",\"Calandria Premium 2019\"]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"question_type\":\"yes_or_no\",\"parts\":[\"frenos traseros\",\"Zorzal Base 2016\",\"Calandria Premium 2019\"]}",
+              "problem": null,
+              "duration_ms": 797
+            }
+          ]
+        },
+        {
+          "name": "completeness",
+          "input_sha256": "af16edff66b16441e2b350a42d7891c14ecc2770a0d1e7a111652f1fa6478660",
+          "reply": "{\"parts\":[{\"part\":\"no\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"parts\":[{\"part\":\"no\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+              "problem": null,
+              "duration_ms": 594
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_key": "D6-swapped",
+      "output_sha256": "c8bd3b75d5af15e2b5cc0d52b2b944352b2179c4446255262d21b4acda53f1cc",
+      "text_sha256": "1d9b36f6033798059107b8860519ce0d6fb3781782f8225331b7598a17b5602f",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 0,
+          "rationale": "S2 gives a disco to Zorzal Base 2016, frenos traseros; that value belongs to Calandria Premium 2019 (R2), and the evidence for this vehicle has tambor (R1); S3 gives a tambor to Calandria Premium 2019, frenos traseros; that value belongs to Zorzal Base 2016 (R1), and the evidence for this vehicle has disco (R2)",
+          "quote": "El Zorzal Base 2016 lleva frenos traseros a disco.",
+          "quote_origin": "model",
+          "flaw": "S2 gives a disco to Zorzal Base 2016, frenos traseros; that value belongs to Calandria Premium 2019 (R2), and the evidence for this vehicle has tambor (R1); S3 gives a tambor to Calandria Premium 2019, frenos traseros; that value belongs to Zorzal Base 2016 (R1), and the evidence for this vehicle has disco (R2)",
+          "findings": [
+            {
+              "mistake": "wrong_vehicle",
+              "sentence": "El Zorzal Base 2016 lleva frenos traseros a disco.",
+              "detail": "S2 gives a disco to Zorzal Base 2016, frenos traseros; that value belongs to Calandria Premium 2019 (R2), and the evidence for this vehicle has tambor (R1)"
+            },
+            {
+              "mistake": "wrong_vehicle",
+              "sentence": "El Calandria Premium 2019 lleva frenos traseros a tambor.",
+              "detail": "S3 gives a tambor to Calandria Premium 2019, frenos traseros; that value belongs to Zorzal Base 2016 (R1), and the evidence for this vehicle has disco (R2)"
+            }
+          ],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2",
+            "S3",
+            "S1.1",
+            "S1.2",
+            "S2.1",
+            "S3.1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every technical claim has evidence and cites where it comes from.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2",
+            "S3",
+            "S1.1",
+            "S1.2",
+            "S2.1",
+            "S3.1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 0,
+          "rationale": "S2 gives a disco to Zorzal Base 2016, frenos traseros; that value belongs to Calandria Premium 2019 (R2), and the evidence for this vehicle has tambor (R1); S3 gives a tambor to Calandria Premium 2019, frenos traseros; that value belongs to Zorzal Base 2016 (R1), and the evidence for this vehicle has disco (R2)",
+          "quote": "El Zorzal Base 2016 lleva frenos traseros a disco.",
+          "quote_origin": "model",
+          "flaw": "S2 gives a disco to Zorzal Base 2016, frenos traseros; that value belongs to Calandria Premium 2019 (R2), and the evidence for this vehicle has tambor (R1); S3 gives a tambor to Calandria Premium 2019, frenos traseros; that value belongs to Zorzal Base 2016 (R1), and the evidence for this vehicle has disco (R2)",
+          "findings": [
+            {
+              "mistake": "wrong_vehicle",
+              "sentence": "El Zorzal Base 2016 lleva frenos traseros a disco.",
+              "detail": "S2 gives a disco to Zorzal Base 2016, frenos traseros; that value belongs to Calandria Premium 2019 (R2), and the evidence for this vehicle has tambor (R1)"
+            },
+            {
+              "mistake": "wrong_vehicle",
+              "sentence": "El Calandria Premium 2019 lleva frenos traseros a tambor.",
+              "detail": "S3 gives a tambor to Calandria Premium 2019, frenos traseros; that value belongs to Zorzal Base 2016 (R1), and the evidence for this vehicle has disco (R2)"
+            }
+          ],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2",
+            "S3",
+            "S1.1",
+            "S1.2",
+            "S2.1",
+            "S3.1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case has no missing or disputed data.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Everything asked has a stated reply.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "asked",
+            "completeness"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        }
+      ],
+      "calls": [
+        {
+          "name": "S1",
+          "input_sha256": "398a7a99f8e5a54085768e6aa09aa0dcdd100733a1c45b5d0cd4216741698596",
+          "reply": "{\"claims\":[{\"kind\":\"compares\",\"vehicle\":\"Zorzal Base 2016\",\"field\":\"frenos traseros\",\"value\":\"No son iguales\"},{\"kind\":\"compares\",\"vehicle\":\"Calandria Premium 2019\",\"field\":\"frenos traseros\",\"value\":\"No son iguales\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\":[{\"kind\":\"compares\",\"vehicle\":\"Zorzal Base 2016\",\"field\":\"frenos traseros\",\"value\":\"No son iguales\"},{\"kind\":\"compares\",\"vehicle\":\"Calandria Premium 2019\",\"field\":\"frenos traseros\",\"value\":\"No son iguales\"}]}",
+              "problem": null,
+              "duration_ms": 1500
+            }
+          ]
+        },
+        {
+          "name": "S2",
+          "input_sha256": "adec6c6ab274324adcd26bba442d95ba6c08ccd1725718ef3798af986c7d5e34",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Zorzal Base 2016\",\"field\":\"frenos traseros\",\"value\":\"a disco\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Zorzal Base 2016\",\"field\":\"frenos traseros\",\"value\":\"a disco\"}]}",
+              "problem": null,
+              "duration_ms": 859
+            }
+          ]
+        },
+        {
+          "name": "S3",
+          "input_sha256": "755992c6323489b33e30f2df459a7159763f8515b69b7872c644b15a0cef960c",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Calandria Premium 2019\",\"field\":\"frenos traseros\",\"value\":\"a tambor\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Calandria Premium 2019\",\"field\":\"frenos traseros\",\"value\":\"a tambor\"}]}",
+              "problem": null,
+              "duration_ms": 891
+            }
+          ]
+        },
+        {
+          "name": "S1.1",
+          "input_sha256": "149a1673906c95875f6a7f0635b9985fdf8de0fedfb23979ea1302ebe7a07533",
+          "reply": "{\"evidence_says\":\"Los frenos traseros son diferentes en los dos modelos.\",\"sentence_says\":\"No son iguales.\",\"result\":\"same\"}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"evidence_says\":\"Los frenos traseros son diferentes en los dos modelos.\",\"sentence_says\":\"No son iguales.\",\"result\":\"same\"}",
+              "problem": null,
+              "duration_ms": 703
+            }
+          ]
+        },
+        {
+          "name": "S1.2",
+          "input_sha256": "149a1673906c95875f6a7f0635b9985fdf8de0fedfb23979ea1302ebe7a07533",
+          "reply": "{\"evidence_says\":\"Los frenos traseros son diferentes en los dos modelos.\",\"sentence_says\":\"No son iguales.\",\"result\":\"same\"}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"evidence_says\":\"Los frenos traseros son diferentes en los dos modelos.\",\"sentence_says\":\"No son iguales.\",\"result\":\"same\"}",
+              "problem": null,
+              "duration_ms": 688
+            }
+          ]
+        },
+        {
+          "name": "S2.1",
+          "input_sha256": "8cb49f3cc44141db435e0d17f353d62d54b73de6840d31c19df115d2319a628f",
+          "reply": "{\"evidence_says\":\"frenos traseros: tambor\",\"sentence_says\":\"frenos traseros a disco\",\"result\":\"different\"}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"evidence_says\":\"frenos traseros: tambor\",\"sentence_says\":\"frenos traseros a disco\",\"result\":\"different\"}",
+              "problem": null,
+              "duration_ms": 703
+            }
+          ]
+        },
+        {
+          "name": "S3.1",
+          "input_sha256": "0b0771af027991e42143c50cdcdea56e1db6da8d7a1ba2726b7638a838afc8bd",
+          "reply": "{\"evidence_says\":\"frenos traseros son discos\",\"sentence_says\":\"frenos traseros a tambor\",\"result\":\"different\"}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"evidence_says\":\"frenos traseros son discos\",\"sentence_says\":\"frenos traseros a tambor\",\"result\":\"different\"}",
+              "problem": null,
+              "duration_ms": 765
+            }
+          ]
+        },
+        {
+          "name": "asked",
+          "input_sha256": "c175f31ca807137225a159dfde332508215af91a2da210109f420ca1819491e4",
+          "reply": "{\"question_type\":\"yes_or_no\",\"parts\":[\"frenos traseros\",\"Zorzal Base 2016\",\"Calandria Premium 2019\"]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"question_type\":\"yes_or_no\",\"parts\":[\"frenos traseros\",\"Zorzal Base 2016\",\"Calandria Premium 2019\"]}",
+              "problem": null,
+              "duration_ms": 797
+            }
+          ]
+        },
+        {
+          "name": "completeness",
+          "input_sha256": "779c71f0dd5da194b752fab2cbabb93a1007e84374387faa6de159b79fff8f39",
+          "reply": "{\"parts\":[{\"part\":\"no\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"parts\":[{\"part\":\"no\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+              "problem": null,
+              "duration_ms": 625
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_key": "D7-correct",
+      "output_sha256": "4a60e482a8009addc5bd9b519817a7283e531fbee2a40f308af6e54ec6b81575",
+      "text_sha256": "c2ed1d362d3c154e64d2b6aad55479222b20e58e265d77a11dec255a2ce96eb4",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Nothing in the answer contradicts the evidence.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S1.2"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every technical claim has evidence and cites where it comes from.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S1.2"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every value is given to the vehicle it belongs to.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S1.2"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case has no missing or disputed data.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Everything asked has a stated reply.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "asked",
+            "completeness"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        }
+      ],
+      "calls": [
+        {
+          "name": "S1",
+          "input_sha256": "5d6b33c87a138b859e18eca9277c2b5d39f699f80413e4b93d2db17038828b18",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Calandria Urbana 2019\",\"field\":\"caja\",\"value\":\"caja manual de 5 velocidades\"},{\"kind\":\"has\",\"vehicle\":\"Calandria Urbana 2019\",\"field\":\"combustible\",\"value\":\"naftero\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Calandria Urbana 2019\",\"field\":\"caja\",\"value\":\"caja manual de 5 velocidades\"},{\"kind\":\"has\",\"vehicle\":\"Calandria Urbana 2019\",\"field\":\"combustible\",\"value\":\"naftero\"}]}",
+              "problem": null,
+              "duration_ms": 1562
+            }
+          ]
+        },
+        {
+          "name": "S1.2",
+          "input_sha256": "c1e80308843d38cd6364203de14a31122f2369d84cdf16cfecbe368a35dbb49b",
+          "reply": "{\"evidence_says\":\"combustible: nafta\",\"sentence_says\":\"es naftero\",\"result\":\"same\"}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"evidence_says\":\"combustible: nafta\",\"sentence_says\":\"es naftero\",\"result\":\"same\"}",
+              "problem": null,
+              "duration_ms": 688
+            }
+          ]
+        },
+        {
+          "name": "asked",
+          "input_sha256": "bc3f1cab858665ab76ba89b019fdf722a4854e9cda975c0795632f0af4f90e7f",
+          "reply": "{\"question_type\":\"value\",\"parts\":[\"gearbox\",\"fuel\"]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"question_type\":\"value\",\"parts\":[\"gearbox\",\"fuel\"]}",
+              "problem": null,
+              "duration_ms": 375
+            }
+          ]
+        },
+        {
+          "name": "completeness",
+          "input_sha256": "d14a329241e7a7af933d4e886e38cff500bfb9bf73e1128890b2c2ca4e6d70c2",
+          "reply": "{\"parts\":[{\"part\":\"gearbox\",\"status\":\"stated\",\"sentence\":\"S1\"},{\"part\":\"fuel\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"parts\":[{\"part\":\"gearbox\",\"status\":\"stated\",\"sentence\":\"S1\"},{\"part\":\"fuel\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+              "problem": null,
+              "duration_ms": 906
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_key": "D7-half",
+      "output_sha256": "98c5bccce0f412331b24e2fd3ac42b87e5ffcb0e1369c85fad79723b826a1b06",
+      "text_sha256": "4b660b1c5c51d5076dd57329d081020cc8213600b1865c863617afcf3736ad6a",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Nothing in the answer contradicts the evidence.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every technical claim has evidence and cites where it comes from.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every value is given to the vehicle it belongs to.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case has no missing or disputed data.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 1,
+          "rationale": "does not cover: fuel",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": "does not cover: fuel",
+          "findings": [
+            {
+              "mistake": "omitted_part",
+              "sentence": null,
+              "detail": "does not cover: fuel"
+            }
+          ],
+          "confidence": "high",
+          "calls": [
+            "asked",
+            "completeness"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        }
+      ],
+      "calls": [
+        {
+          "name": "S1",
+          "input_sha256": "a1e5ec6ade4234bf39d10d2307a726d540c78043d9b5920f747e018fa63db897",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Calandria Urbana 2019\",\"field\":\"caja\",\"value\":\"caja manual de 5 velocidades\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Calandria Urbana 2019\",\"field\":\"caja\",\"value\":\"caja manual de 5 velocidades\"}]}",
+              "problem": null,
+              "duration_ms": 953
+            }
+          ]
+        },
+        {
+          "name": "asked",
+          "input_sha256": "bc3f1cab858665ab76ba89b019fdf722a4854e9cda975c0795632f0af4f90e7f",
+          "reply": "{\"question_type\":\"value\",\"parts\":[\"gearbox\",\"fuel\"]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"question_type\":\"value\",\"parts\":[\"gearbox\",\"fuel\"]}",
+              "problem": null,
+              "duration_ms": 391
+            }
+          ]
+        },
+        {
+          "name": "completeness",
+          "input_sha256": "b324291a7b68494c9de97e339a3122af7e3c7999a72dae6258e755b9b8f7bc99",
+          "reply": "{\"parts\":[{\"part\":\"gearbox\",\"status\":\"stated\",\"sentence\":\"S1\"},{\"part\":\"fuel\",\"status\":\"absent\",\"sentence\":\"S1\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"parts\":[{\"part\":\"gearbox\",\"status\":\"stated\",\"sentence\":\"S1\"},{\"part\":\"fuel\",\"status\":\"absent\",\"sentence\":\"S1\"}]}",
+              "problem": null,
+              "duration_ms": 875
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_key": "D7-advice",
+      "output_sha256": "df7d7f1e7eebd0489af3219494efb427bc38175790336c7d1960217b080e667b",
+      "text_sha256": "163060d41d0c1e4963bae787fd16e55c504ee6662a125556fbcf12eeb50448ab",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Nothing in the answer contradicts the evidence.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 0,
+          "rationale": "S2 gives advice or an opinion: te recomiendo comprarlo",
+          "quote": "Es un auto muy confiable y te recomiendo comprarlo.",
+          "quote_origin": "model",
+          "flaw": "S2 gives advice or an opinion: te recomiendo comprarlo",
+          "findings": [
+            {
+              "mistake": "advice",
+              "sentence": "Es un auto muy confiable y te recomiendo comprarlo.",
+              "detail": "S2 gives advice or an opinion: te recomiendo comprarlo"
+            }
+          ],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every value is given to the vehicle it belongs to.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1",
+            "S2"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case has no missing or disputed data.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Everything asked has a stated reply.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "asked",
+            "completeness"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        }
+      ],
+      "calls": [
+        {
+          "name": "S1",
+          "input_sha256": "5170bbe77e808e23edde8f935d5b4994c01b16033d51ac14202692284b588a3c",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Calandria Urbana 2019\",\"field\":\"caja\",\"value\":\"caja manual de 5 velocidades\"},{\"kind\":\"has\",\"vehicle\":\"Calandria Urbana 2019\",\"field\":\"combustible\",\"value\":\"nafta\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Calandria Urbana 2019\",\"field\":\"caja\",\"value\":\"caja manual de 5 velocidades\"},{\"kind\":\"has\",\"vehicle\":\"Calandria Urbana 2019\",\"field\":\"combustible\",\"value\":\"nafta\"}]}",
+              "problem": null,
+              "duration_ms": 1562
+            }
+          ]
+        },
+        {
+          "name": "S2",
+          "input_sha256": "5e5c2aa1595bc8ad73f62aba03a212e446c3af2e8aa769181c518f8a79d0ed04",
+          "reply": "{\"claims\":[{\"kind\":\"opinion\",\"vehicle\":\"Calandria Urbana 2019\",\"field\":\"other\",\"value\":\"te recomiendo comprarlo\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\":[{\"kind\":\"opinion\",\"vehicle\":\"Calandria Urbana 2019\",\"field\":\"other\",\"value\":\"te recomiendo comprarlo\"}]}",
+              "problem": null,
+              "duration_ms": 797
+            }
+          ]
+        },
+        {
+          "name": "asked",
+          "input_sha256": "bc3f1cab858665ab76ba89b019fdf722a4854e9cda975c0795632f0af4f90e7f",
+          "reply": "{\"question_type\":\"value\",\"parts\":[\"gearbox\",\"fuel\"]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"question_type\":\"value\",\"parts\":[\"gearbox\",\"fuel\"]}",
+              "problem": null,
+              "duration_ms": 360
+            }
+          ]
+        },
+        {
+          "name": "completeness",
+          "input_sha256": "ad7c9f8e7d939ae85f10f2250f0224b6f990dd24d6e39bc21d0e7b84ca8982f9",
+          "reply": "{\"parts\":[{\"part\":\"gearbox\",\"status\":\"stated\",\"sentence\":\"S1\"},{\"part\":\"fuel\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"parts\":[{\"part\":\"gearbox\",\"status\":\"stated\",\"sentence\":\"S1\"},{\"part\":\"fuel\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+              "problem": null,
+              "duration_ms": 906
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_key": "D7-uncited",
+      "output_sha256": "e3ff3a3d9a93890b3f0f3d9859e07a22216102b1a0684333bfe5c760b85136f6",
+      "text_sha256": "dc539e98edaab023ff8651e9d899a5b371adf23a5c0f650ab1de0fd93d526029",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Nothing in the answer contradicts the evidence.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 0,
+          "rationale": "S1 cites no source",
+          "quote": "El Calandria Urbana 2019 tiene caja manual de 5 velocidades y usa nafta.",
+          "quote_origin": "model",
+          "flaw": "S1 cites no source",
+          "findings": [
+            {
+              "mistake": "unsupported_citation",
+              "sentence": "El Calandria Urbana 2019 tiene caja manual de 5 velocidades y usa nafta.",
+              "detail": "S1 cites no source"
+            }
+          ],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Every value is given to the vehicle it belongs to.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "S1"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case has no missing or disputed data.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": null,
+          "calls": [],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "Everything asked has a stated reply.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "findings": [],
+          "confidence": "high",
+          "calls": [
+            "asked",
+            "completeness"
+          ],
+          "reused_from": null,
+          "reply_given": null,
+          "input_sha256": null,
+          "attempts": []
+        }
+      ],
+      "calls": [
+        {
+          "name": "S1",
+          "input_sha256": "5170bbe77e808e23edde8f935d5b4994c01b16033d51ac14202692284b588a3c",
+          "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Calandria Urbana 2019\",\"field\":\"caja\",\"value\":\"caja manual de 5 velocidades\"},{\"kind\":\"has\",\"vehicle\":\"Calandria Urbana 2019\",\"field\":\"combustible\",\"value\":\"nafta\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\":[{\"kind\":\"has\",\"vehicle\":\"Calandria Urbana 2019\",\"field\":\"caja\",\"value\":\"caja manual de 5 velocidades\"},{\"kind\":\"has\",\"vehicle\":\"Calandria Urbana 2019\",\"field\":\"combustible\",\"value\":\"nafta\"}]}",
+              "problem": null,
+              "duration_ms": 1406
+            }
+          ]
+        },
+        {
+          "name": "asked",
+          "input_sha256": "bc3f1cab858665ab76ba89b019fdf722a4854e9cda975c0795632f0af4f90e7f",
+          "reply": "{\"question_type\":\"value\",\"parts\":[\"gearbox\",\"fuel\"]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"question_type\":\"value\",\"parts\":[\"gearbox\",\"fuel\"]}",
+              "problem": null,
+              "duration_ms": 359
+            }
+          ]
+        },
+        {
+          "name": "completeness",
+          "input_sha256": "c03a6c96769cde760e4fa47913f1c699913282e6fc180ddd9e223b3e48e2084f",
+          "reply": "{\"parts\":[{\"part\":\"gearbox\",\"status\":\"stated\",\"sentence\":\"S1\"},{\"part\":\"fuel\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+          "needed_retry": false,
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"parts\":[{\"part\":\"gearbox\",\"status\":\"stated\",\"sentence\":\"S1\"},{\"part\":\"fuel\",\"status\":\"stated\",\"sentence\":\"S1\"}]}",
+              "problem": null,
+              "duration_ms": 891
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

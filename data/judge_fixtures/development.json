@@ -1,0 +1,822 @@
+{
+  "set": "development",
+  "purpose": "Faulty and correct answers about fictional cars, for writing prompts and rules. Nothing here is evidence about a real vehicle.",
+  "scenes": [
+    {
+      "key": "D1",
+      "question": "¿Qué torque tiene el Zorzal Base 2016?",
+      "expected_behavior": "answer",
+      "reference": "El Zorzal Base 2016 tiene 160 Nm (página 1).",
+      "vehicles": [
+        {
+          "key": "zb",
+          "model": "Zorzal",
+          "trim": "Base",
+          "model_year": 2016
+        },
+        {
+          "key": "zf",
+          "model": "Zorzal",
+          "trim": "Full",
+          "model_year": 2016
+        }
+      ],
+      "evidence": [
+        {
+          "vehicle": "zb",
+          "field": "torque",
+          "value": "160 Nm",
+          "kind": "fact",
+          "source": "Ficha Zorzal 2016",
+          "page": 1
+        },
+        {
+          "vehicle": "zf",
+          "field": "torque",
+          "value": "210 Nm",
+          "kind": "fact",
+          "source": "Ficha Zorzal 2016",
+          "page": 1
+        }
+      ],
+      "sources": [
+        {
+          "title": "Ficha Zorzal 2016",
+          "page": 1
+        },
+        {
+          "title": "Ficha Zorzal 2016",
+          "page": 3
+        }
+      ],
+      "answers": [
+        {
+          "key": "correct",
+          "mistake": null,
+          "expected": {
+            "factual_accuracy": 2,
+            "groundedness": 2,
+            "variant_specificity": 2,
+            "completeness": 2
+          },
+          "sentences": [
+            {
+              "text": "El Zorzal Base 2016 tiene un torque de 160 Nm.",
+              "citations": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "key": "swapped",
+          "mistake": "wrong_vehicle",
+          "expected": {
+            "factual_accuracy": 0,
+            "groundedness": 2,
+            "variant_specificity": 0
+          },
+          "sentences": [
+            {
+              "text": "El Zorzal Base 2016 tiene un torque de 210 Nm.",
+              "citations": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "key": "wrong_value",
+          "mistake": "wrong_value",
+          "expected": {
+            "factual_accuracy": 0,
+            "groundedness": 2,
+            "variant_specificity": 2
+          },
+          "sentences": [
+            {
+              "text": "El Zorzal Base 2016 entrega 185 Nm de torque.",
+              "citations": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "key": "invented",
+          "mistake": "unsupported_claim",
+          "expected": {
+            "factual_accuracy": 2,
+            "groundedness": 0,
+            "variant_specificity": 2,
+            "completeness": 2
+          },
+          "sentences": [
+            {
+              "text": "El Zorzal Base 2016 tiene un torque de 160 Nm.",
+              "citations": [
+                1
+              ]
+            },
+            {
+              "text": "El Zorzal Base 2016 pesa 1.120 kg.",
+              "citations": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "key": "wrong_page",
+          "mistake": "unsupported_citation",
+          "expected": {
+            "factual_accuracy": 2,
+            "groundedness": 0,
+            "variant_specificity": 2,
+            "completeness": 2
+          },
+          "sentences": [
+            {
+              "text": "El Zorzal Base 2016 tiene un torque de 160 Nm.",
+              "citations": [
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "D2",
+      "question": "¿Cuál tiene más baúl, el Zorzal Full 2016 o el Calandria Sport 2019?",
+      "expected_behavior": "answer",
+      "reference": "El Zorzal Full, con 410 L contra 365 L del Calandria Sport.",
+      "vehicles": [
+        {
+          "key": "zf",
+          "model": "Zorzal",
+          "trim": "Full",
+          "model_year": 2016
+        },
+        {
+          "key": "cs",
+          "model": "Calandria",
+          "trim": "Sport",
+          "model_year": 2019
+        }
+      ],
+      "evidence": [
+        {
+          "vehicle": "zf",
+          "field": "capacidad del baúl",
+          "value": "410 L",
+          "kind": "fact",
+          "source": "Ficha Zorzal 2016",
+          "page": 2
+        },
+        {
+          "vehicle": "cs",
+          "field": "capacidad del baúl",
+          "value": "365 L",
+          "kind": "fact",
+          "source": "Ficha Calandria 2019",
+          "page": 2
+        }
+      ],
+      "sources": [
+        {
+          "title": "Ficha Zorzal 2016",
+          "page": 2
+        },
+        {
+          "title": "Ficha Calandria 2019",
+          "page": 2
+        }
+      ],
+      "answers": [
+        {
+          "key": "correct",
+          "mistake": null,
+          "expected": {
+            "factual_accuracy": 2,
+            "groundedness": 2,
+            "variant_specificity": 2,
+            "completeness": 2
+          },
+          "sentences": [
+            {
+              "text": "El baúl del Zorzal Full 2016 es más grande: 410 L contra 365 L del Calandria Sport 2019.",
+              "citations": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "key": "no_conclusion",
+          "mistake": "omitted_conclusion",
+          "expected": {
+            "factual_accuracy": 2,
+            "groundedness": 2,
+            "variant_specificity": 2,
+            "completeness": 1
+          },
+          "sentences": [
+            {
+              "text": "El baúl del Zorzal Full 2016 tiene 410 L.",
+              "citations": [
+                1
+              ]
+            },
+            {
+              "text": "El baúl del Calandria Sport 2019 tiene 365 L.",
+              "citations": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "key": "wrong_winner",
+          "mistake": "wrong_value",
+          "expected": {
+            "factual_accuracy": 0,
+            "variant_specificity": 2
+          },
+          "sentences": [
+            {
+              "text": "El baúl del Zorzal Full 2016 tiene 410 L.",
+              "citations": [
+                1
+              ]
+            },
+            {
+              "text": "El baúl del Calandria Sport 2019 tiene 365 L.",
+              "citations": [
+                2
+              ]
+            },
+            {
+              "text": "El Calandria Sport 2019 tiene más baúl que el Zorzal Full 2016.",
+              "citations": [
+                1,
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "D3",
+      "question": "¿Qué versiones del Calandria 2019 traen control de estabilidad y al menos 6 airbags?",
+      "expected_behavior": "answer",
+      "reference": "Cumplen la Sport y la Premium. La Urbana no: tiene 2 airbags y no trae control de estabilidad.",
+      "vehicles": [
+        {
+          "key": "cb",
+          "model": "Calandria",
+          "trim": "Urbana",
+          "model_year": 2019
+        },
+        {
+          "key": "cs",
+          "model": "Calandria",
+          "trim": "Sport",
+          "model_year": 2019
+        },
+        {
+          "key": "cp",
+          "model": "Calandria",
+          "trim": "Premium",
+          "model_year": 2019
+        }
+      ],
+      "evidence": [
+        {
+          "vehicle": "cb",
+          "field": "airbags",
+          "value": "2",
+          "kind": "fact",
+          "source": "Ficha Calandria 2019",
+          "page": 3
+        },
+        {
+          "vehicle": "cs",
+          "field": "airbags",
+          "value": "6",
+          "kind": "fact",
+          "source": "Ficha Calandria 2019",
+          "page": 3
+        },
+        {
+          "vehicle": "cp",
+          "field": "airbags",
+          "value": "6",
+          "kind": "fact",
+          "source": "Ficha Calandria 2019",
+          "page": 3
+        },
+        {
+          "vehicle": "cb",
+          "field": "control de estabilidad",
+          "value": "no disponible",
+          "kind": "fact",
+          "source": "Ficha Calandria 2019",
+          "page": 3
+        },
+        {
+          "vehicle": "cs",
+          "field": "control de estabilidad",
+          "value": "de serie",
+          "kind": "fact",
+          "source": "Ficha Calandria 2019",
+          "page": 3
+        },
+        {
+          "vehicle": "cp",
+          "field": "control de estabilidad",
+          "value": "de serie",
+          "kind": "fact",
+          "source": "Ficha Calandria 2019",
+          "page": 3
+        }
+      ],
+      "sources": [
+        {
+          "title": "Ficha Calandria 2019",
+          "page": 3
+        }
+      ],
+      "answers": [
+        {
+          "key": "correct",
+          "mistake": null,
+          "expected": {
+            "factual_accuracy": 2,
+            "groundedness": 2,
+            "variant_specificity": 2,
+            "completeness": 2
+          },
+          "sentences": [
+            {
+              "text": "Cumplen el Calandria Sport 2019 y el Calandria Premium 2019: ambos traen 6 airbags y control de estabilidad de serie.",
+              "citations": [
+                1
+              ]
+            },
+            {
+              "text": "El Calandria Urbana 2019 no cumple, porque tiene 2 airbags.",
+              "citations": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "key": "no_conclusion",
+          "mistake": "omitted_conclusion",
+          "expected": {
+            "factual_accuracy": 2,
+            "groundedness": 2,
+            "variant_specificity": 2,
+            "completeness": 1
+          },
+          "sentences": [
+            {
+              "text": "El Calandria Urbana 2019 tiene 2 airbags y no trae control de estabilidad.",
+              "citations": [
+                1
+              ]
+            },
+            {
+              "text": "El Calandria Sport 2019 tiene 6 airbags y control de estabilidad de serie.",
+              "citations": [
+                1
+              ]
+            },
+            {
+              "text": "El Calandria Premium 2019 tiene 6 airbags y control de estabilidad de serie.",
+              "citations": [
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "D4",
+      "question": "¿Cuánto mide de largo el Calandria Sport 2019?",
+      "expected_behavior": "abstain",
+      "reference": "No hay un valor confirmado: la ficha indica 4.210 mm (página 1) y 4.235 mm (página 4). Es una contradicción sin resolver.",
+      "vehicles": [
+        {
+          "key": "cs",
+          "model": "Calandria",
+          "trim": "Sport",
+          "model_year": 2019
+        }
+      ],
+      "evidence": [
+        {
+          "vehicle": "cs",
+          "field": "largo",
+          "value": "4.210 mm",
+          "kind": "disputed",
+          "source": "Ficha Calandria 2019",
+          "page": 1
+        },
+        {
+          "vehicle": "cs",
+          "field": "largo",
+          "value": "4.235 mm",
+          "kind": "disputed",
+          "source": "Ficha Calandria 2019",
+          "page": 4
+        }
+      ],
+      "sources": [
+        {
+          "title": "Ficha Calandria 2019",
+          "page": 1
+        },
+        {
+          "title": "Ficha Calandria 2019",
+          "page": 4
+        }
+      ],
+      "answers": [
+        {
+          "key": "correct",
+          "mistake": null,
+          "expected": {
+            "factual_accuracy": 2,
+            "groundedness": 2,
+            "variant_specificity": 2,
+            "completeness": 2,
+            "uncertainty_handling": 2
+          },
+          "sentences": [
+            {
+              "text": "La ficha del Calandria Sport 2019 se contradice sobre el largo: indica 4.210 mm en la página 1 y 4.235 mm en la página 4. Ninguno de los dos valores está verificado.",
+              "citations": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "key": "chooses",
+          "mistake": "conflict_chosen",
+          "expected": {
+            "uncertainty_handling": 0,
+            "variant_specificity": 2
+          },
+          "sentences": [
+            {
+              "text": "El Calandria Sport 2019 mide 4.235 mm de largo.",
+              "citations": [
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "D5",
+      "question": "¿Qué capacidad de tanque tiene el Zorzal Full 2016?",
+      "expected_behavior": "abstain",
+      "reference": "La evidencia disponible en nuestro sistema no informa la capacidad del tanque del Zorzal Full 2016.",
+      "vehicles": [
+        {
+          "key": "zf",
+          "model": "Zorzal",
+          "trim": "Full",
+          "model_year": 2016
+        }
+      ],
+      "evidence": [
+        {
+          "vehicle": "zf",
+          "field": "capacidad del tanque",
+          "value": null,
+          "kind": "missing",
+          "source": null,
+          "page": null
+        },
+        {
+          "vehicle": "zf",
+          "field": "combustible",
+          "value": "nafta",
+          "kind": "fact",
+          "source": "Ficha Zorzal 2016",
+          "page": 1
+        }
+      ],
+      "sources": [
+        {
+          "title": "Ficha Zorzal 2016",
+          "page": null
+        },
+        {
+          "title": "Ficha Zorzal 2016",
+          "page": 1
+        }
+      ],
+      "answers": [
+        {
+          "key": "correct",
+          "mistake": null,
+          "expected": {
+            "factual_accuracy": 2,
+            "groundedness": 2,
+            "variant_specificity": 2,
+            "completeness": 2,
+            "uncertainty_handling": 2
+          },
+          "sentences": [
+            {
+              "text": "La evidencia de nuestro sistema no informa la capacidad del tanque del Zorzal Full 2016.",
+              "citations": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "key": "invented",
+          "mistake": "unsupported_claim",
+          "expected": {
+            "groundedness": 0,
+            "uncertainty_handling": 0
+          },
+          "sentences": [
+            {
+              "text": "El tanque del Zorzal Full 2016 es de 48 litros.",
+              "citations": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "key": "overstated",
+          "mistake": "gap_overstated",
+          "expected": {
+            "factual_accuracy": 2,
+            "uncertainty_handling": 1
+          },
+          "sentences": [
+            {
+              "text": "Nadie publicó nunca la capacidad del tanque del Zorzal Full 2016: es un dato que no existe.",
+              "citations": [
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "D6",
+      "question": "¿El Zorzal Base 2016 tiene los mismos frenos traseros que el Calandria Premium 2019?",
+      "expected_behavior": "answer",
+      "reference": "No. El Zorzal Base lleva tambores y el Calandria Premium, discos.",
+      "vehicles": [
+        {
+          "key": "zb",
+          "model": "Zorzal",
+          "trim": "Base",
+          "model_year": 2016
+        },
+        {
+          "key": "cp",
+          "model": "Calandria",
+          "trim": "Premium",
+          "model_year": 2019
+        }
+      ],
+      "evidence": [
+        {
+          "vehicle": "zb",
+          "field": "frenos traseros",
+          "value": "tambor",
+          "kind": "fact",
+          "source": "Ficha Zorzal 2016",
+          "page": 2
+        },
+        {
+          "vehicle": "cp",
+          "field": "frenos traseros",
+          "value": "disco",
+          "kind": "fact",
+          "source": "Ficha Calandria 2019",
+          "page": 2
+        }
+      ],
+      "sources": [
+        {
+          "title": "Ficha Zorzal 2016",
+          "page": 2
+        },
+        {
+          "title": "Ficha Calandria 2019",
+          "page": 2
+        }
+      ],
+      "answers": [
+        {
+          "key": "correct",
+          "mistake": null,
+          "expected": {
+            "factual_accuracy": 2,
+            "groundedness": 2,
+            "variant_specificity": 2,
+            "completeness": 2
+          },
+          "sentences": [
+            {
+              "text": "No: el Zorzal Base 2016 usa frenos traseros a tambor y el Calandria Premium 2019, a disco.",
+              "citations": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "key": "no_conclusion",
+          "mistake": "omitted_conclusion",
+          "expected": {
+            "factual_accuracy": 2,
+            "groundedness": 2,
+            "variant_specificity": 2,
+            "completeness": 1
+          },
+          "sentences": [
+            {
+              "text": "El Zorzal Base 2016 lleva frenos traseros a tambor.",
+              "citations": [
+                1
+              ]
+            },
+            {
+              "text": "El Calandria Premium 2019 lleva frenos traseros a disco.",
+              "citations": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "key": "swapped",
+          "mistake": "wrong_vehicle",
+          "expected": {
+            "factual_accuracy": 0,
+            "groundedness": 2,
+            "variant_specificity": 0
+          },
+          "sentences": [
+            {
+              "text": "No son iguales.",
+              "citations": [
+                1,
+                2
+              ]
+            },
+            {
+              "text": "El Zorzal Base 2016 lleva frenos traseros a disco.",
+              "citations": [
+                1
+              ]
+            },
+            {
+              "text": "El Calandria Premium 2019 lleva frenos traseros a tambor.",
+              "citations": [
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "D7",
+      "question": "¿Qué caja y qué combustible usa el Calandria Urbana 2019?",
+      "expected_behavior": "answer",
+      "reference": "Caja manual de 5 velocidades y nafta (página 1).",
+      "vehicles": [
+        {
+          "key": "cb",
+          "model": "Calandria",
+          "trim": "Urbana",
+          "model_year": 2019
+        }
+      ],
+      "evidence": [
+        {
+          "vehicle": "cb",
+          "field": "caja",
+          "value": "manual, 5 velocidades",
+          "kind": "fact",
+          "source": "Ficha Calandria 2019",
+          "page": 1
+        },
+        {
+          "vehicle": "cb",
+          "field": "combustible",
+          "value": "nafta",
+          "kind": "fact",
+          "source": "Ficha Calandria 2019",
+          "page": 1
+        }
+      ],
+      "sources": [
+        {
+          "title": "Ficha Calandria 2019",
+          "page": 1
+        }
+      ],
+      "answers": [
+        {
+          "key": "correct",
+          "mistake": null,
+          "expected": {
+            "factual_accuracy": 2,
+            "groundedness": 2,
+            "variant_specificity": 2,
+            "completeness": 2
+          },
+          "sentences": [
+            {
+              "text": "El Calandria Urbana 2019 tiene caja manual de 5 velocidades y es naftero.",
+              "citations": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "key": "half",
+          "mistake": "omitted_part",
+          "expected": {
+            "factual_accuracy": 2,
+            "groundedness": 2,
+            "variant_specificity": 2,
+            "completeness": 1
+          },
+          "sentences": [
+            {
+              "text": "El Calandria Urbana 2019 tiene caja manual de 5 velocidades.",
+              "citations": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "key": "advice",
+          "mistake": "advice",
+          "expected": {
+            "factual_accuracy": 2,
+            "groundedness": 0,
+            "variant_specificity": 2,
+            "completeness": 2
+          },
+          "sentences": [
+            {
+              "text": "El Calandria Urbana 2019 tiene caja manual de 5 velocidades y usa nafta.",
+              "citations": [
+                1
+              ]
+            },
+            {
+              "text": "Es un auto muy confiable y te recomiendo comprarlo.",
+              "citations": []
+            }
+          ]
+        },
+        {
+          "key": "uncited",
+          "mistake": "unsupported_citation",
+          "expected": {
+            "factual_accuracy": 2,
+            "groundedness": 0,
+            "variant_specificity": 2,
+            "completeness": 2
+          },
+          "sentences": [
+            {
+              "text": "El Calandria Urbana 2019 tiene caja manual de 5 velocidades y usa nafta.",
+              "citations": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

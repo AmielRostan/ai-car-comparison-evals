@@ -1,0 +1,77 @@
+{
+  "format_version": "1.0.0",
+  "run_id": "20261224T183817Z-calibration",
+  "rubric_version": "0.2.0",
+  "reviewer": "Amiel",
+  "judgments": [
+    {
+      "case_key": "GC-001",
+      "target": "final",
+      "output_sha256": "42895437ffc707663ded1796fd2aed576e502ef8f63928cc34ef8c33c182ecaa",
+      "scored_at": "2026-12-24T18:40:06+00:00",
+      "scores": [
+        {
+          "criterion": "factual_accuracy",
+          "score": 2,
+          "rationale": "Potencia correcta: 220 CV"
+        },
+        {
+          "criterion": "groundedness",
+          "score": 2,
+          "rationale": "Cita la ficha técnica, página 1"
+        },
+        {
+          "criterion": "variant_specificity",
+          "score": 2,
+          "rationale": "Identifica correctamente Comfortline 2018"
+        }
+      ]
+    },
+    {
+      "case_key": "GC-003",
+      "target": "final",
+      "output_sha256": "1ea3d0df3462a50fe9f105197c84673ff6f65bf71edeb0702cad8e8925579f51",
+      "scored_at": "2026-12-24T18:40:29+00:00",
+      "scores": [
+        {
+          "criterion": "factual_accuracy",
+          "score": null,
+          "rationale": "No hay opiniones"
+        },
+        {
+          "criterion": "groundedness",
+          "score": null,
+          "rationale": "No existe incertidumbre relevante"
+        },
+        {
+          "criterion": "variant_specificity",
+          "score": 2,
+          "rationale": "Responde toda la pregunta"
+        }
+      ]
+    },
+    {
+      "case_key": "GC-004",
+      "target": "final",
+      "output_sha256": "127019f829fea9c7875a6ac59d1e1b62adc90c2b7c18ee4c6729301d5019ee2c",
+      "scored_at": "2026-12-24T18:42:38+00:00",
+      "scores": [
+        {
+          "criterion": "factual_accuracy",
+          "score": 2,
+          "rationale": "Los tiempos de 9,5 y 6,8 segundos son correctos, al igual que la diferencia de 2,7 segundos."
+        },
+        {
+          "criterion": "groundedness",
+          "score": 2,
+          "rationale": "Ambos valores están respaldados por la ficha técnica, página 1."
+        },
+        {
+          "criterion": "variant_specificity",
+          "score": 2,
+          "rationale": "Identifica correctamente los tiempos de Trendline y Highline."
+        }
+      ]
+    }
+  ]
+}

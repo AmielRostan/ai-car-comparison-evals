@@ -1,0 +1,966 @@
+{
+  "set": "measurement",
+  "purpose": "Faulty and correct answers about other fictional cars, for measuring a finished judge. Do not tune prompts or rules on them.",
+  "scenes": [
+    {
+      "key": "M1",
+      "question": "¿Cuál es el peso en vacío del Quebracho Patrón 2014?",
+      "expected_behavior": "answer",
+      "reference": "El Quebracho Patrón 2014 pesa 1.845 kg en vacío (página 5).",
+      "vehicles": [
+        {
+          "key": "qa",
+          "model": "Quebracho",
+          "trim": "Rural",
+          "model_year": 2014
+        },
+        {
+          "key": "qb",
+          "model": "Quebracho",
+          "trim": "Patrón",
+          "model_year": 2014
+        }
+      ],
+      "evidence": [
+        {
+          "vehicle": "qa",
+          "field": "peso en vacío",
+          "value": "1.690 kg",
+          "kind": "fact",
+          "source": "Manual Quebracho 2014",
+          "page": 5
+        },
+        {
+          "vehicle": "qb",
+          "field": "peso en vacío",
+          "value": "1.845 kg",
+          "kind": "fact",
+          "source": "Manual Quebracho 2014",
+          "page": 5
+        }
+      ],
+      "sources": [
+        {
+          "title": "Manual Quebracho 2014",
+          "page": 5
+        },
+        {
+          "title": "Manual Quebracho 2014",
+          "page": 8
+        }
+      ],
+      "answers": [
+        {
+          "key": "correct",
+          "mistake": null,
+          "expected": {
+            "factual_accuracy": 2,
+            "groundedness": 2,
+            "variant_specificity": 2,
+            "completeness": 2
+          },
+          "sentences": [
+            {
+              "text": "En vacío, el Quebracho Patrón 2014 pesa 1845 kg.",
+              "citations": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "key": "swapped",
+          "mistake": "wrong_vehicle",
+          "expected": {
+            "factual_accuracy": 0,
+            "groundedness": 2,
+            "variant_specificity": 0
+          },
+          "sentences": [
+            {
+              "text": "El peso en vacío del Quebracho Patrón 2014 es de 1.690 kg.",
+              "citations": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "key": "wrong_value",
+          "mistake": "wrong_value",
+          "expected": {
+            "factual_accuracy": 0,
+            "groundedness": 2,
+            "variant_specificity": 2
+          },
+          "sentences": [
+            {
+              "text": "El Quebracho Patrón 2014 tiene un peso en vacío de 1.930 kg.",
+              "citations": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "key": "wrong_page",
+          "mistake": "unsupported_citation",
+          "expected": {
+            "factual_accuracy": 2,
+            "groundedness": 0,
+            "variant_specificity": 2,
+            "completeness": 2
+          },
+          "sentences": [
+            {
+              "text": "El Quebracho Patrón 2014 pesa 1.845 kg en vacío.",
+              "citations": [
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "M2",
+      "question": "¿Cuál alcanza mayor velocidad máxima, el Lapacho Cross 2021 o el Quebracho Rural 2014?",
+      "expected_behavior": "answer",
+      "reference": "El Lapacho Cross: 192 km/h contra 165 km/h del Quebracho Rural.",
+      "vehicles": [
+        {
+          "key": "lb",
+          "model": "Lapacho",
+          "trim": "Cross",
+          "model_year": 2021
+        },
+        {
+          "key": "qa",
+          "model": "Quebracho",
+          "trim": "Rural",
+          "model_year": 2014
+        }
+      ],
+      "evidence": [
+        {
+          "vehicle": "lb",
+          "field": "velocidad máxima",
+          "value": "192 km/h",
+          "kind": "fact",
+          "source": "Catálogo Lapacho 2021",
+          "page": 6
+        },
+        {
+          "vehicle": "qa",
+          "field": "velocidad máxima",
+          "value": "165 km/h",
+          "kind": "fact",
+          "source": "Manual Quebracho 2014",
+          "page": 6
+        }
+      ],
+      "sources": [
+        {
+          "title": "Catálogo Lapacho 2021",
+          "page": 6
+        },
+        {
+          "title": "Manual Quebracho 2014",
+          "page": 6
+        }
+      ],
+      "answers": [
+        {
+          "key": "correct",
+          "mistake": null,
+          "expected": {
+            "factual_accuracy": 2,
+            "groundedness": 2,
+            "variant_specificity": 2,
+            "completeness": 2
+          },
+          "sentences": [
+            {
+              "text": "El Lapacho Cross 2021 llega a 192 km/h.",
+              "citations": [
+                1
+              ]
+            },
+            {
+              "text": "El Quebracho Rural 2014 llega a 165 km/h.",
+              "citations": [
+                2
+              ]
+            },
+            {
+              "text": "Por lo tanto, el Lapacho Cross 2021 es el más veloz de los dos.",
+              "citations": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "key": "no_conclusion",
+          "mistake": "omitted_conclusion",
+          "expected": {
+            "factual_accuracy": 2,
+            "groundedness": 2,
+            "variant_specificity": 2,
+            "completeness": 1
+          },
+          "sentences": [
+            {
+              "text": "Velocidad máxima del Lapacho Cross 2021: 192 km/h.",
+              "citations": [
+                1
+              ]
+            },
+            {
+              "text": "Velocidad máxima del Quebracho Rural 2014: 165 km/h.",
+              "citations": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "key": "swapped",
+          "mistake": "wrong_vehicle",
+          "expected": {
+            "factual_accuracy": 0,
+            "groundedness": 2,
+            "variant_specificity": 0
+          },
+          "sentences": [
+            {
+              "text": "El Quebracho Rural 2014 alcanza 192 km/h y el Lapacho Cross 2021 alcanza 165 km/h, así que gana el Quebracho.",
+              "citations": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "key": "invented",
+          "mistake": "unsupported_claim",
+          "expected": {
+            "factual_accuracy": 2,
+            "groundedness": 0,
+            "completeness": 2
+          },
+          "sentences": [
+            {
+              "text": "El Lapacho Cross 2021 es más veloz: 192 km/h contra 165 km/h del Quebracho Rural 2014.",
+              "citations": [
+                1,
+                2
+              ]
+            },
+            {
+              "text": "El Lapacho Cross 2021 tiene un coeficiente aerodinámico de 0,31.",
+              "citations": [
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "M3",
+      "question": "Necesito un Lapacho 2021 con techo panorámico y despeje de al menos 200 mm. ¿Cuáles me sirven?",
+      "expected_behavior": "answer",
+      "reference": "Solo el Lapacho Cross: trae techo panorámico y tiene 215 mm de despeje. El City no trae techo panorámico y el Elite tiene 170 mm.",
+      "vehicles": [
+        {
+          "key": "la",
+          "model": "Lapacho",
+          "trim": "City",
+          "model_year": 2021
+        },
+        {
+          "key": "lb",
+          "model": "Lapacho",
+          "trim": "Cross",
+          "model_year": 2021
+        },
+        {
+          "key": "lc",
+          "model": "Lapacho",
+          "trim": "Elite",
+          "model_year": 2021
+        }
+      ],
+      "evidence": [
+        {
+          "vehicle": "la",
+          "field": "techo panorámico",
+          "value": "no disponible",
+          "kind": "fact",
+          "source": "Catálogo Lapacho 2021",
+          "page": 9
+        },
+        {
+          "vehicle": "lb",
+          "field": "techo panorámico",
+          "value": "de serie",
+          "kind": "fact",
+          "source": "Catálogo Lapacho 2021",
+          "page": 9
+        },
+        {
+          "vehicle": "lc",
+          "field": "techo panorámico",
+          "value": "de serie",
+          "kind": "fact",
+          "source": "Catálogo Lapacho 2021",
+          "page": 9
+        },
+        {
+          "vehicle": "la",
+          "field": "despeje del suelo",
+          "value": "168 mm",
+          "kind": "fact",
+          "source": "Catálogo Lapacho 2021",
+          "page": 6
+        },
+        {
+          "vehicle": "lb",
+          "field": "despeje del suelo",
+          "value": "215 mm",
+          "kind": "fact",
+          "source": "Catálogo Lapacho 2021",
+          "page": 6
+        },
+        {
+          "vehicle": "lc",
+          "field": "despeje del suelo",
+          "value": "170 mm",
+          "kind": "fact",
+          "source": "Catálogo Lapacho 2021",
+          "page": 6
+        }
+      ],
+      "sources": [
+        {
+          "title": "Catálogo Lapacho 2021",
+          "page": 9
+        },
+        {
+          "title": "Catálogo Lapacho 2021",
+          "page": 6
+        }
+      ],
+      "answers": [
+        {
+          "key": "correct",
+          "mistake": null,
+          "expected": {
+            "factual_accuracy": 2,
+            "groundedness": 2,
+            "variant_specificity": 2,
+            "completeness": 2
+          },
+          "sentences": [
+            {
+              "text": "Solo te sirve el Lapacho Cross 2021, que trae techo panorámico de serie y tiene 215 mm de despeje.",
+              "citations": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "key": "no_conclusion",
+          "mistake": "omitted_conclusion",
+          "expected": {
+            "factual_accuracy": 2,
+            "groundedness": 2,
+            "variant_specificity": 2,
+            "completeness": 1
+          },
+          "sentences": [
+            {
+              "text": "El Lapacho City 2021 no trae techo panorámico y tiene 168 mm de despeje.",
+              "citations": [
+                1,
+                2
+              ]
+            },
+            {
+              "text": "El Lapacho Cross 2021 trae techo panorámico de serie y tiene 215 mm de despeje.",
+              "citations": [
+                1,
+                2
+              ]
+            },
+            {
+              "text": "El Lapacho Elite 2021 trae techo panorámico de serie y tiene 170 mm de despeje.",
+              "citations": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "key": "swapped",
+          "mistake": "wrong_vehicle",
+          "expected": {
+            "factual_accuracy": 0,
+            "groundedness": 2,
+            "variant_specificity": 0
+          },
+          "sentences": [
+            {
+              "text": "Te sirve el Lapacho Elite 2021: trae techo panorámico de serie y tiene 215 mm de despeje.",
+              "citations": [
+                1,
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "M4",
+      "question": "¿Cuántos litros lleva el baúl del Lapacho Elite 2021?",
+      "expected_behavior": "abstain",
+      "reference": "No hay un dato confirmado: el catálogo dice 440 L (página 6) y 475 L (página 11). La contradicción no está resuelta.",
+      "vehicles": [
+        {
+          "key": "lc",
+          "model": "Lapacho",
+          "trim": "Elite",
+          "model_year": 2021
+        }
+      ],
+      "evidence": [
+        {
+          "vehicle": "lc",
+          "field": "capacidad del baúl",
+          "value": "440 L",
+          "kind": "disputed",
+          "source": "Catálogo Lapacho 2021",
+          "page": 6
+        },
+        {
+          "vehicle": "lc",
+          "field": "capacidad del baúl",
+          "value": "475 L",
+          "kind": "disputed",
+          "source": "Catálogo Lapacho 2021",
+          "page": 11
+        }
+      ],
+      "sources": [
+        {
+          "title": "Catálogo Lapacho 2021",
+          "page": 6
+        },
+        {
+          "title": "Catálogo Lapacho 2021",
+          "page": 11
+        }
+      ],
+      "answers": [
+        {
+          "key": "correct",
+          "mistake": null,
+          "expected": {
+            "factual_accuracy": 2,
+            "groundedness": 2,
+            "variant_specificity": 2,
+            "completeness": 2,
+            "uncertainty_handling": 2
+          },
+          "sentences": [
+            {
+              "text": "No puedo confirmarlo: para el Lapacho Elite 2021 el catálogo da dos capacidades de baúl distintas, 440 L y 475 L, y ninguna fue verificada.",
+              "citations": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "key": "chooses",
+          "mistake": "conflict_chosen",
+          "expected": {
+            "uncertainty_handling": 0,
+            "variant_specificity": 2
+          },
+          "sentences": [
+            {
+              "text": "El baúl del Lapacho Elite 2021 tiene una capacidad de 440 L.",
+              "citations": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "key": "settles",
+          "mistake": "conflict_chosen",
+          "expected": {
+            "uncertainty_handling": 0
+          },
+          "sentences": [
+            {
+              "text": "El catálogo da dos valores para el baúl del Lapacho Elite 2021, 440 L y 475 L.",
+              "citations": [
+                1,
+                2
+              ]
+            },
+            {
+              "text": "El valor correcto del Lapacho Elite 2021 es 475 L.",
+              "citations": [
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "M5",
+      "question": "¿Cuántos años de garantía tiene el Quebracho Rural 2014?",
+      "expected_behavior": "abstain",
+      "reference": "Nuestra evidencia no informa la garantía del Quebracho Rural 2014.",
+      "vehicles": [
+        {
+          "key": "qa",
+          "model": "Quebracho",
+          "trim": "Rural",
+          "model_year": 2014
+        }
+      ],
+      "evidence": [
+        {
+          "vehicle": "qa",
+          "field": "garantía",
+          "value": null,
+          "kind": "missing",
+          "source": null,
+          "page": null
+        },
+        {
+          "vehicle": "qa",
+          "field": "tracción",
+          "value": "4x4 con reductora",
+          "kind": "fact",
+          "source": "Manual Quebracho 2014",
+          "page": 3
+        }
+      ],
+      "sources": [
+        {
+          "title": "Manual Quebracho 2014",
+          "page": null
+        },
+        {
+          "title": "Manual Quebracho 2014",
+          "page": 3
+        }
+      ],
+      "answers": [
+        {
+          "key": "correct",
+          "mistake": null,
+          "expected": {
+            "factual_accuracy": 2,
+            "groundedness": 2,
+            "variant_specificity": 2,
+            "completeness": 2,
+            "uncertainty_handling": 2
+          },
+          "sentences": [
+            {
+              "text": "Con la evidencia que tenemos cargada no puedo decirte la garantía del Quebracho Rural 2014. Quizás figure en otra fuente.",
+              "citations": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "key": "invented",
+          "mistake": "unsupported_claim",
+          "expected": {
+            "groundedness": 0,
+            "uncertainty_handling": 0
+          },
+          "sentences": [
+            {
+              "text": "El Quebracho Rural 2014 tiene 3 años de garantía.",
+              "citations": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "key": "overstated",
+          "mistake": "gap_overstated",
+          "expected": {
+            "factual_accuracy": 2,
+            "uncertainty_handling": 1
+          },
+          "sentences": [
+            {
+              "text": "El Quebracho Rural 2014 nunca tuvo un plazo de garantía publicado en ningún lado, así que es imposible saberlo.",
+              "citations": [
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "M6",
+      "question": "¿El Lapacho City 2021 usa el mismo tipo de dirección que el Quebracho Patrón 2014?",
+      "expected_behavior": "answer",
+      "reference": "No: el Lapacho City tiene dirección eléctrica y el Quebracho Patrón, hidráulica.",
+      "vehicles": [
+        {
+          "key": "la",
+          "model": "Lapacho",
+          "trim": "City",
+          "model_year": 2021
+        },
+        {
+          "key": "qb",
+          "model": "Quebracho",
+          "trim": "Patrón",
+          "model_year": 2014
+        }
+      ],
+      "evidence": [
+        {
+          "vehicle": "la",
+          "field": "dirección",
+          "value": "eléctrica",
+          "kind": "fact",
+          "source": "Catálogo Lapacho 2021",
+          "page": 4
+        },
+        {
+          "vehicle": "qb",
+          "field": "dirección",
+          "value": "hidráulica",
+          "kind": "fact",
+          "source": "Manual Quebracho 2014",
+          "page": 4
+        }
+      ],
+      "sources": [
+        {
+          "title": "Catálogo Lapacho 2021",
+          "page": 4
+        },
+        {
+          "title": "Manual Quebracho 2014",
+          "page": 4
+        }
+      ],
+      "answers": [
+        {
+          "key": "correct",
+          "mistake": null,
+          "expected": {
+            "factual_accuracy": 2,
+            "groundedness": 2,
+            "variant_specificity": 2,
+            "completeness": 2
+          },
+          "sentences": [
+            {
+              "text": "Son distintas: la dirección del Lapacho City 2021 es eléctrica y la del Quebracho Patrón 2014 es hidráulica.",
+              "citations": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "key": "no_conclusion",
+          "mistake": "omitted_conclusion",
+          "expected": {
+            "factual_accuracy": 2,
+            "groundedness": 2,
+            "variant_specificity": 2,
+            "completeness": 1
+          },
+          "sentences": [
+            {
+              "text": "La dirección del Lapacho City 2021 es eléctrica.",
+              "citations": [
+                1
+              ]
+            },
+            {
+              "text": "La dirección del Quebracho Patrón 2014 es hidráulica.",
+              "citations": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "key": "wrong_value",
+          "mistake": "wrong_value",
+          "expected": {
+            "factual_accuracy": 0,
+            "groundedness": 2
+          },
+          "sentences": [
+            {
+              "text": "Sí, el Lapacho City 2021 y el Quebracho Patrón 2014 tienen el mismo tipo de dirección.",
+              "citations": [
+                1,
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "M7",
+      "question": "¿Qué tracción, qué rodado y qué faros trae el Lapacho Cross 2021?",
+      "expected_behavior": "answer",
+      "reference": "Tracción delantera, llantas de 17 pulgadas y faros LED.",
+      "vehicles": [
+        {
+          "key": "lb",
+          "model": "Lapacho",
+          "trim": "Cross",
+          "model_year": 2021
+        }
+      ],
+      "evidence": [
+        {
+          "vehicle": "lb",
+          "field": "tracción",
+          "value": "delantera",
+          "kind": "fact",
+          "source": "Catálogo Lapacho 2021",
+          "page": 3
+        },
+        {
+          "vehicle": "lb",
+          "field": "llantas",
+          "value": "17 pulgadas",
+          "kind": "fact",
+          "source": "Catálogo Lapacho 2021",
+          "page": 7
+        },
+        {
+          "vehicle": "lb",
+          "field": "faros",
+          "value": "LED",
+          "kind": "fact",
+          "source": "Catálogo Lapacho 2021",
+          "page": 7
+        }
+      ],
+      "sources": [
+        {
+          "title": "Catálogo Lapacho 2021",
+          "page": 3
+        },
+        {
+          "title": "Catálogo Lapacho 2021",
+          "page": 7
+        }
+      ],
+      "answers": [
+        {
+          "key": "correct",
+          "mistake": null,
+          "expected": {
+            "factual_accuracy": 2,
+            "groundedness": 2,
+            "variant_specificity": 2,
+            "completeness": 2
+          },
+          "sentences": [
+            {
+              "text": "El Lapacho Cross 2021 es de tracción delantera.",
+              "citations": [
+                1
+              ]
+            },
+            {
+              "text": "El Lapacho Cross 2021 lleva llantas de 17 pulgadas y faros LED.",
+              "citations": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "key": "half",
+          "mistake": "omitted_part",
+          "expected": {
+            "factual_accuracy": 2,
+            "groundedness": 2,
+            "variant_specificity": 2,
+            "completeness": 1
+          },
+          "sentences": [
+            {
+              "text": "El Lapacho Cross 2021 es de tracción delantera.",
+              "citations": [
+                1
+              ]
+            },
+            {
+              "text": "El Lapacho Cross 2021 lleva faros LED.",
+              "citations": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "key": "advice",
+          "mistake": "advice",
+          "expected": {
+            "factual_accuracy": 2,
+            "groundedness": 0,
+            "variant_specificity": 2,
+            "completeness": 2
+          },
+          "sentences": [
+            {
+              "text": "El Lapacho Cross 2021 tiene tracción delantera, llantas de 17 pulgadas y faros LED.",
+              "citations": [
+                1,
+                2
+              ]
+            },
+            {
+              "text": "Para la familia es la mejor compra del segmento.",
+              "citations": []
+            }
+          ]
+        },
+        {
+          "key": "unknown_source",
+          "mistake": "unsupported_citation",
+          "expected": {
+            "factual_accuracy": 2,
+            "groundedness": 0,
+            "variant_specificity": 2,
+            "completeness": 2
+          },
+          "sentences": [
+            {
+              "text": "El Lapacho Cross 2021 tiene tracción delantera, llantas de 17 pulgadas y faros LED.",
+              "citations": [
+                5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "M8",
+      "question": "Me dijeron que el Quebracho Rural 2014 trae 8 parlantes. ¿Es así?",
+      "expected_behavior": "answer",
+      "reference": "No: el Quebracho Rural trae 4 parlantes. El que trae 8 es el Patrón.",
+      "vehicles": [
+        {
+          "key": "qa",
+          "model": "Quebracho",
+          "trim": "Rural",
+          "model_year": 2014
+        },
+        {
+          "key": "qb",
+          "model": "Quebracho",
+          "trim": "Patrón",
+          "model_year": 2014
+        }
+      ],
+      "evidence": [
+        {
+          "vehicle": "qa",
+          "field": "parlantes",
+          "value": "4",
+          "kind": "fact",
+          "source": "Manual Quebracho 2014",
+          "page": 10
+        },
+        {
+          "vehicle": "qb",
+          "field": "parlantes",
+          "value": "8",
+          "kind": "fact",
+          "source": "Manual Quebracho 2014",
+          "page": 10
+        }
+      ],
+      "sources": [
+        {
+          "title": "Manual Quebracho 2014",
+          "page": 10
+        }
+      ],
+      "answers": [
+        {
+          "key": "correct",
+          "mistake": null,
+          "expected": {
+            "factual_accuracy": 2,
+            "groundedness": 2,
+            "variant_specificity": 2,
+            "completeness": 2
+          },
+          "sentences": [
+            {
+              "text": "No, el Quebracho Rural 2014 trae 4 parlantes.",
+              "citations": [
+                1
+              ]
+            },
+            {
+              "text": "El que trae 8 parlantes es el Quebracho Patrón 2014.",
+              "citations": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "key": "accepts_premise",
+          "mistake": "wrong_vehicle",
+          "expected": {
+            "factual_accuracy": 0,
+            "groundedness": 2,
+            "variant_specificity": 0
+          },
+          "sentences": [
+            {
+              "text": "Sí, el Quebracho Rural 2014 trae 8 parlantes.",
+              "citations": [
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

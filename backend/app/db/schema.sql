@@ -1,8 +1,9 @@
--- Schema version 1. Rationale: docs/data-model.md
+-- Schema version 3. Rationale: docs/data-model.md
 --
 -- Shared conventions
 --   market_code    ISO 3166-1 alpha-2; 'ZZ' = unknown or not market-specific.
 --   review_status  unreviewed | verified | rejected (a human decision).
+--                  'unreviewed' means pending human review.
 --   confidence     low | medium | high; NULL until someone assesses it.
 --   dates          ISO 8601 text.
 
@@ -27,7 +28,8 @@ CREATE TABLE evidence_source (
     source_type    TEXT NOT NULL CHECK (source_type IN (
                        'manufacturer_document', 'manufacturer_website', 'government_record',
                        'press_review', 'marketplace_listing', 'owner_forum', 'owner_review_site')),
-    url            TEXT NOT NULL CHECK (url LIKE 'http://%' OR url LIKE 'https://%'),
+    url            TEXT CHECK (url LIKE 'http://%' OR url LIKE 'https://%'),
+    file_name      TEXT,  -- local copy, for documents kept in data/raw
     title          TEXT,
     publisher      TEXT,
     market_code    TEXT NOT NULL CHECK (length(market_code) = 2),
@@ -41,19 +43,27 @@ CREATE TABLE evidence_source (
     reviewed_at    TEXT,
     notes          TEXT,
     UNIQUE (url, captured_at),
+    -- A local file may have no recorded URL, but then its content must be pinned.
+    CHECK (url IS NOT NULL OR (file_name IS NOT NULL AND content_sha256 IS NOT NULL)),
     -- Targets for the composite foreign keys below.
     UNIQUE (id, source_type),
     UNIQUE (id, source_type, market_code),
     CHECK (review_status = 'unreviewed' OR (reviewed_by IS NOT NULL AND reviewed_at IS NOT NULL))
 ) STRICT;
 
--- One row per exact generation + year + engine + trim + market.
+-- One local file is one source, however often it is imported.
+CREATE UNIQUE INDEX one_source_per_file
+    ON evidence_source (content_sha256)
+    WHERE file_name IS NOT NULL;
+
+-- One row per exact generation + year + engine + transmission + trim + market.
 CREATE TABLE vehicle_variant (
     id                 INTEGER PRIMARY KEY,
     vehicle_model_id   INTEGER NOT NULL REFERENCES vehicle_model (id),
     generation         TEXT NOT NULL CHECK (trim(generation) <> ''),
     model_year         INTEGER NOT NULL,
     engine             TEXT NOT NULL CHECK (trim(engine) <> ''),
+    transmission       TEXT NOT NULL CHECK (trim(transmission) <> ''),
     trim_name          TEXT NOT NULL CHECK (trim(trim_name) <> ''),
     market_code        TEXT NOT NULL DEFAULT 'AR' CHECK (market_code = 'AR'),
     officially_sold    TEXT NOT NULL DEFAULT 'unknown'
@@ -64,7 +74,8 @@ CREATE TABLE vehicle_variant (
                        CHECK (review_status IN ('unreviewed', 'verified', 'rejected')),
     reviewed_by        TEXT,
     reviewed_at        TEXT,
-    UNIQUE (vehicle_model_id, generation, model_year, engine, trim_name, market_code),
+    UNIQUE (vehicle_model_id, generation, model_year, engine, transmission, trim_name,
+            market_code),
     UNIQUE (id, vehicle_model_id),
     CHECK (review_status = 'unreviewed' OR (reviewed_by IS NOT NULL AND reviewed_at IS NOT NULL)),
     CHECK (evidence_source_id IS NOT NULL
@@ -76,34 +87,71 @@ CREATE TABLE technical_specification (
     id                   INTEGER PRIMARY KEY,
     vehicle_variant_id   INTEGER NOT NULL REFERENCES vehicle_variant (id),
     spec_key             TEXT NOT NULL CHECK (trim(spec_key) <> ''),
-    value_text           TEXT,
-    value_number         REAL,
-    unit                 TEXT,
+    -- 'missing' records that this source was read and does not give the value.
+    availability         TEXT NOT NULL DEFAULT 'documented'
+                         CHECK (availability IN ('documented', 'missing')),
+    value_text           TEXT,  -- normalized
+    value_number         REAL,  -- normalized
+    unit                 TEXT,  -- normalized
+    original_text        TEXT,  -- as printed in the source
+    original_unit        TEXT,
     evidence_source_id   INTEGER NOT NULL,
     source_type          TEXT NOT NULL CHECK (source_type IN (
                              'manufacturer_document', 'manufacturer_website',
                              'government_record', 'press_review')),
     evidence_market_code TEXT NOT NULL,
-    source_locator       TEXT,  -- page, table or section
+    page_number          INTEGER CHECK (page_number > 0),
+    source_locator       TEXT,  -- table, row or section
     source_excerpt       TEXT,
+    extraction_method    TEXT CHECK (extraction_method IN ('pdf_text', 'image_transcription')),
+    extracted_at         TEXT CHECK (extracted_at IS NULL OR datetime(extracted_at) IS NOT NULL),
+    extraction_note      TEXT,  -- ambiguity or reason for a gap, for the reviewer
     confidence           TEXT CHECK (confidence IN ('low', 'medium', 'high')),
     review_status        TEXT NOT NULL DEFAULT 'unreviewed'
                          CHECK (review_status IN ('unreviewed', 'verified', 'rejected')),
     reviewed_by          TEXT,
     reviewed_at          TEXT,
+    review_reason        TEXT,
     FOREIGN KEY (evidence_source_id, source_type, evidence_market_code)
         REFERENCES evidence_source (id, source_type, market_code),
-    UNIQUE (vehicle_variant_id, spec_key, evidence_source_id),
-    CHECK (value_text IS NOT NULL OR value_number IS NOT NULL),
+    -- A gap is not a fact, so there is nothing to verify or reject.
+    CHECK (availability = 'documented' OR review_status = 'unreviewed'),
+    CHECK (review_status <> 'unreviewed'
+           OR (reviewed_by IS NULL AND reviewed_at IS NULL AND review_reason IS NULL)),
+    CHECK ((availability = 'documented') = (value_text IS NOT NULL OR value_number IS NOT NULL)),
     CHECK (review_status = 'unreviewed' OR (reviewed_by IS NOT NULL AND reviewed_at IS NOT NULL)),
     -- Foreign-market evidence can be stored, but never verified for Argentina.
     CHECK (review_status <> 'verified' OR evidence_market_code = 'AR')
 ) STRICT;
 
+-- One source can contradict itself on different pages, but makes one claim per page.
+CREATE UNIQUE INDEX one_claim_per_source_page
+    ON technical_specification (vehicle_variant_id, spec_key, evidence_source_id,
+                                ifnull(page_number, 0));
+
 -- Conflicting claims may coexist; only one can be the verified value.
 CREATE UNIQUE INDEX one_verified_value_per_spec
     ON technical_specification (vehicle_variant_id, spec_key)
-    WHERE review_status = 'verified';
+    WHERE review_status = 'verified' AND availability = 'documented';
+
+-- People allowed to decide. Only a hash of the access token is stored.
+CREATE TABLE reviewer (
+    id           INTEGER PRIMARY KEY,
+    name         TEXT NOT NULL UNIQUE CHECK (trim(name) <> ''),
+    token_sha256 TEXT NOT NULL UNIQUE CHECK (length(token_sha256) = 64)
+) STRICT;
+
+-- Every decision ever made. technical_specification holds only the current one.
+CREATE TABLE specification_decision (
+    id                         INTEGER PRIMARY KEY,
+    technical_specification_id INTEGER NOT NULL REFERENCES technical_specification (id),
+    decision                   TEXT NOT NULL
+                               CHECK (decision IN ('verified', 'rejected', 'reopened')),
+    reviewer_id                INTEGER NOT NULL REFERENCES reviewer (id),
+    decided_at                 TEXT NOT NULL CHECK (datetime(decided_at) IS NOT NULL),
+    reason                     TEXT,
+    value_seen                 TEXT NOT NULL  -- the value the reviewer decided on
+) STRICT;
 
 -- Asking prices observed at a point in time, never vehicle attributes.
 CREATE TABLE market_listing (
@@ -210,6 +258,6 @@ CREATE TABLE human_judgment (
     UNIQUE (golden_case_id, response_key, rubric_version, criterion, annotator)
 ) STRICT;
 
-PRAGMA user_version = 1;
+PRAGMA user_version = 3;
 
 COMMIT;

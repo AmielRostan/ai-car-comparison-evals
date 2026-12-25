@@ -31,7 +31,13 @@ def add_source(connection: sqlite3.Connection, source_type: str, market: str = "
 
 
 def add_variant(connection: sqlite3.Connection, model_id: int = 1, **values: object) -> int:
-    identity = {"generation": "TEST", "model_year": 2000, "engine": "TEST", "trim_name": "TEST"}
+    identity = {
+        "generation": "TEST",
+        "model_year": 2000,
+        "engine": "TEST",
+        "transmission": "TEST",
+        "trim_name": "TEST",
+    }
     return insert(
         connection, "vehicle_variant", vehicle_model_id=model_id, **{**identity, **values}
     )
@@ -77,6 +83,8 @@ def test_only_vehicle_models_are_seeded(connection: sqlite3.Connection) -> None:
         "golden_case_evidence": 0,
         "golden_case_variant": 0,
         "human_judgment": 0,
+        "reviewer": 0,
+        "specification_decision": 0,
     }
 
 

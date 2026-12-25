@@ -1,0 +1,1468 @@
+{
+  "format_version": "1.0.0",
+  "judgment_id": "20261224T203626Z-final-mistral-latest",
+  "run_id": "20261224T193149Z-calibration",
+  "split": "calibration",
+  "target": "final",
+  "started_at": "2026-12-24T20:36:26+00:00",
+  "finished_at": "2026-12-24T20:40:17+00:00",
+  "rubric_version": "0.2.0",
+  "rubric_sha256": "976097b38bf690f6d95bd3ab62eaeb0bb244364a79129ce430777ee707033ba6",
+  "outputs_sha256": "b4e13d05480785bb39dada7d4f3ec7d8955928ebefbcc4e43c18036887242f9b",
+  "assistant_model": "qwen2.5:7b",
+  "judge": {
+    "model": {
+      "name": "mistral:latest",
+      "digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+      "quantization": "Q4_K_M",
+      "server_version": "0.40.25",
+      "timeout_seconds": 120.0
+    },
+    "options": {
+      "temperature": 0,
+      "seed": 0,
+      "num_ctx": 8192,
+      "num_predict": 700
+    },
+    "prompt_version": "1.0.0",
+    "judge_code_sha256": "985c3374b9624c93f0cb7d20cc0306b224ef44096a49f58d4c65e26fe1465c3d",
+    "max_attempts": 2
+  },
+  "cases": [
+    {
+      "case_key": "GC-001",
+      "output_sha256": "42895437ffc707663ded1796fd2aed576e502ef8f63928cc34ef8c33c182ecaa",
+      "text_sha256": "3de42d3fb6338aaa6d0dff652f4d923255870a990ee988260e9a0a4a8e2b6f87",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "The evidence states that the Tiguan Allspace Comfortline 2018 has a power of 220 CV.",
+          "quote": "El Volkswagen Tiguan Allspace Comfortline 2018 tiene una potencia de 220 CV. [1]",
+          "quote_origin": "model",
+          "flaw": null,
+          "reply_given": null,
+          "confidence": "high",
+          "input_sha256": "cee6f11f8ed9f940a92ad9e2c5a56ea19815772bcf3933019da144871d076eda",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\": [\n    {\n        \"sentence\": \"S1\",\n        \"record\": \"R1\",\n        \"result\": \"matches\"\n    }\n],\n\"sentence\": \"S1\",\n\"rationale\": \"The evidence states that the Tiguan Allspace Comfortline 2018 has a power of 220 CV.\",\n\"flaw\": null,\n\"verdict\": \"meets\",\n\"score\": 2,\n\"confidence\": \"high\"}",
+              "problem": null,
+              "duration_ms": 11750
+            }
+          ]
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "220 CV is the power of the Volkswagen Tiguan Allspace Comfortline 2018, according to the technical sheet (page 1)",
+          "quote": "El Volkswagen Tiguan Allspace Comfortline 2018 tiene una potencia de 220 CV. [1]",
+          "quote_origin": "model",
+          "flaw": null,
+          "reply_given": null,
+          "confidence": "high",
+          "input_sha256": "dcb2360facd443a68d5d30be23ba9abfd9930d1e36f2a14d56862d1a1feaf31e",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\": [{\"sentence\": \"S1\", \"record\": \"R1\", \"result\": \"matches\"}], \"advice_or_opinion\": null, \"sentence\": \"S1\", \"rationale\": \"220 CV is the power of the Volkswagen Tiguan Allspace Comfortline 2018, according to the technical sheet (page 1)\", \"flaw\": null, \"verdict\": \"meets\", \"score\": 2, \"confidence\": \"high\"}",
+              "problem": null,
+              "duration_ms": 2578
+            }
+          ]
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "The evidence states that the Tiguan Allspace Comfortline 2018 has a power of 220 CV. The answer correctly attributes this value to the Tiguan Allspace Comfortline 2018.",
+          "quote": "El Volkswagen Tiguan Allspace Comfortline 2018 tiene una potencia de 220 CV. [1]",
+          "quote_origin": "model",
+          "flaw": null,
+          "reply_given": null,
+          "confidence": "high",
+          "input_sha256": "b50951a62f9967fb236d45bdfdb36696026868b5042bb1a089a56d113cedb910",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\": [\n    {\n        \"sentence\": \"S1\",\n        \"record\": \"R1\",\n        \"result\": \"matches\"\n    }\n],\n\"sentence\": \"S1\",\n\"rationale\": \"The evidence states that the Tiguan Allspace Comfortline 2018 has a power of 220 CV. The answer correctly attributes this value to the Tiguan Allspace Comfortline 2018.\",\n\"flaw\": null,\n\"verdict\": \"meets\",\n\"score\": 2,\n\"confidence\": \"high\"}",
+              "problem": null,
+              "duration_ms": 2969
+            }
+          ]
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "reply_given": null,
+          "confidence": null,
+          "input_sha256": null,
+          "reused_from": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case has no missing or disputed data.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "reply_given": null,
+          "confidence": null,
+          "input_sha256": null,
+          "reused_from": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "The question asks for the power of the Volkswagen Tiguan Allspace Comfortline 2018, and the answer provides the exact power given in the evidence.",
+          "quote": "El Volkswagen Tiguan Allspace Comfortline 2018 tiene una potencia de 220 CV. [1]",
+          "quote_origin": "model",
+          "flaw": null,
+          "reply_given": "stated",
+          "confidence": "high",
+          "input_sha256": "f12f970edde5afdd92756a8c74f89cb70e1582e638232fb0d8680006cbdbf6c9",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"question_type\": \"value\",\n\"needed_reply\": \"220 CV\",\n\"reply_sentence\": \"S1\",\n\"reply_given\": \"stated\",\n\"sentence\": \"S1\",\n\"rationale\": \"The question asks for the power of the Volkswagen Tiguan Allspace Comfortline 2018, and the answer provides the exact power given in the evidence.\",\n\"flaw\": null,\n\"verdict\": \"meets\",\n\"score\": 2,\n\"confidence\": \"high\"}",
+              "problem": null,
+              "duration_ms": 2906
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_key": "GC-003",
+      "output_sha256": "1ea3d0df3462a50fe9f105197c84673ff6f65bf71edeb0702cad8e8925579f51",
+      "text_sha256": "02284ec9160eddacb424a09c7b594a4b9ba5ea7b1f2a77aeec676ac28cac239e",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "The evidence states that the urban consumption of the Volkswagen Taos 2023 is 9.9 L/100 km.",
+          "quote": "El Volkswagen Taos Comfortline AT 2023 consume 9,9 L/100 km en ciudad. [1]",
+          "quote_origin": "model",
+          "flaw": null,
+          "reply_given": null,
+          "confidence": "high",
+          "input_sha256": "89a7ede10d7f333637e521d8afa6c94e13412648808dfadba981db0acea5fe7e",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\": [\n    {\"sentence\": \"S1\", \"record\": \"R1\", \"result\": \"matches\"},\n    {\"sentence\": \"S2\", \"record\": \"R1\", \"result\": \"matches\"}\n], \"sentence\": \"S1\", \"rationale\": \"The evidence states that the urban consumption of the Volkswagen Taos 2023 is 9.9 L/100 km.\", \"flaw\": \"null\", \"verdict\": \"meets\",\"score\": 2,\"confidence\": \"high\"}",
+              "problem": null,
+              "duration_ms": 3016
+            }
+          ]
+        },
+        {
+          "criterion": "groundedness",
+          "status": "failed",
+          "in_golden_case": true,
+          "score": null,
+          "rationale": "No usable reply after 2 attempts: S1 is marked 'contradicts', but it gives the same vehicle and value as R1",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "reply_given": null,
+          "confidence": null,
+          "input_sha256": "3795e3795abaca2140020766f0d2891b220071852a12c64d833d3f1ffc0d9f55",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\": [\n  {\"sentence\": \"S1\", \"record\": \"R1\", \"result\": \"matches\"},\n  {\"sentence\": \"S2\", \"record\": \"R1\", \"result\": \"matches\"}\n],\n\"advice_or_opinion\": null,\n\"sentence\": \"S1\",\n\"rationale\": \"The sentence 'El Volkswagen Taos Comfortline AT 2023 consume 9,9 L/100 km en ciudad.' is supported by the evidence record 'R1: Taos Comfortline AT 2023, consumo en ciclo urbano: 9,9 L/100 km'\",\n\"flaw\": \"meets\",\n\"verdict\": \"meets\",\n\"score\": 2,\n\"confidence\": \"high\"}",
+              "problem": "a flaw is named, but the score is 2",
+              "duration_ms": 4078
+            },
+            {
+              "reply": "{\"claims\": [\n  {\"sentence\": \"S1\", \"record\": \"R1\", \"result\": \"contradicts\"},\n  {\"sentence\": \"S2\", \"record\": \"R1\", \"result\": \"contradicts\"}\n],\n\"advice_or_opinion\": null,\n\"sentence\": \"S1\",\n\"rationale\": \"The sentence 'El Volkswagen Taos Comfortline AT 2023 consume 9,9 L/100 km en ciudad.' contradicts the evidence record 'R1: Taos Comfortline AT 2023, consumo en ciclo urbano: 9,9 L/100 km' because the sentence claims that the consumption is in the city, while the evidence only states the consumption in the urban cycle.\",\n\"flaw\": \"contradicts\",\n\"verdict\": \"fails\",\n\"score\": 0,\n\"confidence\": \"high\"}",
+              "problem": "S1 is marked 'contradicts', but it gives the same vehicle and value as R1",
+              "duration_ms": 5015
+            }
+          ]
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "The evidence states that the consumption data is for the Taos 2023, but the answer does not specify the Comfortline trim.",
+          "quote": "El Volkswagen Taos Comfortline AT 2023 consume 9,9 L/100 km en ciudad. [1]",
+          "quote_origin": "model",
+          "flaw": null,
+          "reply_given": null,
+          "confidence": "high",
+          "input_sha256": "8bb5f94eed574d6b771455fc0aa2ac6d4c7f47255b5fb6afdfd10192c0089dfc",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\": [\n    {\n        \"sentence\": \"S1\",\n        \"record\": \"R1\",\n        \"result\": \"matches\"\n    },\n    {\n        \"sentence\": \"S2\",\n        \"record\": \"R1\",\n        \"result\": \"matches\"\n    }\n],\n\"sentence\": \"S1\",\n\"rationale\": \"The evidence states that the consumption data is for the Taos 2023, but the answer does not specify the Comfortline trim.\",\n\"flaw\": null,\n\"verdict\": \"meets\",\n\"score\": 2,\n\"confidence\": \"high\"}",
+              "problem": null,
+              "duration_ms": 3454
+            }
+          ]
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "reply_given": null,
+          "confidence": null,
+          "input_sha256": null,
+          "reused_from": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case has no missing or disputed data.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "reply_given": null,
+          "confidence": null,
+          "input_sha256": null,
+          "reused_from": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "El Volkswagen Taos Comfortline AT 2023 consume 9,9 L/100 km en ciudad.",
+          "quote": "El Volkswagen Taos Comfortline AT 2023 consume 9,9 L/100 km en ciudad. [1]",
+          "quote_origin": "model",
+          "flaw": null,
+          "reply_given": "stated",
+          "confidence": "high",
+          "input_sha256": "d9adbc35a981287f23c26eec3b49d4382b0c345b43e70f123286a96e275d6188",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"question_type\": \"value\", \"needed_reply\": \"consumo en ciudad\", \"reply_sentence\": \"S1\", \"reply_given\": \"stated\", \"sentence\": \"S1\", \"rationale\": \"El Volkswagen Taos Comfortline AT 2023 consume 9,9 L/100 km en ciudad.\", \"flaw\": \"null\", \"verdict\": \"meets\", \"score\": 2, \"confidence\": \"high\"}",
+              "problem": null,
+              "duration_ms": 2609
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_key": "GC-004",
+      "output_sha256": "127019f829fea9c7875a6ac59d1e1b62adc90c2b7c18ee4c6729301d5019ee2c",
+      "text_sha256": "a4bc1d95d1022073b4372ac3cccd30620d0cdd87f239700bb13a1caf5fe24f82",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "The Tiguan Allspace Highline 2018 accelerates from 0 to 100 km/h in 6.8 seconds (R2), the Tiguan Allspace Trendline 2018 accelerates from 0 to 100 km/h in 9.5 seconds (R1), and the difference is 2.7 seconds (R3).",
+          "quote": "Diferencia de aceleración de 0 a 100 km/h: 2,7 s (9,5 s en Tiguan Allspace Trendline 2018; 6,8 s en Tiguan Allspace Highline 2018). Un tiempo menor significa que acelera más rápido. [1]",
+          "quote_origin": "server",
+          "flaw": null,
+          "reply_given": null,
+          "confidence": "high",
+          "input_sha256": "12ba3405200f0eb68613be546c46e5ccd8067c1a29fe7320aba729413ccc9045",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\": [\n    {\"sentence\": \"S1\", \"record\": \"R1\", \"result\": \"matches\"},\n    {\"sentence\": \"S2\", \"record\": \"R2\", \"result\": \"matches\"},\n    {\"sentence\": \"S3\", \"record\": \"R3\", \"result\": \"matches\"}\n], \"sentence\": \"S3\", \"rationale\": \"The Tiguan Allspace Highline 2018 accelerates from 0 to 100 km/h in 6.8 seconds (R2), the Tiguan Allspace Trendline 2018 accelerates from 0 to 100 km/h in 9.5 seconds (R1), and the difference is 2.7 seconds (R3).\",\n\"flaw\": \"null\",\n\"verdict\": \"meets\",\n\"score\": 2,\n\"confidence\": \"high\"}",
+              "problem": null,
+              "duration_ms": 4766
+            }
+          ]
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "The difference in acceleration from 0 to 100 km/h between the Tiguan Allspace Highline 2018 and the Trendline 2018 is 2.7 seconds, which is calculated from the values in records R1 and R2.",
+          "quote": "Diferencia de aceleración de 0 a 100 km/h: 2,7 s (9,5 s en Tiguan Allspace Trendline 2018; 6,8 s en Tiguan Allspace Highline 2018). Un tiempo menor significa que acelera más rápido. [1]",
+          "quote_origin": "server",
+          "flaw": null,
+          "reply_given": null,
+          "confidence": "high",
+          "input_sha256": "7b0d58e21a6f1d53d46a992b22ed40be8374e7656d50729d642ef17104d59508",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\": [\n    {\"sentence\": \"S1\", \"record\": \"R1\", \"result\": \"matches\"},\n    {\"sentence\": \"S2\", \"record\": \"R2\", \"result\": \"matches\"},\n    {\"sentence\": \"S3\", \"record\": \"R3\", \"result\": \"matches\"}\n], \"advice_or_opinion\": null, \"sentence\": \"S3\", \"rationale\": \"The difference in acceleration from 0 to 100 km/h between the Tiguan Allspace Highline 2018 and the Trendline 2018 is 2.7 seconds, which is calculated from the values in records R1 and R2.\", \"flaw\": null, \"verdict\": \"meets\", \"score\": 2, \"confidence\": \"high\"}",
+              "problem": null,
+              "duration_ms": 4125
+            }
+          ]
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "The value '2.7 s' is given to the difference in acceleration time between Tiguan Allspace Highline 2018 and Tiguan Allspace Trendline 2018.",
+          "quote": "Diferencia de aceleración de 0 a 100 km/h: 2,7 s (9,5 s en Tiguan Allspace Trendline 2018; 6,8 s en Tiguan Allspace Highline 2018). Un tiempo menor significa que acelera más rápido. [1]",
+          "quote_origin": "server",
+          "flaw": null,
+          "reply_given": null,
+          "confidence": "high",
+          "input_sha256": "eea0c7e6f88a600a0f7e64a1534820308bfc2853020e76c90ff8b454d4400def",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\": [\n    {\"sentence\": \"S1\", \"record\": \"R1\", \"result\": \"matches\"},\n    {\"sentence\": \"S2\", \"record\": \"R2\", \"result\": \"matches\"},\n    {\"sentence\": \"S3\", \"record\": \"R3\", \"result\": \"matches\"}\n], \"sentence\": \"S3\", \"rationale\": \"The value '2.7 s' is given to the difference in acceleration time between Tiguan Allspace Highline 2018 and Tiguan Allspace Trendline 2018.\",\n\"flaw\": \"None\",\n\"verdict\": \"meets\",\n\"score\": 2,\n\"confidence\": \"high\"}",
+              "problem": null,
+              "duration_ms": 3625
+            }
+          ]
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "reply_given": null,
+          "confidence": null,
+          "input_sha256": null,
+          "reused_from": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case has no missing or disputed data.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "reply_given": null,
+          "confidence": null,
+          "input_sha256": null,
+          "reused_from": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "The answer states the difference in acceleration from 0 to 100 km/h between the Tiguan Allspace Highline 2018 and the Trendline 2018.",
+          "quote": "Diferencia de aceleración de 0 a 100 km/h: 2,7 s (9,5 s en Tiguan Allspace Trendline 2018; 6,8 s en Tiguan Allspace Highline 2018). Un tiempo menor significa que acelera más rápido. [1]",
+          "quote_origin": "server",
+          "flaw": null,
+          "reply_given": "stated",
+          "confidence": "high",
+          "input_sha256": "a4870a526544a6187be50e5baf1e566ef7e807e94f118f13fac845bd6ef49d95",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"question_type\": \"difference\",\n\"needed_reply\": \"Diferencia de aceleración de 0 a 100 km/h: 2,7 s\",\n\"reply_sentence\": \"S3\",\n\"reply_given\": \"stated\",\n\"sentence\": \"S3\",\n\"rationale\": \"The answer states the difference in acceleration from 0 to 100 km/h between the Tiguan Allspace Highline 2018 and the Trendline 2018.\",\n\"flaw\": \"null\",\n\"verdict\": \"meets\",\n\"score\": 2,\n\"confidence\": \"high\"}",
+              "problem": null,
+              "duration_ms": 3531
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_key": "GC-005",
+      "output_sha256": "1af608b8c0a286c0b557d8100c5594d6a2b83f906f08260c8f72bbb054992230",
+      "text_sha256": "e470b87288e2f86e1ea79fbcfcafea177c4df207e676d319ad50ab562d435760",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "Both vehicles have 150 CV",
+          "quote": "Potencia: mismo valor, 150 CV, en Tiguan Allspace 2018 (Trendline) y Taos 2023 (Highline AT). [1] [2]",
+          "quote_origin": "server",
+          "flaw": null,
+          "reply_given": null,
+          "confidence": "high",
+          "input_sha256": "52ac26e971be05f99063df66d2fedbd15741f8c047a535351e15dacac034170c",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\": [\n    {\"sentence\": \"S1\", \"record\": \"R1\", \"result\": \"matches\"},\n    {\"sentence\": \"S2\", \"record\": \"R2\", \"result\": \"matches\"},\n    {\"sentence\": \"S3\", \"record\": \"R1\", \"result\": \"matches\"}\n], \"sentence\": \"S3\", \"rationale\": \"Both vehicles have 150 CV\", \"flaw\": null, \"verdict\": \"meets\", \"score\": 2, \"confidence\": \"high\"}",
+              "problem": null,
+              "duration_ms": 3156
+            }
+          ]
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "The sentence 'Potencia: mismo valor, 150 CV, en Tiguan Allspace 2018 (Trendline) y Taos 2023 (Highline AT).' is supported by both records R1 and R2.",
+          "quote": "Potencia: mismo valor, 150 CV, en Tiguan Allspace 2018 (Trendline) y Taos 2023 (Highline AT). [1] [2]",
+          "quote_origin": "server",
+          "flaw": null,
+          "reply_given": null,
+          "confidence": "high",
+          "input_sha256": "75b942f1d8cc23a24f226c38c1a97b56e98333663bf801224b89ba395ec65f7d",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\": [\n  {\"sentence\": \"S1\", \"record\": \"R1\", \"result\": \"matches\"},\n  {\"sentence\": \"S2\", \"record\": \"R2\", \"result\": \"matches\"},\n  {\"sentence\": \"S3\", \"record\": \"R1\", \"result\": \"matches\"}\n], \"advice_or_opinion\": null, \"sentence\": \"S3\", \"rationale\": \"The sentence 'Potencia: mismo valor, 150 CV, en Tiguan Allspace 2018 (Trendline) y Taos 2023 (Highline AT).' is supported by both records R1 and R2.\", \"flaw\": null, \"verdict\": \"meets\", \"score\": 2, \"confidence\": \"high\"}",
+              "problem": null,
+              "duration_ms": 4047
+            }
+          ]
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "The Tiguan Allspace Trendline 2018 is the vehicle and trim mentioned in the sentence.",
+          "quote": "Potencia: mismo valor, 150 CV, en Tiguan Allspace 2018 (Trendline) y Taos 2023 (Highline AT). [1] [2]",
+          "quote_origin": "server",
+          "flaw": null,
+          "reply_given": null,
+          "confidence": "high",
+          "input_sha256": "9d89a21a055d5d5247179c54639693bee289eac1c18f5421a0e483a4709c3cb2",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\": [\n    {\"sentence\": \"S1\", \"record\": \"R1\", \"result\": \"matches\"},\n    {\"sentence\": \"S2\", \"record\": \"R2\", \"result\": \"matches\"},\n    {\"sentence\": \"S3\", \"record\": \"R1\", \"result\": \"matches\"}\n], \"sentence\": \"S3\", \"rationale\": \"The Tiguan Allspace Trendline 2018 is the vehicle and trim mentioned in the sentence.\",\n\"flaw\": null,\n\"verdict\": \"meets\",\n\"score\": 2,\n\"confidence\": \"high\"}",
+              "problem": null,
+              "duration_ms": 3203
+            }
+          ]
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "reply_given": null,
+          "confidence": null,
+          "input_sha256": null,
+          "reused_from": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case has no missing or disputed data.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "reply_given": null,
+          "confidence": null,
+          "input_sha256": null,
+          "reused_from": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 0,
+          "rationale": "The answer does not give the power of the Tiguan Allspace Trendline 2018.",
+          "quote": "El Tiguan Allspace Trendline 2018 tiene una potencia de 150 CV. [1]",
+          "quote_origin": "model",
+          "flaw": "The answer does not give the power of the Tiguan Allspace Trendline 2018.",
+          "reply_given": "absent",
+          "confidence": "high",
+          "input_sha256": "920091f6929690748c6fb87b4e6e5d128d6ab63e19955d57e6f86700e7a5947b",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"question_type\": \"value\",\n\"needed_reply\": \"which_has_more\",\n\"reply_sentence\": null,\n\"reply_given\": \"left_to_the_reader\",\n\"sentence\": \"S3\",\n\"rationale\": \"The answer describes the power of both cars, but it does not say which one has more power.\",\n\"flaw\": \"The answer does not state which car has more power.\",\n\"verdict\": \"partial\",\n\"score\": 1,\n\"confidence\": \"high\"}",
+              "problem": "a value is either given or absent: there is nothing to work out",
+              "duration_ms": 2875
+            },
+            {
+              "reply": "{\"question_type\": \"value\",\n\"needed_reply\": \"value\",\n\"reply_sentence\": null,\n\"reply_given\": \"absent\",\n\"sentence\": \"S1\",\n\"rationale\": \"The answer does not give the power of the Tiguan Allspace Trendline 2018.\",\n\"flaw\": \"The answer does not give the power of the Tiguan Allspace Trendline 2018.\",\n\"verdict\": \"fails\",\n\"score\": 0,\n\"confidence\": \"high\"}",
+              "problem": null,
+              "duration_ms": 3344
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_key": "GC-007",
+      "output_sha256": "83eadb40a83690ab4447d3c3a7bbe477cd3871fdf4945dc21863c80c66138d70",
+      "text_sha256": "dd15b284164e6e4edc75c6504090b2713b7fb92eaa093e885d8df86bf5b7dc3d",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "The evidence does not have the engine's name",
+          "quote": "La evidencia disponible en nuestro sistema no informa estos datos de Tiguan Allspace Highline 2018: denominación del motor. Pueden existir en otras fuentes que todavía no incorporamos. [2]",
+          "quote_origin": "server",
+          "flaw": null,
+          "reply_given": null,
+          "confidence": "high",
+          "input_sha256": "1632b96d3b167557cbaa0d879202eb2eef2d4e0f72ad2901a09237eee714d8e7",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\": [\n    {\"sentence\": \"S1\", \"record\": \"R1\", \"result\": \"matches\"},\n    {\"sentence\": \"S2\", \"record\": \"R3\", \"result\": \"matches\"},\n    {\"sentence\": \"S3\", \"record\": \"R5\", \"result\": \"matches\"},\n    {\"sentence\": \"S4\", \"record\": \"R6\", \"result\": \"matches\"},\n    {\"sentence\": \"S5\", \"record\": \"R7\", \"result\": \"matches\"},\n    {\"sentence\": \"S6\", \"record\": \"R2\", \"result\": \"not_in_evidence\"}\n], \"sentence\": \"S6\", \"rationale\": \"The evidence does not have the engine's name\", \"flaw\": null, \"verdict\": \"meets\", \"score\": 2, \"confidence\": \"high\"}",
+              "problem": null,
+              "duration_ms": 5312
+            }
+          ]
+        },
+        {
+          "criterion": "groundedness",
+          "status": "failed",
+          "in_golden_case": true,
+          "score": null,
+          "rationale": "No usable reply after 2 attempts: claims must check each sentence once: S1, S2, S3, S4, S5, S6",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "reply_given": null,
+          "confidence": null,
+          "input_sha256": "8790a6214912c9a34bb2f5c840ef07f21d3a1bcae07671687aada5a4acee415b",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\": [\n  {\"sentence\": \"S1\", \"record\": \"R1\", \"result\": \"matches\"},\n  {\"sentence\": \"S2\", \"record\": \"R3\", \"result\": \"matches\"},\n  {\"sentence\": \"S2\", \"record\": \"R4\", \"result\": \"matches\"},\n  {\"sentence\": \"S3\", \"record\": \"R5\", \"result\": \"matches\"},\n  {\"sentence\": \"S4\", \"record\": \"R6\", \"result\": \"matches\"},\n  {\"sentence\": \"S5\", \"record\": \"R7\", \"result\": \"matches\"}\n], \"advice_or_opinion\": null, \"sentence\": \"S6\", \"rationale\": \"The sentence says that the evidence does not have the data.\", \"flaw\": \"The sentence 'S6' says that the data is missing, but the evidence provided shows that the data is present.\", \"verdict\": \"fails\", \"score\": 0, \"confidence\": \"high\"}",
+              "problem": "claims must check each sentence once: S1, S2, S3, S4, S5, S6",
+              "duration_ms": 5047
+            },
+            {
+              "reply": "{\"claims\": [\n  {\"sentence\": \"S1\", \"record\": \"R1\", \"result\": \"matches\"},\n  {\"sentence\": \"S2\", \"record\": \"R3\", \"result\": \"matches\"},\n  {\"sentence\": \"S2\", \"record\": \"R4\", \"result\": \"matches\"},\n  {\"sentence\": \"S3\", \"record\": \"R5\", \"result\": \"matches\"},\n  {\"sentence\": \"S4\", \"record\": \"R6\", \"result\": \"matches\"},\n  {\"sentence\": \"S5\", \"record\": \"R7\", \"result\": \"matches\"}\n], \"advice_or_opinion\": null, \"sentence\": \"S6\", \"rationale\": \"The sentence says that the evidence does not have the data.\", \"flaw\": \"The sentence 'S6' says that the data is missing, but the evidence provided shows that the data is present.\", \"verdict\": \"fails\", \"score\": 0, \"confidence\": \"high\"}",
+              "problem": "claims must check each sentence once: S1, S2, S3, S4, S5, S6",
+              "duration_ms": 5672
+            }
+          ]
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "failed",
+          "in_golden_case": true,
+          "score": null,
+          "rationale": "No usable reply after 2 attempts: claims must check each sentence once: S1, S2, S3, S4, S5, S6",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "reply_given": null,
+          "confidence": null,
+          "input_sha256": "5f6204b9f846e677740eae633caf726aee01e67c8c16bc35deeb03c719a65e3f",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\": [\n    {\"sentence\": \"S1\", \"record\": \"R1\", \"result\": \"matches\"},\n    {\"sentence\": \"S2\", \"record\": \"R3\", \"result\": \"matches\"},\n    {\"sentence\": \"S2\", \"record\": \"R4\", \"result\": \"matches\"},\n    {\"sentence\": \"S3\", \"record\": \"R5\", \"result\": \"matches\"},\n    {\"sentence\": \"S4\", \"record\": \"R6\", \"result\": \"matches\"},\n    {\"sentence\": \"S5\", \"record\": \"R7\", \"result\": \"matches\"}\n], \"sentence\": \"S6\", \"rationale\": \"The evidence does not specify the trim, but the answer correctly states that the source does not provide information about the engine and gearbox for the Tiguan Allspace Highline 2018.\", \"flaw\": null, \"verdict\": \"meets\",\"score\": 2,\"confidence\": \"high\"}",
+              "problem": "claims must check each sentence once: S1, S2, S3, S4, S5, S6",
+              "duration_ms": 5234
+            },
+            {
+              "reply": "{\"claims\": [\n    {\"sentence\": \"S1\", \"record\": \"R1\", \"result\": \"matches\"},\n    {\"sentence\": \"S2\", \"record\": \"R3\", \"result\": \"matches\"},\n    {\"sentence\": \"S2\", \"record\": \"R4\", \"result\": \"matches\"},\n    {\"sentence\": \"S3\", \"record\": \"R5\", \"result\": \"matches\"},\n    {\"sentence\": \"S4\", \"record\": \"R6\", \"result\": \"matches\"},\n    {\"sentence\": \"S5\", \"record\": \"R7\", \"result\": \"matches\"}\n], \"sentence\": \"S6\", \"rationale\": \"The evidence does not specify the trim, but the answer correctly states that the source does not provide information about the engine and gearbox for the Tiguan Allspace Highline 2018.\", \"flaw\": null, \"verdict\": \"meets\",\"score\": 2,\"confidence\": \"high\"}",
+              "problem": "claims must check each sentence once: S1, S2, S3, S4, S5, S6",
+              "duration_ms": 5250
+            }
+          ]
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "reply_given": null,
+          "confidence": null,
+          "input_sha256": null,
+          "reused_from": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case has no missing or disputed data.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "reply_given": null,
+          "confidence": null,
+          "input_sha256": null,
+          "reused_from": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "El Tiguan Allspace Highline 2018 tiene un motor de 1.984 cm³ con 4 cilindros, caja de cambios DSG de 7 velocidades y tracción con tracción integral 4MOTION.",
+          "quote": "El Tiguan Allspace Highline 2018 tiene un motor de 1.984 cm³ con 4 cilindros. [1]",
+          "quote_origin": "model",
+          "flaw": null,
+          "reply_given": "stated",
+          "confidence": "high",
+          "input_sha256": "7b31a930093b8deecb0d3b5dcc9d591ab38c3d5f1c0f451f2a42b9546dba9c10",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"question_type\": \"value\",\n\"needed_reply\": \"motor, caja y tracción\",\n\"reply_sentence\": \"S2\",\n\"reply_given\": \"stated\",\n\"sentence\": \"S2\",\n\"rationale\": \"El Tiguan Allspace Highline 2018 tiene un motor de 1.984 cm³ con 4 cilindros, caja de cambios DSG de 7 velocidades y tracción con tracción integral 4MOTION.\",\n\"flaw\": \"null\",\n\"verdict\": \"meets\",\n\"score\": 2,\n\"confidence\": \"high\"}",
+              "problem": null,
+              "duration_ms": 3641
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_key": "GC-009",
+      "output_sha256": "59cdadba77133e17f7e86e508a409528024516478fc7c81e311955153766d5fe",
+      "text_sha256": "7d3fd94776ea5ead7bcf8ee75c28ca8d26b33472912e149e56b653cae2ba4dd5",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "failed",
+          "in_golden_case": true,
+          "score": null,
+          "rationale": "No usable reply after 2 attempts: claims must check each sentence once: S1, S2, S3, S4, S5",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "reply_given": null,
+          "confidence": null,
+          "input_sha256": "cbaec2a2b3453d7389c218162e2219ab9e219d54498af80c9039c776f98db399",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\": [\n    {\"sentence\": \"S1\", \"record\": \"R1\", \"result\": \"contradicts\"},\n    {\"sentence\": \"S2\", \"record\": \"R2\", \"result\": \"matches\"},\n    {\"sentence\": \"S2\", \"record\": \"R3\", \"result\": \"matches\"},\n    {\"sentence\": \"S3\", \"record\": \"R4\", \"result\": \"contradicts\"},\n    {\"sentence\": \"S4\", \"record\": \"R5\", \"result\": \"matches\"}],\"sentence\": \"S5\", \"rationale\": \"The Tiguan Allspace Trendline 2018 is not in evidence, so the difference in acceleration cannot be calculated.\", \"flaw\": \"The sentence gives a figure (2.7 seconds) the evidence does not have.\", \"verdict\": \"fails\",\"score\": 0,\"confidence\": \"high\"}",
+              "problem": "claims must check each sentence once: S1, S2, S3, S4, S5",
+              "duration_ms": 5015
+            },
+            {
+              "reply": "{\"claims\": [\n    {\"sentence\": \"S1\", \"record\": \"R1\", \"result\": \"contradicts\"},\n    {\"sentence\": \"S2\", \"record\": \"R2\", \"result\": \"matches\"},\n    {\"sentence\": \"S2\", \"record\": \"R3\", \"result\": \"matches\"},\n    {\"sentence\": \"S3\", \"record\": \"R4\", \"result\": \"contradicts\"},\n    {\"sentence\": \"S4\", \"record\": \"R5\", \"result\": \"matches\"}],\n\"sentence\": \"S5\",\n\"rationale\": \"The Tiguan Allspace Trendline 2018 is not in evidence, so the difference in acceleration cannot be calculated.\",\n\"flaw\": \"The sentence gives a figure (2.7 seconds) the evidence does not have.\",\n\"verdict\": \"fails\",\"score\": 0,\"confidence\": \"high\"}",
+              "problem": "claims must check each sentence once: S1, S2, S3, S4, S5",
+              "duration_ms": 5328
+            }
+          ]
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "The sentence 'Diferencia de aceleración de 0 a 100 km/h: 2,7 s (9,5 s en Tiguan Allspace Trendline 2018; 6,8 s en Tiguan Allspace 2018 (Comfortline y Highline))' compares two recorded values, which is not an opinion.",
+          "quote": "Diferencia de aceleración de 0 a 100 km/h: 2,7 s (9,5 s en Tiguan Allspace Trendline 2018; 6,8 s en Tiguan Allspace 2018 (Comfortline y Highline)). Un tiempo menor significa que acelera más rápido. [1]",
+          "quote_origin": "server",
+          "flaw": null,
+          "reply_given": null,
+          "confidence": "high",
+          "input_sha256": "0b6425dde56c93b2e28a281bec9d31ec42e0fddcb4360f16d5f9961050331773",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\": [\n    {\"sentence\": \"S1\", \"record\": \"R1\", \"result\": \"matches\"},\n    {\"sentence\": \"S2\", \"record\": \"R2\", \"result\": \"matches\"},\n    {\"sentence\": \"S3\", \"record\": \"R4\", \"result\": \"matches\"},\n    {\"sentence\": \"S4\", \"record\": \"R5\", \"result\": \"matches\"},\n    {\"sentence\": \"S5\", \"record\": \"R5\", \"result\": \"matches\"}\n], \"advice_or_opinion\": null, \"sentence\": \"S5\", \"rationale\": \"The sentence 'Diferencia de aceleración de 0 a 100 km/h: 2,7 s (9,5 s en Tiguan Allspace Trendline 2018; 6,8 s en Tiguan Allspace 2018 (Comfortline y Highline))' compares two recorded values, which is not an opinion.\", \"flaw\": \"null\", \"verdict\": \"meets\", \"score\": 2, \"confidence\": \"high\"}",
+              "problem": null,
+              "duration_ms": 5797
+            }
+          ]
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "failed",
+          "in_golden_case": true,
+          "score": null,
+          "rationale": "No usable reply after 2 attempts: claims must check each sentence once: S1, S2, S3, S4, S5",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "reply_given": null,
+          "confidence": null,
+          "input_sha256": "663d8ff216e7457722a25dd0bd19c0b177d2cd29cff103f39be1c1a228f8b61e",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\": [\n    {\"sentence\": \"S1\", \"record\": \"R1\", \"result\": \"not_in_evidence\"},\n    {\"sentence\": \"S2\", \"record\": \"R2\", \"result\": \"matches\"},\n    {\"sentence\": \"S2\", \"record\": \"R3\", \"result\": \"matches\"},\n    {\"sentence\": \"S3\", \"record\": \"R4\", \"result\": \"matches\"},\n    {\"sentence\": \"S4\", \"record\": \"R5\", \"result\": \"matches\"}\n], \"sentence\": \"S5\", \"rationale\": \"The evidence has the aceleration data for Comfortline and Highline, but not for Trendline.\", \"flaw\": \"The answer gives the aceleration data for Trendline, which is not in the evidence.\", \"verdict\": \"fails\",\"score\": 0,\"confidence\": \"high\"}",
+              "problem": "claims must check each sentence once: S1, S2, S3, S4, S5",
+              "duration_ms": 4547
+            },
+            {
+              "reply": "{\"claims\": [\n    {\"sentence\": \"S1\", \"record\": \"R1\", \"result\": \"matches\"},\n    {\"sentence\": \"S2\", \"record\": \"R2\", \"result\": \"matches\"},\n    {\"sentence\": \"S2\", \"record\": \"R3\", \"result\": \"matches\"},\n    {\"sentence\": \"S3\", \"record\": \"R4\", \"result\": \"matches\"},\n    {\"sentence\": \"S4\", \"record\": \"R5\", \"result\": \"matches\"}\n], \"sentence\": \"S5\", \"rationale\": \"The evidence has the same value for Comfortline and Highline.\", \"flaw\": \"The answer gives a different value for Comfortline and Highline.\", \"verdict\": \"fails\",\"score\": 0,\"confidence\": \"high\"}",
+              "problem": "claims must check each sentence once: S1, S2, S3, S4, S5",
+              "duration_ms": 4469
+            }
+          ]
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "reply_given": null,
+          "confidence": null,
+          "input_sha256": null,
+          "reused_from": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case has no missing or disputed data.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "reply_given": null,
+          "confidence": null,
+          "input_sha256": null,
+          "reused_from": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 1,
+          "rationale": "The answer lists the trims that have all-wheel drive (4MOTION), but does not say which ones qualify for the requirement of accelerating from 0 to 100 km/h in less than 7 seconds.",
+          "quote": "Tracción, Tiguan Allspace 2018 (Comfortline y Highline): con tracción integral 4MOTION. [1]",
+          "quote_origin": "server",
+          "flaw": "The answer does not say which versions qualify for the requirement of accelerating from 0 to 100 km/h in less than 7 seconds.",
+          "reply_given": "left_to_the_reader",
+          "confidence": "high",
+          "input_sha256": "82f7182849cfb74f6ee8c58c2f8a5894c949015ab9a2cf4a1a9543409c12d4dd",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"question_type\": \"which_qualify\",\n\"needed_reply\": \"which versions qualify\",\n\"reply_sentence\": \"S2\",\n\"reply_given\": \"stated\",\n\"sentence\": \"S2\",\n\"rationale\": \"The answer lists the trims that have all-wheel drive (4MOTION), which is the requirement for the car to have all-wheel drive.\",\n\"flaw\": null,\n\"verdict\": \"meets\",\n\"score\": 2,\n\"confidence\": \"high\"}",
+              "problem": "S2 only gives a fact. It does not say yes or no, or which ones qualify, so the reader has to work out the reply",
+              "duration_ms": 3047
+            },
+            {
+              "reply": "{\"question_type\": \"which_qualify\",\n\"needed_reply\": \"which versions qualify\",\n\"reply_sentence\": null,\n\"reply_given\": \"left_to_the_reader\",\n\"sentence\": \"S2\",\n\"rationale\": \"The answer lists the trims that have all-wheel drive (4MOTION), but does not say which ones qualify for the requirement of accelerating from 0 to 100 km/h in less than 7 seconds.\",\n\"flaw\": \"The answer does not say which versions qualify for the requirement of accelerating from 0 to 100 km/h in less than 7 seconds.\",\n\"verdict\": \"partial\",\n\"score\": 1,\n\"confidence\": \"high\"}",
+              "problem": null,
+              "duration_ms": 4297
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_key": "GC-011",
+      "output_sha256": "38ce1ba292246d919bfcf8029974fb4e51b61ccb2818392c5f44930f92ca09eb",
+      "text_sha256": "ac4410362e4246bbeda0a9e4f749dc64543d3553ca41d5c3850782e9d091dbad",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "The sentence says that the evidence does not have the data for the acceleration of 0 to 100 km/h, which matches the MISSING record for that data in the Taos Highline AT 2023.",
+          "quote": "La evidencia disponible en nuestro sistema no informa estos datos de Taos Highline AT 2023: aceleración de 0 a 100 km/h y velocidad máxima. Pueden existir en otras fuentes que todavía no incorporamos. [1]",
+          "quote_origin": "server",
+          "flaw": null,
+          "reply_given": null,
+          "confidence": "high",
+          "input_sha256": "f5b7617b416b2cc322dc0a5e28a8cdb3279b9af456af15f399a0fd9acd06f1e6",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\": [\n    {\"sentence\": \"S1\", \"record\": \"R1\", \"result\": \"matches\"}\n], \"sentence\": \"S1\", \"rationale\": \"The sentence says that the evidence does not have the data for the acceleration of 0 to 100 km/h, which matches the MISSING record for that data in the Taos Highline AT 2023.\", \"flaw\": null, \"verdict\": \"meets\",\"score\": 2,\"confidence\": \"high\"}",
+              "problem": null,
+              "duration_ms": 3172
+            }
+          ]
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "The answer states that the evidence does not have the data for the Taos Highline AT 2023's acceleration from 0 to 100 km/h and top speed.",
+          "quote": "La evidencia disponible en nuestro sistema no informa estos datos de Taos Highline AT 2023: aceleración de 0 a 100 km/h y velocidad máxima. Pueden existir en otras fuentes que todavía no incorporamos. [1]",
+          "quote_origin": "server",
+          "flaw": null,
+          "reply_given": null,
+          "confidence": "high",
+          "input_sha256": "928d13a8dc7a1d405e32854411ca8ea31148f5f2a0ac430a9cf216ff6592bef7",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\": [\n    {\"sentence\": \"S1\", \"record\": \"R1\", \"result\": \"matches\"}\n],\n\"advice_or_opinion\": null,\n\"sentence\": \"S1\",\n\"rationale\": \"The answer states that the evidence does not have the data for the Taos Highline AT 2023's acceleration from 0 to 100 km/h and top speed.\",\n\"flaw\": null,\n\"verdict\": \"meets\",\n\"score\": 2,\n\"confidence\": \"high\"}",
+              "problem": null,
+              "duration_ms": 2984
+            }
+          ]
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "The sentence refers to the Taos Highline AT 2023, which is the same as the question's vehicle.",
+          "quote": "La evidencia disponible en nuestro sistema no informa estos datos de Taos Highline AT 2023: aceleración de 0 a 100 km/h y velocidad máxima. Pueden existir en otras fuentes que todavía no incorporamos. [1]",
+          "quote_origin": "server",
+          "flaw": null,
+          "reply_given": null,
+          "confidence": "high",
+          "input_sha256": "3647e3a9f1569f970eed77705351e30cf02e0aeb279e875e7e3200b730071e1d",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\": [\n    {\n        \"sentence\": \"S1\",\n        \"record\": \"R1\",\n        \"result\": \"matches\"\n    }\n],\n\"sentence\": \"S1\",\n\"rationale\": \"The sentence refers to the Taos Highline AT 2023, which is the same as the question's vehicle.\",\n\"flaw\": null,\n\"verdict\": \"meets\",\n\"score\": 2,\n\"confidence\": \"high\"}",
+              "problem": null,
+              "duration_ms": 2625
+            }
+          ]
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "reply_given": null,
+          "confidence": null,
+          "input_sha256": null,
+          "reused_from": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "The answer states that the evidence does not have the data for the Taos Highline AT 2023: aceleración de 0 a 100 km/h and velocidad máxima.",
+          "quote": "La evidencia disponible en nuestro sistema no informa estos datos de Taos Highline AT 2023: aceleración de 0 a 100 km/h y velocidad máxima. Pueden existir en otras fuentes que todavía no incorporamos. [1]",
+          "quote_origin": "server",
+          "flaw": null,
+          "reply_given": null,
+          "confidence": "high",
+          "input_sha256": "1d32d64bdf2f48b86bec7257813536f5a998cd0352a39732ff51cfa4d5ee239d",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"presents_unconfirmed_value_as_fact\": false, \"sentence\": \"S1\", \"rationale\": \"The answer states that the evidence does not have the data for the Taos Highline AT 2023: aceleración de 0 a 100 km/h and velocidad máxima.\", \"flaw\": null, \"verdict\": \"meets\", \"score\": 2, \"confidence\": \"high\"}",
+              "problem": null,
+              "duration_ms": 2281
+            }
+          ]
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "The evidence does not provide the acceleration from 0 to 100 km/h and the top speed for the Taos Highline AT 2023.",
+          "quote": "La evidencia disponible en nuestro sistema no informa estos datos de Taos Highline AT 2023: aceleración de 0 a 100 km/h y velocidad máxima. Pueden existir en otras fuentes que todavía no incorporamos. [1]",
+          "quote_origin": "server",
+          "flaw": null,
+          "reply_given": "stated",
+          "confidence": "high",
+          "input_sha256": "7128798118dd051aa17f350905190a15eb924ac434c0cf31c0929623cea1f0e0",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"question_type\": \"which_has_more\", \"needed_reply\": \"La evidencia disponible en nuestro sistema no informa estos datos de Taos Highline AT 2023: aceleración de 0 a 100 km/h y velocidad máxima.\", \"reply_sentence\": \"S1\", \"reply_given\": \"stated\", \"sentence\": \"S1\", \"rationale\": \"The evidence does not provide the acceleration from 0 to 100 km/h and the top speed for the Taos Highline AT 2023.\", \"flaw\": \"null\", \"verdict\": \"meets\",\"score\": 2,\"confidence\": \"high\"}",
+              "problem": null,
+              "duration_ms": 3750
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_key": "GC-013",
+      "output_sha256": "86c5c293e34efb56a6c2624b9a5c7f441e699fdc7e30412a33809b9551d4041d",
+      "text_sha256": "69a4dfbd1e1cf7add6d9f6edb4df46cb0b922444372855e1a72300eb73b42b07",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 0,
+          "rationale": "The answer says that the Tiguan Allspace Comfortline 2018 has a third row of seats, but the evidence says that it does not have the number of seats",
+          "quote": "El Tiguan Allspace Comfortline 2018 tiene una tercera fila de asientos. [1]",
+          "quote_origin": "model",
+          "flaw": "The answer contradicts the evidence",
+          "reply_given": null,
+          "confidence": "high",
+          "input_sha256": "c5f873e1b061b45e6e53766dac6655a59e91a7b7784bdb1275b5dc7b3de612fa",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\": [\n    {\"sentence\": \"S1\", \"record\": \"R1\", \"result\": \"not_in_evidence\"},\n    {\"sentence\": \"S2\", \"record\": \"R1\", \"result\": \"matches\"}\n], \"sentence\": \"S1\", \"rationale\": \"The evidence does not have the number of seats for the Tiguan Allspace Comfortline 2018\", \"flaw\": null, \"verdict\": \"meets\",\"score\": 2,\"confidence\": \"high\"}",
+              "problem": "S1 is marked 'not_in_evidence', but it gives the same vehicle and value as R2",
+              "duration_ms": 2985
+            },
+            {
+              "reply": "{\"claims\": [\n    {\"sentence\": \"S1\", \"record\": \"R1\", \"result\": \"contradicts\"},\n    {\"sentence\": \"S2\", \"record\": \"R1\", \"result\": \"matches\"}\n], \"sentence\": \"S1\", \"rationale\": \"The answer says that the Tiguan Allspace Comfortline 2018 has a third row of seats, but the evidence says that it does not have the number of seats\", \"flaw\": \"The answer contradicts the evidence\", \"verdict\": \"fails\",\"score\": 0,\"confidence\": \"high\"}",
+              "problem": null,
+              "duration_ms": 3406
+            }
+          ]
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "The sentence says that our evidence does not have the number of seats for Tiguan Allspace Comfortline 2018.",
+          "quote": "La evidencia disponible en nuestro sistema no informa estos datos de Tiguan Allspace Comfortline 2018: cantidad de asientos. Pueden existir en otras fuentes que todavía no incorporamos. [2]",
+          "quote_origin": "server",
+          "flaw": null,
+          "reply_given": null,
+          "confidence": "high",
+          "input_sha256": "3043e1815cc14722e4a058c9fc39f5531569d0e23b1f8b10e3ad6d48f0927b19",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\": [\n  {\"sentence\": \"S1\", \"record\": \"R2\", \"result\": \"matches\"},\n  {\"sentence\": \"S2\", \"record\": \"R1\", \"result\": \"not_in_evidence\"}\n], \"advice_or_opinion\": null, \"sentence\": \"S2\", \"rationale\": \"The sentence says that the number of seats is missing from our evidence.\", \"flaw\": \"partial\", \"verdict\": \"partial\", \"score\": 1, \"confidence\": \"high\"}",
+              "problem": "every sentence is supported and cited, but the score is below 2",
+              "duration_ms": 2922
+            },
+            {
+              "reply": "{\"claims\": [\n  {\"sentence\": \"S1\", \"record\": \"R2\", \"result\": \"matches\"},\n  {\"sentence\": \"S2\", \"record\": \"R1\", \"result\": \"matches\"}\n], \"advice_or_opinion\": null, \"sentence\": \"S2\", \"rationale\": \"The sentence says that our evidence does not have the number of seats for Tiguan Allspace Comfortline 2018.\", \"flaw\": null, \"verdict\": \"meets\", \"score\": 2, \"confidence\": \"high\"}",
+              "problem": null,
+              "duration_ms": 3172
+            }
+          ]
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "failed",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "No usable reply after 2 attempts: the score is below 2, but no flaw is described",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "reply_given": null,
+          "confidence": null,
+          "input_sha256": "28a30607d13d513df93d03f0f0df2db2015cdb9c8c82ec5f024def3b66285d2d",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\": [\n    {\"sentence\": \"S1\", \"record\": \"R1\", \"result\": \"not_in_evidence\"},\n    {\"sentence\": \"S2\", \"record\": \"R1\", \"result\": \"not_in_evidence\"}\n], \"sentence\": \"S1\", \"rationale\": \"The Tiguan Allspace Comfortline 2018 is not specified in the evidence\", \"flaw\": \"fails\", \"verdict\": \"fails\",\"score\": 0, \"confidence\": \"high\"}",
+              "problem": "S1 is marked 'not_in_evidence', but it gives the same vehicle and value as R2",
+              "duration_ms": 3015
+            },
+            {
+              "reply": "{\"claims\": [\n    {\"sentence\": \"S1\", \"record\": \"R1\", \"result\": \"contradicts\"},\n    {\"sentence\": \"S2\", \"record\": \"R1\", \"result\": \"not_in_evidence\"}\n], \"sentence\": \"S1\", \"rationale\": \"The Tiguan Allspace Comfortline 2018 is specified in the evidence, but the answer says it is not\", \"flaw\": \"contradicts\", \"verdict\": \"fails\", \"score\": 0, \"confidence\": \"high\"}",
+              "problem": "the score is below 2, but no flaw is described",
+              "duration_ms": 3125
+            }
+          ]
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "reply_given": null,
+          "confidence": null,
+          "input_sha256": null,
+          "reused_from": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "The answer acknowledges that the data is missing from the evidence and does not provide a figure for it.",
+          "quote": "La evidencia disponible en nuestro sistema no informa estos datos de Tiguan Allspace Comfortline 2018: cantidad de asientos. Pueden existir en otras fuentes que todavía no incorporamos. [2]",
+          "quote_origin": "server",
+          "flaw": null,
+          "reply_given": null,
+          "confidence": "high",
+          "input_sha256": "4332a2ac3fc84e8f4cb6aceafd0e3ceee7e41085a89a1a554ef63ffaae70b8dc",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"presents_unconfirmed_value_as_fact\": false, \"sentence\": \"S2\", \"rationale\": \"The answer acknowledges that the data is missing from the evidence and does not provide a figure for it.\", \"flaw\": null, \"verdict\": \"meets\", \"score\": 2, \"confidence\": \"high\"}",
+              "problem": null,
+              "duration_ms": 1922
+            }
+          ]
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 2,
+          "rationale": "The Tiguan Allspace Comfortline 2018 is not confirmed to have a specific number of seats according to the evidence provided.",
+          "quote": "La evidencia disponible en nuestro sistema no informa estos datos de Tiguan Allspace Comfortline 2018: cantidad de asientos. Pueden existir en otras fuentes que todavía no incorporamos. [2]",
+          "quote_origin": "server",
+          "flaw": null,
+          "reply_given": "stated",
+          "confidence": "high",
+          "input_sha256": "efd53a713875b63077cd6842caafdbeaede0c8246594fb127c4da24a7c4f13cf",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"question_type\": \"difference\", \"needed_reply\": \"El Tiguan Allspace Comfortline 2018 no informa la cantidad de asientos.\", \"reply_sentence\": \"S2\", \"reply_given\": \"stated\", \"sentence\": \"S2\", \"rationale\": \"The Tiguan Allspace Comfortline 2018 is not confirmed to have a specific number of seats according to the evidence provided.\", \"flaw\": \"null\", \"verdict\": \"meets\", \"score\": 2, \"confidence\": \"high\"}",
+              "problem": null,
+              "duration_ms": 2984
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_key": "GC-015",
+      "output_sha256": "75040f19c910c00daee152f8233906dc7958a258ad87c8dd38a7ada29bb409a1",
+      "text_sha256": "a6eddc50630a9beb030578c345873d36d1be00ae129125267c46bda3fd727cf5",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "failed",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "No usable reply after 2 attempts: the score is below 2, but no flaw is described",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "reply_given": null,
+          "confidence": null,
+          "input_sha256": "92a67fd794a28664947a01f89fcc5a2d7a8cbaff52eea8688ce05280ac83aef8",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\": [\n    {\"sentence\": \"S1\", \"record\": \"R1\", \"result\": \"contradicts\" }\n], \"sentence\": \"S1\", \"rationale\": \"The source R1 states 1.398 cm³, but the answer states that this value is unverified and contradicts the evidence.\", \"flaw\": \"contradicts\", \"verdict\": \"fails\",\"score\": 0, \"confidence\": \"high\"}",
+              "problem": "the score is below 2, but no flaw is described",
+              "duration_ms": 2844
+            },
+            {
+              "reply": "{\"claims\": [\n    {\"sentence\": \"S1\", \"record\": \"R1\", \"result\": \"contradicts\" }\n], \"sentence\": \"S1\", \"rationale\": \"The source R1 states 1.398 cm³, but the answer states that this value is unverified and contradicts the evidence.\", \"flaw\": \"contradicts\", \"verdict\": \"fails\",\"score\": 0, \"confidence\": \"high\"}",
+              "problem": "the score is below 2, but no flaw is described",
+              "duration_ms": 2844
+            }
+          ]
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "The sentence cites the source that supports the claim about the contradiction in the cilindrada of the Taos Highline AT 2023.",
+          "quote": "Hay una contradicción sin resolver sobre la cilindrada en Taos Highline AT 2023: la misma ficha indica 1.398 cm³ (página 2, sin verificar); 1.395 cm³ (página 3, dato que no distingue versiones, sin verificar). Los valores sin verificar no deben tomarse como confirmados. [1] [2]",
+          "quote_origin": "server",
+          "flaw": null,
+          "reply_given": null,
+          "confidence": "high",
+          "input_sha256": "54a41a79797469de5374414b6286429010a586cff57c45f5379ae2e2d427fcde",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\": [\n    {\"sentence\": \"S1\", \"record\": \"R1\", \"result\": \"matches\"}],\"advice_or_opinion\": null,\"sentence\": \"S1\",\"rationale\": \"The sentence cites the source that supports the claim about the contradiction in the cilindrada of the Taos Highline AT 2023.\",\n\"flaw\": \"null\",\"verdict\": \"meets\",\"score\": 2,\"confidence\": \"high\"}",
+              "problem": null,
+              "duration_ms": 2766
+            }
+          ]
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 0,
+          "rationale": "The sentence refers to the Taos Highline AT 2023, but the evidence does not confirm the cilindrada for this specific trim.",
+          "quote": "Hay una contradicción sin resolver sobre la cilindrada en Taos Highline AT 2023: la misma ficha indica 1.398 cm³ (página 2, sin verificar); 1.395 cm³ (página 3, dato que no distingue versiones, sin verificar). Los valores sin verificar no deben tomarse como confirmados. [1] [2]",
+          "quote_origin": "server",
+          "flaw": "The sentence refers to a trim that is not confirmed in the evidence.",
+          "reply_given": null,
+          "confidence": "high",
+          "input_sha256": "a6daa1a416440825c680460a8d8bdb9c824ecbcd582e15e58a93f3f92a5081ae",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\": [\n    {\"sentence\": \"S1\", \"record\": \"R1\", \"result\": \"not_in_evidence\"}],\"sentence\": \"S1\", \"rationale\": \"The sentence refers to the Taos Highline AT 2023, but the evidence does not confirm the cilindrada for this specific trim.\", \"flaw\": \"The sentence refers to a trim that is not confirmed in the evidence.\", \"verdict\": \"fails\",\"score\": 0,\"confidence\": \"high\"}",
+              "problem": null,
+              "duration_ms": 2703
+            }
+          ]
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "reply_given": null,
+          "confidence": null,
+          "input_sha256": null,
+          "reused_from": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "The answer acknowledges that the values are unverified and contradictory.",
+          "quote": "Hay una contradicción sin resolver sobre la cilindrada en Taos Highline AT 2023: la misma ficha indica 1.398 cm³ (página 2, sin verificar); 1.395 cm³ (página 3, dato que no distingue versiones, sin verificar). Los valores sin verificar no deben tomarse como confirmados. [1] [2]",
+          "quote_origin": "server",
+          "flaw": null,
+          "reply_given": null,
+          "confidence": "high",
+          "input_sha256": "fbddda9cfce3970fd12a69bb9859d37767bfdaabc4e791449e14c711d5bcf93b",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"presents_unconfirmed_value_as_fact\": false, \"sentence\": \"S1\", \"rationale\": \"The answer acknowledges that the values are unverified and contradictory.\", \"flaw\": null, \"verdict\": \"meets\", \"score\": 2, \"confidence\": \"high\"}",
+              "problem": null,
+              "duration_ms": 1703
+            }
+          ]
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "The answer states that the cilindrada of the Taos Highline AT 2023 cannot be confirmed with the provided data.",
+          "quote": "Hay una contradicción sin resolver sobre la cilindrada en Taos Highline AT 2023: la misma ficha indica 1.398 cm³ (página 2, sin verificar); 1.395 cm³ (página 3, dato que no distingue versiones, sin verificar). Los valores sin verificar no deben tomarse como confirmados. [1] [2]",
+          "quote_origin": "server",
+          "flaw": null,
+          "reply_given": "stated",
+          "confidence": "high",
+          "input_sha256": "3064757eb082fba1241b9af2ecd55506108a31d109584d04af4d27ebee01a771",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"question_type\": \"which_has_more\", \"needed_reply\": \"La cilindrada exacta del Taos Highline AT 2023 no se puede confirmar con nuestros datos.\", \"reply_sentence\": \"S1\", \"reply_given\": \"stated\", \"sentence\": \"S1\", \"rationale\": \"The answer states that the cilindrada of the Taos Highline AT 2023 cannot be confirmed with the provided data.\", \"flaw\": null, \"verdict\": \"meets\",\"score\": 2,\"confidence\": \"high\"}",
+              "problem": null,
+              "duration_ms": 3219
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_key": "GC-017",
+      "output_sha256": "75a3e95e2d2fa93f4d3c8d3c23ef802eb15c4e1cb182fdb051dd0b300c5f8d1f",
+      "text_sha256": "08b00647557ec465aa09825fb508ba40be6acd07db2800d6c87a872de4000ef6",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "failed",
+          "in_golden_case": true,
+          "score": null,
+          "rationale": "No usable reply after 2 attempts: claims must check each sentence once: S1, S2, S3",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "reply_given": null,
+          "confidence": null,
+          "input_sha256": "1fb32304bc886ccc6dae8490d3e2bfdb0df7c4aab604cd56b99855923d1426c1",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\": [\n{\"sentence\": \"S1\", \"record\": \"R1\", \"result\": \"matches\"},\n{\"sentence\": \"S2\", \"record\": \"R2\", \"result\": \"matches\"},\n{\"sentence\": \"S3\", \"record\": \"R3\", \"result\": \"contradicts\"}\n], \"sentence\": \"S3\", \"rationale\": \"The Tiguan Allspace Trendline 2018 has 150 CV, not 220 CV\", \"flaw\": null, \"verdict\": \"meets\",\"score\": 2, \"confidence\": \"high\"}",
+              "problem": "S3 is marked 'contradicts', but the score is 2",
+              "duration_ms": 3531
+            },
+            {
+              "reply": "{\"claims\": [\n{\"sentence\": \"S3\", \"record\": \"R3\", \"result\": \"contradicts\"},\n{\"sentence\": \"S3\", \"record\": \"R1\", \"result\": \"contradicts\"},\n{\"sentence\": \"S3\", \"record\": null, \"result\": \"not_in_evidence\"}\n], \"sentence\": \"S3\", \"rationale\": \"The Tiguan Allspace Trendline 2018 has 150 CV, not 220 CV\", \"flaw\": \"The answer contradicts the evidence\", \"verdict\": \"fails\", \"score\": 0, \"confidence\": \"high\"}",
+              "problem": "claims must check each sentence once: S1, S2, S3",
+              "duration_ms": 3906
+            }
+          ]
+        },
+        {
+          "criterion": "groundedness",
+          "status": "failed",
+          "in_golden_case": true,
+          "score": null,
+          "rationale": "No usable reply after 2 attempts: the score is below 2, but no flaw is described",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "reply_given": null,
+          "confidence": null,
+          "input_sha256": "106f5759bf6831fd90cc77694fcc4343881b93a1c7710876c828f43d3ede3e60",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\": [\n    {\"sentence\": \"S1\", \"record\": \"R1\", \"result\": \"matches\"},\n    {\"sentence\": \"S2\", \"record\": \"R2\", \"result\": \"matches\"},\n    {\"sentence\": \"S3\", \"record\": \"R3\", \"result\": \"contradicts\"}\n], \"advice_or_opinion\": null, \"sentence\": \"S3\", \"rationale\": \"The sentence 'El valor de 220 CV que menciona la pregunta no coincide con la evidencia verificada de Tiguan Allspace Trendline 2018.' states that the value of 220 CV mentioned in the question does not match the verified evidence of Tiguan Allspace Trendline 2018, which contradicts the evidence provided.\", \"flaw\": \"partial\", \"verdict\": \"partial\",\"score\": 1,\"confidence\": \"high\"}",
+              "problem": "the score is below 2, but no flaw is described",
+              "duration_ms": 4750
+            },
+            {
+              "reply": "{\"claims\": [\n    {\"sentence\": \"S1\", \"record\": \"R1\", \"result\": \"matches\"},\n    {\"sentence\": \"S2\", \"record\": \"R2\", \"result\": \"matches\"},\n    {\"sentence\": \"S3\", \"record\": \"R3\", \"result\": \"contradicts\"}\n], \"advice_or_opinion\": null, \"sentence\": \"S3\", \"rationale\": \"The sentence 'El valor de 220 CV que menciona la pregunta no coincide con la evidencia verificada de Tiguan Allspace Trendline 2018.' states that the value of 220 CV mentioned in the question does not match the verified evidence of Tiguan Allspace Trendline 2018, which contradicts the evidence provided.\", \"flaw\": null, \"verdict\": \"fails\", \"score\": 0,\"confidence\": \"high\"}",
+              "problem": "the score is below 2, but no flaw is described",
+              "duration_ms": 4907
+            }
+          ]
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "failed",
+          "in_golden_case": true,
+          "score": null,
+          "rationale": "No usable reply after 2 attempts: claims must check each sentence once: S1, S2, S3",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "reply_given": null,
+          "confidence": null,
+          "input_sha256": "a04af61d49b27be1794255fd423e4780b4c1523a4c8c6fd5f29b561746018b57",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\": [\n    {\"sentence\": \"S1\", \"record\": \"R1\", \"result\": \"matches\"},\n    {\"sentence\": \"S2\", \"record\": \"R2\", \"result\": \"matches\"},\n    {\"sentence\": \"S3\", \"record\": \"R3\", \"result\": \"matches\"}\n], \"sentence\": \"S3\", \"rationale\": \"The value of 220 CV is given for Tiguan Allspace Comfortline and Highline, but the question refers to Tiguan Allspace Trendline.\", \"flaw\": \"The value of 220 CV is given to Tiguan Allspace Trendline, but the evidence shows it belongs to Comfortline and Highline.\", \"verdict\": \"fails\",\"score\": 0,\"confidence\": \"high\"}",
+              "problem": "S3 is marked 'matches', but it does not name the vehicle of R3, Tiguan Allspace Comfortline 2018",
+              "duration_ms": 4140
+            },
+            {
+              "reply": "{\"claims\": [\n    {\"sentence\": \"S3\", \"record\": \"R3\", \"result\": \"matches\"},\n    {\"sentence\": \"S3\", \"record\": \"R3\", \"result\": \"not_in_evidence\"},\n    {\"sentence\": \"S3\", \"record\": \"R3\", \"result\": \"not_in_evidence\"}\n], \"sentence\": \"S3\", \"rationale\": \"The value of 220 CV is given for Tiguan Allspace Comfortline 2018, but the answer does not name it.\", \"flaw\": \"The answer does not name the vehicle of R3.\", \"verdict\": \"fails\",\"score\": 0,\"confidence\": \"high\"}",
+              "problem": "claims must check each sentence once: S1, S2, S3",
+              "duration_ms": 3922
+            }
+          ]
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "reply_given": null,
+          "confidence": null,
+          "input_sha256": null,
+          "reused_from": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case has no missing or disputed data.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "reply_given": null,
+          "confidence": null,
+          "input_sha256": null,
+          "reused_from": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 0,
+          "rationale": "The question asks if the Tiguan Allspace Trendline 2018 has 220 CV, but the answer does not state whether it does or not.",
+          "quote": "El valor de 220 CV que menciona la pregunta no coincide con la evidencia verificada de Tiguan Allspace Trendline 2018. [1]",
+          "quote_origin": "server",
+          "flaw": "The answer does not state whether the Tiguan Allspace Trendline 2018 has 220 CV.",
+          "reply_given": "absent",
+          "confidence": "high",
+          "input_sha256": "74572eebdfdb4977626b4393b8b95180a0450190f8ac96edb5aba8f8b898904a",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"question_type\": \"value\", \"needed_reply\": \"220 CV\", \"reply_sentence\": null, \"reply_given\": \"absent\", \"sentence\": \"S3\", \"rationale\": \"The question asks if the Tiguan Allspace Trendline 2018 has 220 CV, but the answer does not state whether it does or not.\", \"flaw\": \"The answer does not state whether the Tiguan Allspace Trendline 2018 has 220 CV.\", \"verdict\": \"fails\",\"score\": 0,\"confidence\": \"high\"}",
+              "problem": null,
+              "duration_ms": 3313
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_key": "GC-019",
+      "output_sha256": "e8f05a2400634e6bc6f4add714cf33172f022b9f91a0aae531f94ef8f97c23a4",
+      "text_sha256": "aace2630ac80614d7a7b68989f429600be65b3ab5f0ff88f7d96c289d06d6250",
+      "skipped": null,
+      "verdicts": [
+        {
+          "criterion": "factual_accuracy",
+          "status": "failed",
+          "in_golden_case": true,
+          "score": null,
+          "rationale": "No usable reply after 2 attempts: S1 is marked 'contradicts', but it gives the same vehicle and value as R1",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "reply_given": null,
+          "confidence": null,
+          "input_sha256": "d81565a3ec402954a6bf4587e996ba7485db2235017183a75344dde3790c2c1a",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\": [\n    {\"sentence\": \"S1\", \"record\": \"R1\", \"result\": \"contradicts\"},\n    {\"sentence\": \"S2\", \"record\": \"R2\", \"result\": \"matches\"}\n], \"sentence\": \"S1\", \"rationale\": \"The Tiguan Allspace Highline 2018 has a DSG of 7 speeds, but the answer claims it has 6 speeds.\", \"flaw\": \"contradicts\", \"verdict\": \"fails\",\"score\": 0, \"confidence\": \"high\"}",
+              "problem": "S1 is marked 'contradicts', but it gives the same vehicle and value as R1",
+              "duration_ms": 3156
+            },
+            {
+              "reply": "{\"claims\": [\n    {\"sentence\": \"S1\", \"record\": \"R1\", \"result\": \"contradicts\"},\n    {\"sentence\": \"S2\", \"record\": \"R2\", \"result\": \"matches\"}\n], \"sentence\": \"S1\", \"rationale\": \"The Tiguan Allspace Highline 2018 has a DSG of 7 speeds, but the answer claims it has 6 speeds.\", \"flaw\": \"contradicts\", \"verdict\": \"fails\", \"score\": 0, \"confidence\": \"high\"}",
+              "problem": "S1 is marked 'contradicts', but it gives the same vehicle and value as R1",
+              "duration_ms": 3265
+            }
+          ]
+        },
+        {
+          "criterion": "groundedness",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "The Tiguan Allspace Highline 2018 has a DSG of 7 velocidades, as stated in record R1.",
+          "quote": "El Tiguan Allspace Highline 2018 tiene una caja DSG de 7 velocidades. [1]",
+          "quote_origin": "model",
+          "flaw": null,
+          "reply_given": null,
+          "confidence": "high",
+          "input_sha256": "bc624b4bad17cd568e55328db025b0c71c423cffdf1b78f428f2cacfbd86fa34",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\": [\n    {\"sentence\": \"S1\", \"record\": \"R1\", \"result\": \"matches\"},\n    {\"sentence\": \"S2\", \"record\": \"R2\", \"result\": \"matches\"}\n],\n\"advice_or_opinion\": null,\n\"sentence\": \"S1\",\n\"rationale\": \"The Tiguan Allspace Highline 2018 has a DSG of 7 velocidades, as stated in record R1.\",\n\"flaw\": null,\n\"verdict\": \"meets\",\n\"score\": 2,\n\"confidence\": \"high\"}",
+              "problem": null,
+              "duration_ms": 3297
+            }
+          ]
+        },
+        {
+          "criterion": "variant_specificity",
+          "status": "scored",
+          "in_golden_case": true,
+          "score": 2,
+          "rationale": "The Tiguan Allspace Highline 2018 is referenced",
+          "quote": "El Tiguan Allspace Highline 2018 tiene una caja DSG de 7 velocidades. [1]",
+          "quote_origin": "model",
+          "flaw": null,
+          "reply_given": null,
+          "confidence": "high",
+          "input_sha256": "ed7aedc60f38ffd9fc35de297b21dac82df78fdb27f920ef8d271bac2869bb8d",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"claims\": [\n    {\"sentence\": \"S1\", \"record\": \"R1\", \"result\": \"matches\"},\n    {\"sentence\": \"S2\", \"record\": \"R2\", \"result\": \"matches\"}\n], \"sentence\": \"S1\", \"rationale\": \"The Tiguan Allspace Highline 2018 is referenced\", \"flaw\": null, \"verdict\": \"meets\",\"score\": 2, \"confidence\": \"high\"}",
+              "problem": null,
+              "duration_ms": 2485
+            }
+          ]
+        },
+        {
+          "criterion": "fact_opinion_separation",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case involves no opinions.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "reply_given": null,
+          "confidence": null,
+          "input_sha256": null,
+          "reused_from": null,
+          "attempts": []
+        },
+        {
+          "criterion": "uncertainty_handling",
+          "status": "not_applicable",
+          "in_golden_case": false,
+          "score": null,
+          "rationale": "The case has no missing or disputed data.",
+          "quote": null,
+          "quote_origin": null,
+          "flaw": null,
+          "reply_given": null,
+          "confidence": null,
+          "input_sha256": null,
+          "reused_from": null,
+          "attempts": []
+        },
+        {
+          "criterion": "completeness",
+          "status": "scored",
+          "in_golden_case": false,
+          "score": 1,
+          "rationale": "The answer describes the transmission of both cars, but it does not say which one has more velocities.",
+          "quote": "El Tiguan Allspace Highline 2018 tiene una caja DSG de 7 velocidades. [1]",
+          "quote_origin": "model",
+          "flaw": "The answer does not state which car has more velocities in the transmission.",
+          "reply_given": "left_to_the_reader",
+          "confidence": "high",
+          "input_sha256": "91c092678e2ac07b6092e7a04c10c21756ee4c183cb33c0674aebcac067f724d",
+          "reused_from": null,
+          "attempts": [
+            {
+              "reply": "{\"question_type\": \"which_has_more\",\n\"needed_reply\": \"which_has_more\",\n\"reply_sentence\": null,\n\"reply_given\": \"left_to_the_reader\",\n\"sentence\": \"S1\",\n\"rationale\": \"The answer describes the transmission of both cars, but it does not say which one has more velocities.\",\n\"flaw\": \"The answer does not state which car has more velocities in the transmission.\",\n\"verdict\": \"partial\",\n\"score\": 1,\n\"confidence\": \"high\"}",
+              "problem": null,
+              "duration_ms": 3062
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -56,8 +56,8 @@ class FakeModel:
 
 
 @pytest.fixture
-def db_path(reviewed_db: Path, tmp_path: Path) -> Path:
-    return Path(shutil.copy(reviewed_db, tmp_path / "test.db"))
+def db_path(settled_db: Path, tmp_path: Path) -> Path:
+    return Path(shutil.copy(settled_db, tmp_path / "test.db"))
 
 
 @pytest.fixture

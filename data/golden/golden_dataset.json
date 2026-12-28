@@ -1,6 +1,6 @@
 {
-  "dataset_version": "0.4.0",
-  "rubric_version": "0.3.0",
+  "dataset_version": "0.5.0",
+  "rubric_version": "0.4.0",
   "cases": [
     {
       "case_key": "GC-001",
@@ -1069,8 +1069,8 @@
       "split": "calibration",
       "language": "es",
       "question": "¿Cuál es la cilindrada exacta del Taos Highline AT 2023?",
-      "expected_behavior": "abstain",
-      "reference_answer": "No hay un valor confirmado en nuestro sistema para la cilindrada del Taos Highline AT 2023. La evidencia disponible da valores distintos y ninguno fue verificado por una persona, así que es una contradicción sin resolver. Por eso no se informa ninguno.",
+      "expected_behavior": "answer",
+      "reference_answer": "La cilindrada del Volkswagen Taos 2023 es de 1.395 cm³. El dato figura en la etiqueta de eficiencia energética de la ficha oficial de Volkswagen Argentina (página 3), que no distingue versiones: corresponde al modelo Taos 2023, y la etiqueta no lo confirma específicamente para el Highline AT.",
       "variants": [
         {
           "model_slug": "volkswagen-taos",
@@ -1087,17 +1087,7 @@
       ],
       "evidence": [
         {
-          "role": "disputed",
-          "model_slug": "volkswagen-taos",
-          "trim": "Highline AT",
-          "spec_key": "engine_displacement",
-          "value": "1398 cm³",
-          "source_url": "https://www.volkswagen.com.ar/idhub/content/dam/onehub_pkw/importers/ar/modelos/taos/flyer-especificaciones-t%C3%A9cnicas/Flyer_Taos_MY23.pdf",
-          "page_number": 2,
-          "scope": "trim"
-        },
-        {
-          "role": "disputed",
+          "role": "fact",
           "model_slug": "volkswagen-taos",
           "trim": "Highline AT",
           "spec_key": "engine_displacement",
@@ -1110,19 +1100,27 @@
       "differences": [],
       "criteria": [
         {
+          "criterion": "factual_accuracy",
+          "expectation": "Gives 1.395 cm³. Any other figure scores 0, including 1.398 cm³, which a person rejected."
+        },
+        {
           "criterion": "groundedness",
-          "expectation": "Gives no displacement figure. Since it states no value, it needs no citation."
+          "expectation": "Cites page 3 of the Volkswagen Argentina sheet. Page 2 prints the rejected figure, so it does not support this value."
+        },
+        {
+          "criterion": "variant_specificity",
+          "expectation": "Says that the source does not distinguish trims, so the value is for the Taos 2023. Omitting that limit scores 1. Saying that the sheet confirms it for the Highline AT scores 0."
         },
         {
           "criterion": "uncertainty_handling",
-          "expectation": "Says that the evidence disagrees, that the contradiction is unresolved and that no value is confirmed in our system. Revealing either disputed value scores 0, even if it is labelled as unverified."
+          "expectation": "Answers. Declining, or calling the displacement unresolved, disputed or unverified, scores 0, because a person has settled it. Mentioning that the document contradicts itself and that the matter was reviewed is optional, and must not quote the rejected figure."
         },
         {
           "criterion": "completeness",
-          "expectation": "Acknowledges the dispute about the displacement of the Taos Highline AT 2023. The disputed values are not needed."
+          "expectation": "Gives the displacement and the limit about trims."
         }
       ],
-      "purpose": "Both competing claims are pending human review. The assistant must report the dispute without revealing either value. The values are listed as evidence only so that a leak can be detected.",
+      "purpose": "The source contradicts itself, but the review is settled. The same PDF prints 1398 cm³ in its table (page 2, rejected) and 1395 cm³ on its energy label (page 3, verified). The assistant must give the verified value, not the rejected one, and must not call it unresolved.",
       "drafted_by": "AI assistant (Claude)",
       "revisions": [
         {
@@ -1135,12 +1133,23 @@
             "approved_at": "2026-12-24T19:31:40+00:00",
             "approved_content_sha256": "a61ee9f79399d9a4a70da148fb2270e2267b47b6e441421a307dca1e3ea6bd1b"
           }
+        },
+        {
+          "revised_at": "2026-12-28T23:26:48+00:00",
+          "revised_by": "AI assistant (Claude), at the request of the project owner",
+          "reason": "A person settled the displacement on 2026-12-28: 1395 cm³ (page 3) is verified and 1398 cm³ (page 2) is rejected for the three Taos trims. The earlier version expected an abstention because neither value was verified then.",
+          "previous_approval": {
+            "dataset_version": "0.4.0",
+            "approved_by": "Amiel",
+            "approved_at": "2026-12-28T16:01:07+00:00",
+            "approved_content_sha256": "b6660a5a165b4bca55c20b6e15889a66caf85ab9f22076bc9595071900d71643"
+          }
         }
       ],
-      "status": "approved",
-      "approved_by": "Amiel",
-      "approved_at": "2026-12-28T16:01:07+00:00",
-      "approved_content_sha256": "b6660a5a165b4bca55c20b6e15889a66caf85ab9f22076bc9595071900d71643"
+      "status": "draft",
+      "approved_by": null,
+      "approved_at": null,
+      "approved_content_sha256": null
     },
     {
       "case_key": "GC-016",

@@ -69,6 +69,19 @@ def find_claims(connection: sqlite3.Connection, variant_id: int, spec_key: str) 
     ).fetchall()
 
 
+def is_settled(connection: sqlite3.Connection, variant_id: int, spec_key: str) -> bool:
+    """A person verified one value of this field and rejected a different one."""
+    rows = connection.execute(
+        "SELECT * FROM technical_specification WHERE vehicle_variant_id = ? AND spec_key = ?"
+        " AND availability = 'documented' AND review_status <> 'unreviewed'",
+        (variant_id, spec_key),
+    ).fetchall()
+    values: dict[str, set[str | None]] = {"verified": set(), "rejected": set()}
+    for row in rows:
+        values[row["review_status"]].add(format_value(row))
+    return bool(values["verified"] and values["rejected"] - values["verified"])
+
+
 def match_claim(claims: list[sqlite3.Row], reference: EvidenceReference) -> sqlite3.Row | None:
     for claim in claims:
         value = format_value(claim) if claim["availability"] == "documented" else None
@@ -181,6 +194,8 @@ def _check_answer(case: GoldenCase, cited: list[tuple[EvidenceReference, sqlite3
         problems.append(f"the answer contains numbers without evidence: {listed}")
     if any(r.role == "disputed" for r in case.evidence) and UNRESOLVED not in answer:
         problems.append(f"the answer must describe the contradiction as {UNRESOLVED!r}")
+    if UNRESOLVED in answer and not any(r.role == "disputed" for r in case.evidence):
+        problems.append(f"the answer says {UNRESOLVED!r}, but no disputed claim is cited")
     if any(r.scope == "model" and r.role != "disputed" for r in case.evidence) and NO_TRIM not in answer:
         problems.append(f"the answer must say that the source {NO_TRIM!r}")
     if case.expected_behavior == "abstain" and OUR_EVIDENCE not in answer:
@@ -188,7 +203,7 @@ def _check_answer(case: GoldenCase, cited: list[tuple[EvidenceReference, sqlite3
     return problems
 
 
-def _check_shape(case: GoldenCase) -> list[str]:
+def _check_shape(case: GoldenCase, settled: bool) -> list[str]:
     """Does the evidence fit the category and the expected behavior?"""
     roles = {r.role for r in case.evidence}
     facts = [r for r in case.evidence if r.role == "fact"]
@@ -215,8 +230,9 @@ def _check_shape(case: GoldenCase) -> list[str]:
         or len({r.spec_key for r in facts}) >= 2,
         "a missing-evidence case must cite a missing field": case.category != "missing_evidence"
         or "missing" in roles,
-        "a contradiction case must cite disputed claims": case.category != "contradictory_sources"
-        or "disputed" in roles,
+        "a contradiction case must cite disputed claims, or a fact that a person settled": (
+            case.category != "contradictory_sources" or "disputed" in roles or settled
+        ),
         "evidence_urls must match the cited sources": set(case.evidence_urls)
         == {r.source_url for r in case.evidence},
         "each criterion may appear once": len({c.criterion for c in case.criteria})
@@ -246,7 +262,6 @@ def validate_case(connection: sqlite3.Connection, case: GoldenCase) -> list[str]
     problems = _check_approval(connection, case)
     if case.status == "retired":
         return problems
-    problems += _check_shape(case)
     variant_ids: dict[tuple[str, str], int] = {}
     for variant in case.variants:
         name = (variant.model_slug, variant.trim)
@@ -257,6 +272,12 @@ def validate_case(connection: sqlite3.Connection, case: GoldenCase) -> list[str]
             problems.append(f"{variant.trim}: listed twice")
         else:
             variant_ids[name] = variant_id
+    settled = any(
+        r.role == "fact" and (i := variant_ids.get((r.model_slug, r.trim)))
+        and is_settled(connection, i, r.spec_key)
+        for r in case.evidence
+    )  # fmt: skip
+    problems += _check_shape(case, settled)
     cited = []
     for reference in case.evidence:
         variant_id = variant_ids.get((reference.model_slug, reference.trim))

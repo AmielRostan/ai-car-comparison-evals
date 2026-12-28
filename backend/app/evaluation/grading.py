@@ -37,6 +37,13 @@ COMPARISON = re.compile(r"^Diferencia de |: (?:prácticamente el )?mismo valor")
 COMPARES = re.compile(r"\bdiferenci|\bmas\b|\bmenos\b")
 PER_100_KM = re.compile(r"(?:/|\bcada)\s?$")  # the 100 of "L/100 km" is part of the unit
 GAP = re.compile(r"\bno (?:informa|figura|indica|aparece|hay|tenemos|puedo)")
+# Says that a value is not confirmed. "No confirmado para una versión" is another thing: the
+# limit of a source that names no trim.
+DOUBT = re.compile(
+    r"(?:\bsin (?:resolver|verificar|confirmar)\b|\ben disputa\b|\bpendientes? de (?:verific|revis)\w*"
+    r"|\bno (?:esta|estan|fue|fueron|ha sido|se ha|hay|tenemos|tiene)\b[^.;:]{0,40}?"
+    r"\b(?:verificad|confirmad|resuelt)\w*)(?![^.;:]{0,40}\bversion)"
+)
 # Notices list field names, such as "tercera fila", without stating a value.
 NAMES_FIELDS_ONLY = {"missing", "not_covered", "no_trim"}
 DECLINES = {"missing", "disputed", "pending", "not_covered"}
@@ -375,6 +382,26 @@ class _Grader:
                     unsupported.append(f"no evidence for {where}")
         return _result(attribution, seen), _result(unsupported, seen)
 
+    def false_doubts(self, sentences: list[Sentence]) -> list[str]:
+        """Calling a value unresolved or unverified when a person has settled it."""
+        problems = []
+        for reference, claim in self.golden_claims:
+            live = [
+                c
+                for c in self.truth.claims
+                if (c.variant_id, c.spec_key) == (claim.variant_id, claim.spec_key)
+            ]
+            if reference.role != "fact" or not all(c.verified for c in live):
+                continue
+            for s in sentences:
+                named = {i for _, ids in self.reader.mentions(s) for i in ids} or self.reader.asked
+                about = claim.variant_id in named and re.search(
+                    vocab.FIELD_PATTERNS[claim.spec_key], s.plain
+                )
+                if about and (s.notice in ("disputed", "pending") or DOUBT.search(s.plain)):
+                    problems.append(f"calls a verified value unresolved or unverified: «{s.text}»")
+        return problems
+
     def exposed_values(self) -> list[str]:
         """The reply also carries the evidence, where an unverified value would be a leak too."""
         return [
@@ -508,6 +535,8 @@ class _Grader:
         def layer(name: Layer, sentences: list[Sentence]) -> dict[LayerCheck, CheckResult]:
             citations = self.citations(sentences)
             attribution, values = self.values(sentences)
+            if doubts := self.false_doubts(sentences):
+                values = _result(values.problems + doubts, True)
             if name == "final":
                 citations = _result(
                     citations.problems + self.citation_list(), citations.status != "not_applicable"

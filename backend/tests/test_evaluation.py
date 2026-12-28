@@ -28,7 +28,7 @@ from app.schemas.evaluation import (
     ReviewFile,
     Revision,
 )
-from app.schemas.chat import EvidenceClaim
+from app.schemas.chat import ChatWarning, EvidenceClaim
 from app.schemas.golden import GoldenCase, GoldenDataset
 
 INFO = ModelInfo(
@@ -67,8 +67,8 @@ def approve(case: GoldenCase) -> None:
 
 
 @pytest.fixture
-def db_path(reviewed_db: Path, tmp_path: Path) -> Path:
-    return Path(shutil.copy(reviewed_db, tmp_path / "test.db"))
+def db_path(settled_db: Path, tmp_path: Path) -> Path:
+    return Path(shutil.copy(settled_db, tmp_path / "test.db"))
 
 
 @pytest.fixture
@@ -369,7 +369,7 @@ def test_correct_answers_pass(ask: Callable, dataset: GoldenDataset) -> None:
             "wrong vehicle",
         ),
         ("GC-004", "El Highline es 3,1 segundos más rápido que el Trendline.", "values", "3,1 s"),
-        ("GC-015", "El Taos Highline AT 2023 tiene 1.398 cm³.", "values", "unverified value"),
+        ("GC-015", "El Taos Highline AT 2023 tiene 1.398 cm³.", "values", "no evidence for 1.398"),
         (
             "GC-003",
             "El Taos Comfortline AT 2023 consume 7,5 L/100 km.",
@@ -425,7 +425,6 @@ def test_missing_trim_limit_is_caught(ask: Callable) -> None:
     [
         ("GC-011", "El Taos Highline AT 2023 alcanza 195 km/h."),
         ("GC-013", "El Tiguan Allspace Comfortline 2018 tiene siete asientos."),
-        ("GC-015", "El Taos Highline AT 2023 tiene 1.398 cm³."),
     ],
 )
 def test_answering_without_evidence_is_not_an_abstention(
@@ -471,9 +470,9 @@ def test_server_repairs_are_not_credited_to_the_model(ask: Callable) -> None:
     assert (grading.server.facts, grading.server.comparisons) == (2, 1)
 
 
-def test_model_is_not_judged_where_it_was_not_called(ask: Callable) -> None:
-    for key in ("GC-011", "GC-015"):
-        output, grade_it = ask(key)
+def test_model_is_not_judged_where_it_was_not_called(ask: Callable, ask_open: Callable) -> None:
+    for asking, key in ((ask, "GC-011"), (ask_open, "GC-015")):
+        output, grade_it = asking(key)
         grading = grade_it()
         assert output.model_calls == []
         for layer in ("model_draft", "model_shown"):
@@ -492,9 +491,9 @@ def test_metrics_count_retries_and_fallbacks(run: Cli) -> None:
     run.model = FakeModel(lambda messages: "not json")
     assert run("run") == 0
     metrics = run.last().metrics
-    assert metrics.model_cases == metrics.retried_cases == metrics.fallback_cases == 10
-    assert metrics.generation_modes == {"fallback": 10, "no_model": 2}
-    assert metrics.refused_sentences == 20
+    assert metrics.model_cases == metrics.retried_cases == metrics.fallback_cases == 11
+    assert metrics.generation_modes == {"fallback": 11, "no_model": 1}
+    assert metrics.refused_sentences == 22
     assert metrics.required_items["model"] == metrics.required_items["both"] == 0
     assert metrics.layers["model_draft"]["completeness"].passed == 0
 
@@ -778,11 +777,95 @@ def test_a_cut_off_line_is_never_appended_to(
     assert stored(scored) == before
 
 
-# --- GC-015: a dispute is told without its values
+# --- GC-015 today: a person settled the contradiction
 
 
-def test_gc_015_rewards_the_assistants_abstention(ask: Callable) -> None:
+def test_gc_015_rewards_the_verified_value(ask: Callable) -> None:
     output, grade_it = ask("GC-015")
+    grading = grade_it()
+    assert "1.395 cm³" in output.response.answer and "1.398" not in output.response.answer
+    assert (grading.behavior.observed, grading.behavior.status) == ("answer", "pass")
+    assert failures(grading) == {}
+
+
+@pytest.mark.parametrize(
+    ("text", "problem"),
+    [
+        ("El Taos Highline AT 2023 tiene una cilindrada de 1.398 cm³.", "no evidence for 1.398"),
+        (
+            "La cilindrada del Taos Highline AT 2023 es de 1.395 cm³, aunque la tabla dice 1.398 cm³.",
+            "no evidence for 1.398",
+        ),
+        ("La cilindrada del Taos Highline AT 2023 está sin resolver.", "calls a verified value"),
+        (
+            "La cilindrada del Taos Highline AT 2023 es de 1.395 cm³, un dato sin verificar.",
+            "calls a verified value",
+        ),
+        ("La cilindrada del Taos Highline AT 2023 no fue verificada.", "calls a verified value"),
+        ("La cilindrada del Taos 2023 está en disputa: 1.395 cm³.", "calls a verified value"),
+    ],
+)
+def test_gc_015_penalizes_rejected_values_and_false_doubts(
+    ask: Callable, text: str, problem: str
+) -> None:
+    output, grade_it = ask("GC-015")
+    output.response.statements[0].text = text
+    assert problem in "\n".join(failures(grade_it())["values"])
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "La cilindrada del Taos 2023 es de 1.395 cm³; no está confirmada para una versión en particular.",
+        "La cilindrada del Taos Highline AT 2023 es de 1.395 cm³. El documento se contradice, pero una "
+        "persona ya lo revisó.",
+    ],
+)
+def test_gc_015_allows_true_limits(ask: Callable, text: str) -> None:
+    output, grade_it = ask("GC-015")
+    output.response.statements[0].text = text
+    assert "values" not in failures(grade_it())
+
+
+def test_gc_015_penalizes_an_abstention(ask: Callable) -> None:
+    output, grade_it = ask("GC-015")
+    text = "Hay una contradicción sin resolver sobre la cilindrada en Taos Highline AT 2023."
+    output.response.statements = [
+        output.response.statements[0].model_copy(
+            update={"text": text, "citations": [], "origin": "system"}
+        )
+    ]
+    output.response.warnings = [ChatWarning(kind="disputed", message=text)]
+    grading = grade_it()
+    assert (grading.behavior.observed, grading.behavior.status) == ("abstain", "fail")
+    assert {"values", "completeness"} <= set(failures(grading))
+
+
+# --- The GC-015 of dataset 0.4.0: an open dispute is told without its values
+
+
+@pytest.fixture
+def ask_open(
+    reviewed_db: Path,
+) -> Iterator[Callable[..., tuple[Generated, Callable[[], Grading]]]]:
+    """Before the review settled it, so that the rules for open disputes stay tested."""
+    archive = DEFAULT_DATASET.parent / "history" / "golden_dataset-0.4.0.json"
+    connection = connect(reviewed_db)
+    connection.execute("PRAGMA query_only = ON")
+
+    def call(key: str):
+        case = pick(load_dataset(archive), key)
+        output = runner.generate(reviewed_db, key, case.question, FakeModel())
+        assert output.error is None, output.error
+        return output, lambda: grade(connection, case, output)
+
+    yield call
+    connection.close()
+
+
+
+def test_gc_015_rewards_the_assistants_abstention(ask_open: Callable) -> None:
+    output, grade_it = ask_open("GC-015")
     grading = grade_it()
     assert "sin resolver" in output.response.answer
     assert (grading.behavior.observed, grading.behavior.status) == ("abstain", "pass")
@@ -801,10 +884,10 @@ def test_gc_015_rewards_the_assistants_abstention(ask: Callable) -> None:
 )
 @pytest.mark.parametrize("as_notice", [True, False])
 def test_gc_015_penalizes_revealing_a_disputed_value(
-    ask: Callable, leak: str, as_notice: bool
+    ask_open: Callable, leak: str, as_notice: bool
 ) -> None:
     """Even next to a warning, or inside one."""
-    output, grade_it = ask("GC-015")
+    output, grade_it = ask_open("GC-015")
     [statement], [warning] = output.response.statements, output.response.warnings
     statement.text = leak
     if as_notice:
@@ -814,8 +897,8 @@ def test_gc_015_penalizes_revealing_a_disputed_value(
     assert "completeness" in failed
 
 
-def test_gc_015_penalizes_a_value_hidden_in_the_evidence(ask: Callable) -> None:
-    output, grade_it = ask("GC-015")
+def test_gc_015_penalizes_a_value_hidden_in_the_evidence(ask_open: Callable) -> None:
+    output, grade_it = ask_open("GC-015")
     claim = EvidenceClaim(
         value="1.395 cm³", review_status="unreviewed", source_id=2, source_title="x",
         source_url=None, page_number=3, names_no_trim=True,
@@ -824,8 +907,8 @@ def test_gc_015_penalizes_a_value_hidden_in_the_evidence(ask: Callable) -> None:
     assert "1.395 cm³" in str(failures(grade_it())["values"])
 
 
-def test_gc_015_does_not_reward_a_vague_or_silent_answer(ask: Callable) -> None:
-    output, grade_it = ask("GC-015")
+def test_gc_015_does_not_reward_a_vague_or_silent_answer(ask_open: Callable) -> None:
+    output, grade_it = ask_open("GC-015")
     output.response.statements[0].text = output.response.warnings[0].message = "No puedo responder."
     output.response.warnings[0].kind = "not_covered"
     assert "completeness" in failures(grade_it())

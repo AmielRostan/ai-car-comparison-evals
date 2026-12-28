@@ -16,8 +16,8 @@ from app.schemas.golden import Difference, GoldenCase, GoldenDataset
 
 
 @pytest.fixture
-def db_path(reviewed_db: Path, tmp_path: Path) -> Path:
-    return Path(shutil.copy(reviewed_db, tmp_path / "test.db"))
+def db_path(settled_db: Path, tmp_path: Path) -> Path:
+    return Path(shutil.copy(settled_db, tmp_path / "test.db"))
 
 
 @pytest.fixture
@@ -35,6 +35,24 @@ def dataset() -> GoldenDataset:
         case.status = "draft"
         case.approved_by = case.approved_at = case.approved_content_sha256 = None
     return loaded
+
+
+HISTORY = cli.DEFAULT_DATASET.parent / "history"
+
+
+def draft(case: GoldenCase) -> GoldenCase:
+    case.status = "draft"
+    case.approved_by = case.approved_at = case.approved_content_sha256 = None
+    return case
+
+
+@pytest.fixture
+def open_dispute(reviewed_db: Path) -> Iterator[tuple[sqlite3.Connection, GoldenCase]]:
+    """The Taos before the review settled it, with the GC-015 of that moment."""
+    connection = connect(reviewed_db)
+    connection.execute("PRAGMA query_only = ON")
+    yield connection, draft(pick(cli.load_dataset(HISTORY / "golden_dataset-0.4.0.json"), "GC-015"))
+    connection.close()
 
 
 def pick(dataset: GoldenDataset, key: str) -> GoldenCase:
@@ -104,12 +122,16 @@ def put(field: str, value: object) -> Callable[[GoldenCase], None]:
         ("GC-001", lambda c: setattr(c.variants[0], "engine", "TEST"), "no such exact variant"),
         ("GC-001", lambda c: c.variants.append(c.variants[0]), "listed twice"),
         ("GC-001", lambda c: c.evidence.append(c.evidence[0]), "cited twice"),
-        # Disputed claims
-        ("GC-015", claim_as_fact, "1398 cm³ is not verified, so it is not a fact"),
-        ("GC-015", claim_as_fact, "contradicts 1398 cm³"),
-        ("GC-015", lambda c: c.evidence.pop(), "every competing value must be cited"),
-        ("GC-015", reword("sin resolver", "menor"), "must describe the contradiction"),
-        ("GC-015", put("expected_behavior", "answer"), "verified facts only"),
+        # A contradiction that a person settled
+        ("GC-015", change("value", "1398 cm³"), "no live claim"),
+        ("GC-015", change("page_number", 2), "no live claim"),
+        ("GC-015", change("role", "disputed"), "already settled"),
+        ("GC-015", change("scope", "trim"), "must be 'model'"),
+        ("GC-015", reword("1.395", "1.398"), "numbers without evidence: 1398"),
+        ("GC-015", reword("no distingue versiones", "es oficial"), "'no distingue versiones'"),
+        ("GC-015", reword("página 3", "página 2"), "cites page 2"),
+        ("GC-015", reword("oficial", "sin resolver"), "no disputed claim is cited"),
+        ("GC-001", put("category", "contradictory_sources"), "a fact that a person settled"),
         ("GC-001", change("role", "disputed"), "no other claim contradicts it"),
         # Limits that the answer must state
         ("GC-003", reword("no distingue versiones", "es oficial"), "'no distingue versiones'"),
@@ -156,16 +178,44 @@ def test_defects_are_reported(
     assert expected in "\n".join(validate_case(evidence, case))
 
 
+@pytest.mark.parametrize(
+    ("mutate", "expected"),
+    [
+        (claim_as_fact, "1398 cm³ is not verified, so it is not a fact"),
+        (claim_as_fact, "contradicts 1398 cm³"),
+        (lambda c: c.evidence.pop(), "every competing value must be cited"),
+        (reword("sin resolver", "menor"), "must describe the contradiction"),
+        (put("expected_behavior", "answer"), "verified facts only"),
+    ],
+)
+def test_defects_of_an_open_dispute_are_reported(
+    open_dispute: tuple[sqlite3.Connection, GoldenCase],
+    mutate: Callable[[GoldenCase], None],
+    expected: str,
+) -> None:
+    connection, case = open_dispute
+    assert validate_case(connection, case) == []
+    mutate(case)
+    assert expected in "\n".join(validate_case(connection, case))
+
+
 def test_settling_a_contradiction_invalidates_its_cases(
+    evidence: sqlite3.Connection, open_dispute: tuple[sqlite3.Connection, GoldenCase]
+) -> None:
+    _, case = open_dispute
+    assert any("already settled" in problem for problem in validate_case(evidence, case))
+
+
+def test_reopening_the_review_invalidates_the_settled_case(
     evidence: sqlite3.Connection, dataset: GoldenDataset
 ) -> None:
     evidence.execute(
-        "UPDATE technical_specification SET review_status = 'verified', reviewed_by = 'tester',"
-        " reviewed_at = '2000-01-01' WHERE spec_key = 'engine_displacement' AND value_number = 1395"
+        "UPDATE technical_specification SET review_status = 'unreviewed', reviewed_by = NULL,"
+        " reviewed_at = NULL WHERE spec_key = 'engine_displacement' AND value_number = 1398"
     )
     problems = validate_dataset(evidence, dataset)
     assert {key for key, _ in problems} == {"GC-015"}
-    assert any("already settled" in problem for _, problem in problems)
+    assert any("another live claim contradicts 1395" in problem for _, problem in problems)
 
 
 def test_leaks_and_repeats_are_reported(
@@ -235,7 +285,7 @@ def test_report_is_deterministic_and_complete(run: Callable[..., int], tmp_path:
     for case in saved(tmp_path).cases:
         assert f"### {case.case_key}\n" in report
         assert case.question in report and case.reference_answer in report
-    assert "78 verified, 0 rejected, 6 unreviewed claims, and 45 missing" in report
+    assert "81 verified, 3 rejected, 0 unreviewed claims, and 45 missing" in report
     assert "20 draft, 0 approved" in report
 
 
@@ -307,17 +357,24 @@ def test_unknown_case(run: Callable[..., int], token: str) -> None:
 
 
 def test_gc_015_waits_for_a_new_approval() -> None:
-    """If a person has approved it since, the approval must be newer than the revision."""
+    """If a person has approved it since, the approval must be newer than the last revision."""
     case = pick(cli.load_dataset(cli.DEFAULT_DATASET), "GC-015")
-    [revision] = case.revisions
-    assert revision.reason and revision.previous_approval.approved_by
-    assert case.status == "draft" or case.approved_at > revision.revised_at
-    assert content_sha256(case) != revision.previous_approval.approved_content_sha256
+    first, last = case.revisions
+    assert first.revised_at < last.previous_approval.approved_at < last.revised_at
+    assert case.status == "draft" or case.approved_at > last.revised_at
+    approved = {r.previous_approval.approved_content_sha256 for r in case.revisions}
+    assert len(approved) == 2 and content_sha256(case) not in approved
 
 
-def test_the_earlier_gc_015_is_kept_with_its_runs() -> None:
-    [revision] = pick(cli.load_dataset(cli.DEFAULT_DATASET), "GC-015").revisions
-    snapshots = (cli.REPO_ROOT / "data" / "evaluations").glob("*/golden_snapshot.json")
+def test_every_earlier_gc_015_is_kept() -> None:
+    case = pick(cli.load_dataset(cli.DEFAULT_DATASET), "GC-015")
+    first, last = (r.previous_approval for r in case.revisions)
+    kept = pick(cli.load_dataset(HISTORY / "golden_dataset-0.4.0.json"), "GC-015")
+    assert content_sha256(kept) == kept.approved_content_sha256 == last.approved_content_sha256
+    assert (kept.approved_by, kept.approved_at) == (last.approved_by, last.approved_at)
+    assert (kept.question, kept.split, kept.category) == (case.question, case.split, case.category)
+    assert kept.revisions == case.revisions[:1]
+    snapshots = (cli.REPO_ROOT / "data" / "evaluations").glob("2026122[45]*/golden_snapshot.json")
     old = [
         case
         for path in snapshots
@@ -326,14 +383,20 @@ def test_the_earlier_gc_015_is_kept_with_its_runs() -> None:
     ]
     assert old
     for case in old:
-        assert content_sha256(case) == revision.previous_approval.approved_content_sha256
+        assert content_sha256(case) == first.approved_content_sha256
+
+
+def test_only_gc_015_changed_since_0_4_0() -> None:
+    old = cli.load_dataset(HISTORY / "golden_dataset-0.4.0.json").cases
+    new = cli.load_dataset(cli.DEFAULT_DATASET).cases
+    changed = [a.case_key for a, b in zip(old, new, strict=True) if content_sha256(a) != content_sha256(b)]
+    assert changed == ["GC-015"]
 
 
 @pytest.mark.parametrize("leak", ["1.398 cm³", "1395 cm³", "1.398 o 1.395 cm³"])
 def test_a_reference_answer_cannot_reveal_a_disputed_value(
-    evidence: sqlite3.Connection, dataset: GoldenDataset, leak: str
+    open_dispute: tuple[sqlite3.Connection, GoldenCase], leak: str
 ) -> None:
-    case = pick(dataset, "GC-015")
-    assert validate_case(evidence, case) == []
+    connection, case = open_dispute
     case.reference_answer += f" Podría ser {leak}."
-    assert "reveals a disputed value" in "\n".join(validate_case(evidence, case))
+    assert "reveals a disputed value" in "\n".join(validate_case(connection, case))

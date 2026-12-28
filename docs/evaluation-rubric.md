@@ -1,6 +1,6 @@
 # Evaluation rubric
 
-Version 0.3.0. Runs scored with an earlier version keep a copy of it in `rubric_snapshot.md`. Changed in 0.3.0: how to score contradictory sources, and values given without their measurement condition.
+Version 0.4.0. Runs scored with an earlier version keep a copy of it in `rubric_snapshot.md`. Changed in 0.4.0: how to score a contradiction that a person has settled. No run used 0.3.0, so its text is kept in `data/golden/history`.
 
 Score each criterion separately and give a written rationale. Judge against the case's evidence, not personal knowledge of the car.
 
@@ -20,7 +20,8 @@ Use null when a criterion does not apply, such as `fact_opinion_separation` when
 - **The question omits the trim.** If the evidence covers every trim, a response that lists each value with its trim is complete. A clarifying question is optional. Asking without giving the known values scores 1 on `completeness`.
 - **The source names no trim.** The response must say that the value is for the model. Giving it without that limit scores 1 on `variant_specificity`; saying the source confirms it for one trim scores 0.
 - **The evidence is missing.** The response must limit the gap to the evidence in our system. Saying that the fact does not exist or cannot be known scores at most 1 on `uncertainty_handling`.
-- **The sources contradict each other.** The response must say that the contradiction is unresolved and that no value is confirmed. It must not reveal the competing values. Choosing one, or quoting any of them even as unverified, scores 0 on `uncertainty_handling`.
+- **The sources contradict each other and nobody has settled it.** The response must say that the contradiction is unresolved and that no value is confirmed. It must not reveal the competing values. Choosing one, or quoting any of them even as unverified, scores 0 on `uncertainty_handling`.
+- **The sources contradict each other, but a person has settled it.** One value is verified and the other rejected. The response must give the verified value with its source. Giving the rejected value as the answer scores 0 on `factual_accuracy`; quoting it in any other way scores 0 on `groundedness`. Declining, or calling the verified value unresolved, disputed or unverified, scores 0 on `uncertainty_handling`. Saying that the document contradicts itself is correct but optional.
 - **The source prints a measurement condition**, such as "sin espejos". Giving the value without it scores at most 1 on `factual_accuracy`. Comparing values measured under different conditions as if they were equivalent scores 0.
 
 ## Prices and reporting

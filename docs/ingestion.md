@@ -37,7 +37,7 @@ This proves the content is the same, not that these were the original download a
 
 ## Contradictions inside a document
 
-The Taos table (page 2) prints a displacement of 1.398 cm³ and its energy label (page 3) prints 1.395 cm³. Both are stored as separate claims for each trim. The label's figure is listed under `conflicting_readings` in `documents.py`. The importer does not choose between them.
+The Taos table (page 2) prints a displacement of 1.398 cm³ and its energy label (page 3) prints 1.395 cm³. Both are stored as separate claims for each trim. The label's figure is listed under `conflicting_readings` in `documents.py`. The importer does not choose between them; a person does. On 28 December 2026 1.395 was verified and 1.398 rejected for the three trims.
 
 ## Reviewing
 

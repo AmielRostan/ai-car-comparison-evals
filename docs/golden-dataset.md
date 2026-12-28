@@ -45,7 +45,7 @@ Approval stores your name, the time and a hash of the content. If the case is ed
 | `criteria` | [Rubric](evaluation-rubric.md) criteria that apply, and what each means for this case |
 | `purpose` | What the case tests |
 | `drafted_by` | Who wrote the draft |
-| `revisions` | Only in cases changed after approval: when, by whom, why, and the approval that ended. The hash finds the earlier text in the `golden_snapshot.json` of a run |
+| `revisions` | Only in cases changed after approval: when, by whom, why, and the approval that ended. The hash finds the earlier text in the `golden_snapshot.json` of a run or in `data/golden/history` |
 | `status` | `draft`, `approved` or `retired` |
 | `approved_by`, `approved_at`, `approved_content_sha256` | Set by `approve` |
 
@@ -63,7 +63,7 @@ Validation also requires fixed phrases in the reference answer:
 - "no distingue versiones" when a cited fact has `scope: model`, as with everything read from the Taos energy label.
 - "en nuestro sistema" in every `abstain` case, so that it describes our evidence and not what can be known.
 
-An `answer` case may cite only facts. If you settle a contradiction on the review screen, the cases that cite it stop validating, because their expected answer has changed.
+An `answer` case may cite only facts. If you settle a contradiction on the review screen, the cases that cite it stop validating, because their expected answer has changed. A `contradictory_sources` case may then cite the verified value as a `fact`, as long as a different value of the same field was rejected. It must not say "sin resolver".
 
 ## What validation cannot check
 
@@ -78,8 +78,18 @@ Do not tune prompts, judges or the assistant on the `test` split. Validation ref
 Two limits remain:
 
 - Both splits use the same two documents and similar question types. Treat results as a check of behavior, not as a measure of performance on unseen vehicles.
-- The database holds only one contradiction, the Taos displacement. It is used in calibration (GC-015), so the test split has no contradiction case until another one is documented.
+- Only one contradiction is documented, the Taos displacement, and a person has settled it. It is used in calibration (GC-015), so the test split has no contradiction case, and no case covers an open contradiction.
 
-**GC-015 was revised in dataset 0.4.0** and waits for a new approval. It used to expect both unverified displacement values, which the assistant [no longer quotes](assistant.md#evidence-policy). While it is a draft, evaluations skip it, so results before and after 0.4.0 are not directly comparable.
+**GC-015 has been revised twice.** Each approval belongs only to its own text.
+
+| Dataset | Expected answer | Why it changed |
+| --- | --- | --- |
+| 0.3.0 | Both values, unverified | |
+| 0.4.0 | Abstain without quoting either value | The assistant [no longer quotes](assistant.md#evidence-policy) unverified values |
+| 0.5.0 | 1.395 cm³, from page 3, for the model | On 28 December 2026 a person verified 1395 cm³ and rejected 1398 cm³ for the three trims |
+
+The PDF still prints both figures. What is settled is the review, not the document. While a revised case is a draft, evaluations skip it, so results of different versions are not directly comparable.
+
+`data/golden/history` keeps the dataset and the rubric of a version that no run has saved. Do not edit those files.
 
 Increase `dataset_version` when approved cases change, so results remain comparable.

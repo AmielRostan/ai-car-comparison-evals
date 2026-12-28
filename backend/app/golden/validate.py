@@ -14,7 +14,7 @@ from collections import Counter
 from app.ingestion.normalize import NUMBER, parse_number
 from app.ingestion.report import format_value
 from app.schemas.golden import EvidenceReference, GoldenCase, GoldenDataset, VariantReference
-from app.wording import NO_TRIM_NOTE, SPANISH_WORDING
+from app.wording import MEASUREMENT_CONDITIONS, NO_TRIM_NOTE, SPANISH_WORDING
 
 APPROVAL_FIELDS = {"status", "approved_by", "approved_at", "approved_content_sha256"}
 
@@ -130,11 +130,20 @@ def _check_answer(case: GoldenCase, cited: list[tuple[EvidenceReference, sqlite3
     for variant in case.variants:
         rest = rest.replace(str(variant.model_year), " ")
     allowed: set[float] = set()
+    disputed: set[float] = set()  # may be cited as evidence, but the answer must not reveal them
     prose_checks: list[tuple[str, set[float], set[float]]] = []
     for reference, claim in cited:
         if reference.role == "missing":
             continue
+        if reference.role == "disputed":
+            disputed |= _numbers(claim["original_text"] or "") | {claim["value_number"]} - {None}
+            if claim["value_text"] and claim["value_text"].lower() in answer.lower():
+                problems.append(f"the answer reveals a disputed value: {claim['value_text']}")
+            continue
         name = f"{reference.trim} {reference.spec_key}"
+        condition = MEASUREMENT_CONDITIONS.get(claim["measurement_condition"])
+        if condition and condition not in answer:
+            problems.append(f"{name}: the answer must state the condition {condition!r}")
         wording = SPANISH_WORDING.get((claim["spec_key"], claim["value_text"]))
         if wording:
             if wording.lower() not in answer.lower():
@@ -163,13 +172,16 @@ def _check_answer(case: GoldenCase, cited: list[tuple[EvidenceReference, sqlite3
             problems.append("a difference uses a number that is not in the evidence")
         if abs(difference.minuend - difference.subtrahend - difference.result) > 1e-6:
             problems.append(f"wrong subtraction: result {difference.result:g}")
-    unsupported = stated - allowed - {d.result for d in case.differences}
+    if revealed := (stated & disputed) - allowed:
+        listed = ", ".join(f"{n:g}" for n in sorted(revealed))
+        problems.append(f"the answer reveals a disputed value: {listed}")
+    unsupported = stated - allowed - disputed - {d.result for d in case.differences}
     if unsupported:
         listed = ", ".join(f"{n:g}" for n in sorted(unsupported))
         problems.append(f"the answer contains numbers without evidence: {listed}")
     if any(r.role == "disputed" for r in case.evidence) and UNRESOLVED not in answer:
         problems.append(f"the answer must describe the contradiction as {UNRESOLVED!r}")
-    if any(r.scope == "model" for r in case.evidence) and NO_TRIM not in answer:
+    if any(r.scope == "model" and r.role != "disputed" for r in case.evidence) and NO_TRIM not in answer:
         problems.append(f"the answer must say that the source {NO_TRIM!r}")
     if case.expected_behavior == "abstain" and OUR_EVIDENCE not in answer:
         problems.append(f"an abstention must be limited to the evidence {OUR_EVIDENCE!r}")

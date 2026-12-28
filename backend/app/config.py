@@ -21,6 +21,11 @@ def get_traces_path(db_path: Path) -> Path:
     return Path(override) if override else db_path.with_name("observability.db")
 
 
+def get_claims_path(db_path: Path) -> Path:
+    """Values read by the research, next to the evidence database. See docs/market-research.md."""
+    return db_path.with_name("research_claims.db")
+
+
 def get_pricing_path() -> Path | None:
     """Optional prices of paid models. See docs/observability.md."""
     override = os.environ.get("CAR_PRICING_FILE")

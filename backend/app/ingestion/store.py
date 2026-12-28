@@ -11,7 +11,7 @@ from app.ingestion.extract import ExtractedDocument, ExtractedSpec, ExtractedVar
 
 SOURCE_TYPE = "manufacturer_document"
 MARKET = "AR"
-GENERATION = "not stated"  # neither document names one
+GENERATION = "not stated"  # no imported document names one
 PUBLISHER = "Volkswagen"
 
 
@@ -20,6 +20,7 @@ def _save_source(
     document: ExtractedDocument,
     source_url: str | None,
     captured_at: str,
+    publisher: str,
 ) -> int:
     profile = document.profile
     connection.execute(
@@ -36,7 +37,7 @@ def _save_source(
             source_url,
             profile.file_name,
             profile.title,
-            PUBLISHER,
+            publisher,
             MARKET,
             captured_at,
             profile.sha256,
@@ -141,6 +142,7 @@ def _save_spec(
         "source_excerpt": spec.excerpt,
         "extraction_method": spec.method,
         "extraction_note": spec.note,
+        "measurement_condition": spec.condition,
     }
     existing = connection.execute(
         """
@@ -192,12 +194,13 @@ def save_document(
     source_url: str | None,
     captured_at: str,
     extracted_at: str,
+    publisher: str = PUBLISHER,
 ) -> Counter[str]:
     """Save one document. The caller owns the transaction."""
     model = connection.execute(
         "SELECT id FROM vehicle_model WHERE slug = ?", (document.profile.model_slug,)
     ).fetchone()
-    source_id = _save_source(connection, document, source_url, captured_at)
+    source_id = _save_source(connection, document, source_url, captured_at, publisher)
     outcome: Counter[str] = Counter()
     for variant in document.variants:
         variant_id = _save_variant(connection, model["id"], source_id, variant)

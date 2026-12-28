@@ -45,6 +45,7 @@ Approval stores your name, the time and a hash of the content. If the case is ed
 | `criteria` | [Rubric](evaluation-rubric.md) criteria that apply, and what each means for this case |
 | `purpose` | What the case tests |
 | `drafted_by` | Who wrote the draft |
+| `revisions` | Only in cases changed after approval: when, by whom, why, and the approval that ended. The hash finds the earlier text in the `golden_snapshot.json` of a run |
 | `status` | `draft`, `approved` or `retired` |
 | `approved_by`, `approved_at`, `approved_content_sha256` | Set by `approve` |
 
@@ -53,12 +54,13 @@ Approval stores your name, the time and a hash of the content. If the case is ed
 | Role | Requirement |
 | --- | --- |
 | `fact` | The claim is `verified`, and no other live claim contradicts it |
-| `disputed` | The claim is pending and contradicted. Every competing value must be cited, and the answer must call the contradiction "sin resolver" |
+| `disputed` | The claim is pending and contradicted. `evidence` must list every competing value, so that a leak can be detected. The answer must call the contradiction "sin resolver" and must not contain any of the values |
 | `missing` | The source was read and does not give the field |
 
 Validation also requires fixed phrases in the reference answer:
 
-- "no distingue versiones" when a cited claim has `scope: model`, as with everything read from the Taos energy label.
+- The measurement condition of a cited fact, such as "sin espejos", if its source prints one.
+- "no distingue versiones" when a cited fact has `scope: model`, as with everything read from the Taos energy label.
 - "en nuestro sistema" in every `abstain` case, so that it describes our evidence and not what can be known.
 
 An `answer` case may cite only facts. If you settle a contradiction on the review screen, the cases that cite it stop validating, because their expected answer has changed.
@@ -77,5 +79,7 @@ Two limits remain:
 
 - Both splits use the same two documents and similar question types. Treat results as a check of behavior, not as a measure of performance on unseen vehicles.
 - The database holds only one contradiction, the Taos displacement. It is used in calibration (GC-015), so the test split has no contradiction case until another one is documented.
+
+**GC-015 was revised in dataset 0.4.0** and waits for a new approval. It used to expect both unverified displacement values, which the assistant [no longer quotes](assistant.md#evidence-policy). While it is a draft, evaluations skip it, so results before and after 0.4.0 are not directly comparable.
 
 Increase `dataset_version` when approved cases change, so results remain comparable.

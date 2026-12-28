@@ -1,4 +1,4 @@
--- Schema version 3. Rationale: docs/data-model.md
+-- Schema version 4. Rationale: docs/data-model.md
 --
 -- Shared conventions
 --   market_code    ISO 3166-1 alpha-2; 'ZZ' = unknown or not market-specific.
@@ -112,6 +112,11 @@ CREATE TABLE technical_specification (
     reviewed_by          TEXT,
     reviewed_at          TEXT,
     review_reason        TEXT,
+    -- A code for the condition that the source itself prints next to the value. Public: it is shown
+    -- with the value. NULL = none printed. Notes and reasons are internal and never go here.
+    measurement_condition TEXT
+    CHECK (measurement_condition IS NULL OR (availability = 'documented'
+           AND measurement_condition <> '' AND measurement_condition NOT GLOB '*[^a-z_]*')),
     FOREIGN KEY (evidence_source_id, source_type, evidence_market_code)
         REFERENCES evidence_source (id, source_type, market_code),
     -- A gap is not a fact, so there is nothing to verify or reject.
@@ -151,6 +156,35 @@ CREATE TABLE specification_decision (
     decided_at                 TEXT NOT NULL CHECK (datetime(decided_at) IS NOT NULL),
     reason                     TEXT,
     value_seen                 TEXT NOT NULL  -- the value the reviewer decided on
+) STRICT;
+
+-- Every decision on which model year a column of a sheet describes. The latest one stands.
+CREATE TABLE mapping_decision (
+    id             INTEGER PRIMARY KEY,
+    content_sha256 TEXT NOT NULL CHECK (length(content_sha256) = 64),  -- the sheet
+    trim_name      TEXT NOT NULL CHECK (trim(trim_name) <> ''),
+    model_slug     TEXT NOT NULL REFERENCES vehicle_model (slug),
+    model_year     INTEGER NOT NULL,
+    decision       TEXT NOT NULL CHECK (decision IN ('approved', 'rejected', 'reversed')),
+    reviewer_id    INTEGER NOT NULL REFERENCES reviewer (id),
+    decided_at     TEXT NOT NULL CHECK (datetime(decided_at) IS NOT NULL),
+    reason         TEXT,
+    basis          TEXT NOT NULL CHECK (json_valid(basis)),  -- the evidence as it was shown
+    effect         TEXT NOT NULL CHECK (json_valid(effect))  -- what changed in the claims
+) STRICT;
+
+-- One confirmed group of verifications. Each value still has its own decision record.
+CREATE TABLE review_batch (
+    id             INTEGER PRIMARY KEY,
+    batch_key      TEXT NOT NULL UNIQUE,  -- chosen by the client, so a repeat does nothing
+    request_sha256 TEXT NOT NULL CHECK (length(request_sha256) = 64),
+    reviewer_id    INTEGER NOT NULL REFERENCES reviewer (id),
+    decided_at     TEXT NOT NULL CHECK (datetime(decided_at) IS NOT NULL)
+) STRICT;
+
+CREATE TABLE review_batch_item (
+    specification_decision_id INTEGER PRIMARY KEY REFERENCES specification_decision (id),
+    review_batch_id           INTEGER NOT NULL REFERENCES review_batch (id)
 ) STRICT;
 
 -- Asking prices observed at a point in time, never vehicle attributes.
@@ -258,6 +292,6 @@ CREATE TABLE human_judgment (
     UNIQUE (golden_case_id, response_key, rubric_version, criterion, annotator)
 ) STRICT;
 
-PRAGMA user_version = 3;
+PRAGMA user_version = 5;
 
 COMMIT;

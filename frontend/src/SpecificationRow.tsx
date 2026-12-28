@@ -21,9 +21,18 @@ interface Props {
   source: Source | undefined
   reviewer: Reviewer | null
   onDecided: () => Promise<void>
+  selected: boolean
+  onSelect: (selected: boolean) => void
 }
 
-export function SpecificationRow({ specification: spec, source, reviewer, onDecided }: Props) {
+export function SpecificationRow({
+  specification: spec,
+  source,
+  reviewer,
+  onDecided,
+  selected,
+  onSelect,
+}: Props) {
   const [reason, setReason] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -50,17 +59,34 @@ export function SpecificationRow({ specification: spec, source, reviewer, onDeci
   const name = `${spec.label}, ${spec.value}`
   return (
     <tr className={spec.conflicts.length > 0 ? 'conflict' : fromImage ? 'image' : undefined}>
+      <td>
+        {reviewer && pending && (
+          <input
+            type="checkbox"
+            aria-label={`Select ${name}`}
+            checked={selected}
+            disabled={spec.individual_reasons.length > 0}
+            onChange={(event) => onSelect(event.target.checked)}
+          />
+        )}
+      </td>
       <th scope="row">
         {spec.label}
+        {pending && spec.individual_reasons.length > 0 && (
+          <p className="note">Decide on its own: {spec.individual_reasons.join(' ')}</p>
+        )}
         {spec.conflicts.map((other) => (
           <p className="flag" key={other.specification_id}>
             ⚠ Conflict: page {other.page_number} gives {other.value} (
             {STATUS_LABELS[other.review_status].toLowerCase()})
           </p>
         ))}
-        {spec.extraction_note && <p className="note">{spec.extraction_note}</p>}
+        {spec.extraction_note && <p className="note">Internal note: {spec.extraction_note}</p>}
       </th>
-      <td>{spec.value}</td>
+      <td>
+        {spec.value}
+        {spec.condition && <p className="note">Shown with: {spec.condition}</p>}
+      </td>
       <td>
         <q>{[spec.original_text, spec.original_unit].filter(Boolean).join(' ')}</q>
         <p className="note">{spec.source_excerpt}</p>

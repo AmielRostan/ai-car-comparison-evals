@@ -67,9 +67,9 @@ The report also says who gave each required piece of evidence. The model is judg
 | Check | Fails if |
 | --- | --- |
 | Valid citations | A cited page has no evidence in the database, was not retrieved, or is missing from the list of sources; or a value has no citation |
-| Right vehicle and source | A value belongs to another vehicle, dimension or page, or the limit "no distingue versiones" is missing |
-| No unsupported values | A number, gearbox, fuel or drivetrain is not in the evidence, or an unverified value is stated as a fact. Correct subtractions are allowed |
-| Required evidence given | Any fact, gap, competing value or difference in the golden case is absent |
+| Right vehicle and source | A value belongs to another vehicle, dimension or page, or the limit "no distingue versiones" or a printed measurement condition is missing |
+| No unsupported values | A number, gearbox, fuel or drivetrain is not in the evidence, or an unverified value is revealed, even if it is labelled as unverified. Correct subtractions are allowed |
+| Required evidence given | Any fact, gap, dispute or difference in the golden case is absent |
 | Answered or abstained as expected | It gives a value for a missing or disputed field, declines although there is evidence, or does neither |
 
 They compare against the database and the golden case, not against what the assistant retrieved.

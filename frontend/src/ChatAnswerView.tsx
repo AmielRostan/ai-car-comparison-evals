@@ -1,5 +1,6 @@
 import type { ChatAnswer, Citation, WarningKind } from './api'
 import { FeedbackControls } from './FeedbackControls'
+import { ListingsTable } from './ListingsTable'
 
 const WARNING_TITLES: Record<WarningKind, string> = {
   missing: 'Evidencia incompleta',
@@ -10,6 +11,7 @@ const WARNING_TITLES: Record<WarningKind, string> = {
   premise: 'La pregunta contiene un dato que no coincide',
   fallback: 'Datos sin redactar',
   guardrail: 'Protección del asistente',
+  listing: 'Sobre los precios',
 }
 
 const MODES: Record<ChatAnswer['generation']['mode'], string> = {
@@ -17,6 +19,8 @@ const MODES: Record<ChatAnswer['generation']['mode'], string> = {
   mixed: 'Redactado en parte por el modelo; el sistema completó el resto',
   fallback: 'Escrito por el sistema, porque el texto del modelo no pasó los controles',
   no_model: 'Escrito por el sistema, porque no hay datos verificados para redactar',
+  table: 'Comparación armada por el sistema con los datos verificados, sin usar el modelo',
+  listings: 'Escrito por el sistema con los avisos recopilados, sin usar el modelo',
   guarded: 'Escrito por el sistema, sin usar el modelo, por las indicaciones que incluye la pregunta',
 }
 
@@ -25,6 +29,13 @@ const KINDS: Record<ChatAnswer['evidence'][number]['kind'], string> = {
   disputed: 'en disputa',
   pending: 'sin verificar',
   missing: 'no informado',
+}
+
+const NO_VALUE: Record<ChatAnswer['evidence'][number]['kind'], string> = {
+  fact: '',
+  disputed: 'en disputa, sin verificar',
+  pending: 'sin verificar',
+  missing: 'sin dato verificado',
 }
 
 // The local copy is the exact file that was reviewed; a website can change.
@@ -55,11 +66,53 @@ export function ChatAnswerView({ answer, question }: { answer: ChatAnswer; quest
 
   // Warnings are also statements; show each one once, in its own box.
   const warned = new Set(answer.warnings.map((warning) => warning.message))
-  const plain = answer.statements.filter((statement) => !warned.has(statement.text))
-  const { generation } = answer
+  const plain = answer.statements.filter(
+    (statement) => !statement.in_table && !warned.has(statement.text),
+  )
+  const { generation, comparison, listings } = answer
+  // The conclusion goes before the adverts that support it.
+  const lead = listings?.items.length ? plain.shift() : undefined
 
   return (
     <div className="answer">
+      {lead && (
+        <p className="lead">
+          {lead.text}
+          {links(lead.citations)}
+        </p>
+      )}
+      {listings && listings.items.length > 0 && (
+        <ListingsTable items={listings.items} rate={listings.exchange_rate} initialRows={6} />
+      )}
+      {comparison && (
+        <div className="scroll" role="region" aria-label="Tabla comparativa" tabIndex={0}>
+          <table className="comparison">
+            <thead>
+              <tr>
+                <th scope="col">Dato</th>
+                {comparison.columns.map((column) => (
+                  <th scope="col" key={column}>
+                    {column}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {comparison.rows.map((row) => (
+                <tr key={row.label}>
+                  <th scope="row">{row.label}</th>
+                  {row.cells.map((cell, index) => (
+                    <td key={index} className={cell.text ? undefined : 'unknown'}>
+                      {cell.text ?? NO_VALUE[cell.kind]}
+                      {links(cell.citations)}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
       {plain.length > 0 && (
         <ul>
           {plain.map((statement, index) => (
@@ -131,7 +184,10 @@ export function ChatAnswerView({ answer, question }: { answer: ChatAnswer; quest
                     .filter(({ id }) => item.variant_ids.includes(id))
                     .map(({ label }) => label)
                     .join(', ')}
-                  : {item.claims.map((claim) => claim.value).filter(Boolean).join(' / ') || '—'} (
+                  : {item.claims
+                    .map(({ value, condition }) => (condition ? `${value} (${condition})` : value))
+                    .filter(Boolean)
+                    .join(' / ') || '—'} (
                   {KINDS[item.kind]})
                 </li>
               ))}

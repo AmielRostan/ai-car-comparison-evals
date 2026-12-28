@@ -91,6 +91,14 @@ def _case_section(connection: sqlite3.Connection, case: GoldenCase, problems: li
         *(f"- `{c.criterion}`: {c.expectation}" for c in case.criteria),
         "",
     ]
+    for revision in case.revisions:
+        old = revision.previous_approval
+        lines += [
+            f"**Revised** on {revision.revised_at} by {revision.revised_by}: {revision.reason} "
+            f"The earlier version was approved by {old.approved_by} at {old.approved_at} (dataset "
+            f"{old.dataset_version}, content `{old.approved_content_sha256[:12]}`).",
+            "",
+        ]
     if case.status == "draft":
         lines += [f"Approve: `python -m app.golden approve {case.case_key}`", ""]
     return lines

@@ -4,8 +4,12 @@ from pathlib import Path
 from app.db.seed import seed_vehicle_models
 
 SCHEMA_PATH = Path(__file__).with_name("schema.sql")
-SCHEMA_VERSION = 3
-MIGRATIONS = {2: SCHEMA_PATH.parent / "migrations" / "v2_to_v3.sql"}  # by starting version
+SCHEMA_VERSION = 5
+MIGRATIONS = {  # by starting version; each one goes up by one
+    2: SCHEMA_PATH.parent / "migrations" / "v2_to_v3.sql",
+    3: SCHEMA_PATH.parent / "migrations" / "v3_to_v4.sql",
+    4: SCHEMA_PATH.parent / "migrations" / "v4_to_v5.sql",
+}
 
 
 def connect(db_path: Path) -> sqlite3.Connection:
@@ -35,7 +39,8 @@ def init_db(db_path: Path) -> None:
         if version == 0:
             connection.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
         elif version in MIGRATIONS:
-            connection.executescript(MIGRATIONS[version].read_text(encoding="utf-8"))
+            for step in range(version, SCHEMA_VERSION):
+                connection.executescript(MIGRATIONS[step].read_text(encoding="utf-8"))
         elif version != SCHEMA_VERSION:
             raise RuntimeError(
                 f"{db_path} has schema version {version}, expected {SCHEMA_VERSION}. "

@@ -30,3 +30,7 @@ data/local/
 .DS_Store
 Thumbs.db
 *.log
+
+# Manufacturer PDFs found by market research: copyrighted, kept local only.
+# data/research/expansion_manifest.json records where each one came from and its SHA-256.
+data/raw/specifications/research/*.pdf

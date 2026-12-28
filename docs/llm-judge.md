@@ -136,6 +136,8 @@ Results go to `data/judge_probes/<time>-<set>-<model>/`: valid-score coverage, m
 The current judge gave 84 of 89 expected scores (94%). Its five mistakes:
 
 - It missed an answer that lists two disputed values and then calls one of them correct.
+- It follows rubric 0.2.0 on contradictions: quoting both disputed values is no flaw for it. Rubric 0.3.0 scores that 0. The automatic checks catch it. Changing the judge means measuring it again.
+- It does not know about measurement conditions, such as "sin espejos".
 - It took "the faster of the two" for a wrong value.
 - It read "tracción" as "transmission" in three answers to the same question, and so found their replies incomplete.
 

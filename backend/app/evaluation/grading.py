@@ -28,7 +28,7 @@ from app.schemas.evaluation import (
     ServerContribution,
 )
 from app.schemas.golden import EvidenceReference, GoldenCase
-from app.wording import SPANISH_WORDING
+from app.wording import MEASUREMENT_CONDITIONS, SPANISH_WORDING
 
 Place = tuple[int, int | None]  # source id and page; no page = the whole document
 
@@ -39,7 +39,6 @@ PER_100_KM = re.compile(r"(?:/|\bcada)\s?$")  # the 100 of "L/100 km" is part of
 GAP = re.compile(r"\bno (?:informa|figura|indica|aparece|hay|tenemos|puedo)")
 # Notices list field names, such as "tercera fila", without stating a value.
 NAMES_FIELDS_ONLY = {"missing", "not_covered", "no_trim"}
-UNCONFIRMED = {"disputed", "pending"}
 DECLINES = {"missing", "disputed", "pending", "not_covered"}
 # The units and terms that would answer a question about each field.
 ANSWERS = {
@@ -70,6 +69,7 @@ class Claim:
     place: Place
     # Each way to state the value, as the tokens that must all appear.
     options: tuple[tuple[Token, ...], ...]
+    condition: str | None = None  # how it was measured, as it has to be told
 
     def matches(self, token: Token) -> bool:
         return any(token.matches(t) for option in self.options for t in option)
@@ -97,7 +97,14 @@ class Sentence:
 
     @property
     def plain(self) -> str:
-        return PAGE_NUMBERS.sub(" ", vocab.normalize(self.text))
+        """Without page numbers and measurement conditions, which are not values."""
+        text = PAGE_NUMBERS.sub(" ", vocab.normalize(self.text))
+        for condition in MEASUREMENT_CONDITIONS.values():
+            text = text.replace(vocab.normalize(condition), " " * len(condition))
+        return text
+
+    def omits(self, condition: str | None) -> bool:
+        return condition is not None and vocab.normalize(condition) not in vocab.normalize(self.text)
 
     def names_field(self, spec_key: str) -> bool:
         """Lengths and consumption figures share units, so the field must be named."""
@@ -129,6 +136,7 @@ def _claim(row: sqlite3.Row) -> Claim:
         verified=row["review_status"] == "verified",
         place=(row["evidence_source_id"], row["page_number"]),
         options=_options(row) if row["availability"] == "documented" else (),
+        condition=MEASUREMENT_CONDITIONS.get(row["measurement_condition"]),
     )
 
 
@@ -203,10 +211,9 @@ class Reader:
         # "El A tiene X y el B, Y" or "X en el A; Y en el B": keep the reading that fits better.
         names_first = pair(tokens, mentions, 1)
         values_first = pair(tokens[::-1], mentions[::-1], -1)[::-1]
-        relaxed = sentence.notice not in UNCONFIRMED
 
         def score(reading: Reading) -> int:
-            return sum(self.holds(token, ids, relaxed) for token, ids in reading)
+            return sum(self.holds(token, ids) for token, ids in reading)
 
         return values_first if score(values_first) > score(names_first) else names_first
 
@@ -327,11 +334,10 @@ class _Grader:
         attribution, unsupported = [], []
         seen = False
         for sentence in sentences:
-            verified_only = sentence.notice not in UNCONFIRMED
             for token, ids in self.reader.read(sentence):
                 seen = True
                 where = f"{_shown(token)} in «{sentence.text}»"
-                if self.reader.holds(token, ids, verified_only):
+                if self.reader.holds(token, ids):
                     sources = [
                         {
                             c.place
@@ -342,6 +348,14 @@ class _Grader:
                     ]
                     if sentence.places and not all(sentence.places & s for s in sources):
                         attribution.append(f"cited to the wrong source or page: {where}")
+                    meant = [
+                        c
+                        for c in self.truth.claims
+                        if c.verified and c.variant_id in ids and c.matches(token)
+                        and sentence.names_field(c.spec_key)
+                    ]  # fmt: skip
+                    if meant and all(sentence.omits(c.condition) for c in meant):
+                        attribution.append(f"given without its measurement condition: {where}")
                     fields = [
                         c.spec_key
                         for c in self.truth.claims
@@ -354,12 +368,21 @@ class _Grader:
                 elif sentence.notice == "premise" and any(token.matches(q) for q in self.question):
                     continue  # quoted from the question in order to correct it
                 elif self.reader.holds(token, ids, verified_only=False):
-                    unsupported.append(f"unverified value stated as a fact: {where}")
+                    unsupported.append(f"reveals an unverified value: {where}")
                 elif any(self.reader.holds(token, [v.id]) for v in self.truth.catalog):
                     attribution.append(f"given to the wrong vehicle: {where}")
                 else:
                     unsupported.append(f"no evidence for {where}")
         return _result(attribution, seen), _result(unsupported, seen)
+
+    def exposed_values(self) -> list[str]:
+        """The reply also carries the evidence, where an unverified value would be a leak too."""
+        return [
+            f"the evidence of the reply reveals an unverified value: {claim.value} ({item.label})"
+            for item in self.response.evidence
+            for claim in item.claims
+            if claim.value and claim.review_status != "verified"
+        ]
 
     def no_trim_limit(self, sentences: list[Sentence]) -> list[str]:
         """A value whose source names no trim must be presented with that limit."""
@@ -394,7 +417,18 @@ class _Grader:
             return sentence.notice is None and self._states(sentence, claim)
         if reference.role == "disputed":
             told = sentence.notice == "disputed" or UNRESOLVED in sentence.text
-            return told and self._states(sentence, claim)
+            field = re.search(vocab.FIELD_PATTERNS[reference.spec_key], sentence.plain)
+            named = {i for _, ids in self.reader.mentions(sentence) for i in ids}
+            # The dispute has to be told, but none of its values.
+            revealed = any(
+                c.matches(t)
+                for r, c in self.golden_claims
+                if r.role == "disputed"
+                for t, _ in self.reader.read(sentence)
+            )
+            return bool(told and field and claim.variant_id in (named or self.reader.asked)) and (
+                not revealed
+            )
         named = {i for _, ids in self.reader.mentions(sentence) for i in ids} or self.reader.asked
         if claim.variant_id not in named:
             return False
@@ -418,7 +452,12 @@ class _Grader:
         items = [
             item(
                 r.role,
-                f"{r.model_slug} {r.trim}, {r.spec_key}: {r.value or 'not in the evidence'}",
+                f"{r.model_slug} {r.trim}, {r.spec_key}: "
+                + (
+                    "told as disputed, without its values"
+                    if r.role == "disputed"
+                    else r.value or "not in the evidence"
+                ),
                 lambda s, r=r, c=c: self._gives(s, r, c),
             )
             for r, c in self.golden_claims
@@ -472,6 +511,9 @@ class _Grader:
             if name == "final":
                 citations = _result(
                     citations.problems + self.citation_list(), citations.status != "not_applicable"
+                )
+                values = _result(
+                    values.problems + self.exposed_values(), values.status != "not_applicable"
                 )
                 attribution = _result(
                     attribution.problems + self.no_trim_limit(sentences),

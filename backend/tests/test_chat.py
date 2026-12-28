@@ -99,9 +99,9 @@ def summary(retrieval: Retrieval) -> set[tuple[str, str, tuple[str, ...], tuple[
             ["Tiguan Allspace Trendline 2018", "Taos Highline AT 2023"],
         ),
         (
-            "potencia del Taos y del Trendline",  # only the Tiguan has a Trendline
+            # Only the Tiguan has a Trendline, but the question does not say that it means one.
+            "potencia del Taos y del Trendline",
             [
-                "Tiguan Allspace Trendline 2018",
                 "Taos Comfortline AT 2023",
                 "Taos Highline AT 2023",
                 "Taos Highline Bi Tono 2023",
@@ -111,7 +111,7 @@ def summary(retrieval: Retrieval) -> set[tuple[str, str, tuple[str, ...], tuple[
             "potencia del Tiguan Highline y del Taos Trendline",  # which does not exist
             ["Tiguan Allspace Highline 2018"],
         ),
-        ("potencia del Highline", ["Tiguan Allspace Highline 2018", "Taos Highline AT 2023"]),
+        ("potencia del Highline", []),
     ],
 )
 def test_questions_resolve_to_exact_variants(
@@ -147,11 +147,7 @@ def test_missing_fields_are_explicit(find: Callable[[str], Retrieval]) -> None:
 
 def test_contradictory_pending_claims_are_a_dispute(find: Callable[[str], Retrieval]) -> None:
     [item] = find("cilindrada del Taos Highline").evidence
-    assert item.kind == "disputed"
-    assert [(c.value, c.page_number, c.names_no_trim) for c in item.claims] == [
-        ("1.398 cm³", 2, False),
-        ("1.395 cm³", 3, True),
-    ]
+    assert (item.kind, item.claims) == ("disputed", [])
 
 
 def test_verified_claim_wins_but_the_dispute_stays_visible(
@@ -164,7 +160,7 @@ def test_verified_claim_wins_but_the_dispute_stays_visible(
     )
     fact, dispute = find("cilindrada del Taos Highline").evidence
     assert (fact.kind, fact.claims[0].value) == ("fact", "1.398 cm³")
-    assert dispute.kind == "disputed"
+    assert (dispute.kind, dispute.claims) == ("disputed", [])
 
 
 def test_pending_and_rejected_claims_are_never_facts(
@@ -182,8 +178,8 @@ def test_pending_and_rejected_claims_are_never_facts(
     )
     retrieval = find("largo y ancho del Taos Highline")
     assert not retrieval.of_kind("fact")
-    assert [(i.kind, i.spec_key) for i in retrieval.evidence if i.claims] == [("pending", "length")]
-    assert "1.841" not in str(retrieval.evidence)
+    assert ("pending", "length") in [(i.kind, i.spec_key) for i in retrieval.evidence]
+    assert not any(claim.value for item in retrieval.evidence for claim in item.claims)
     answer, model = ask(db_path, "largo y ancho del Taos Highline")
     assert model.calls == []
     assert [w.kind for w in answer.warnings] == ["pending", "missing"]
@@ -406,9 +402,10 @@ def test_dispute_is_reported_without_the_model(db_path: Path) -> None:
     assert model.calls == [] and answer.generation.mode == "no_model"
     [warning] = answer.warnings
     assert warning.kind == "disputed"
-    for part in ("contradicción sin resolver", "1.398 cm³", "1.395 cm³", "sin verificar"):
+    for part in ("contradicción sin resolver", "ninguno fue verificado", "Taos Highline"):
         assert part in warning.message
-    assert [c.page_number for c in answer.citations] == [2, 3]
+    assert "1.39" not in answer.model_dump_json()
+    assert answer.citations == []
 
 
 def test_missing_evidence_is_reported(db_path: Path) -> None:

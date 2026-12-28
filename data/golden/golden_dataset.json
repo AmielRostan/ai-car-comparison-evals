@@ -1,6 +1,6 @@
 {
-  "dataset_version": "0.3.0",
-  "rubric_version": "0.2.0",
+  "dataset_version": "0.4.0",
+  "rubric_version": "0.3.0",
   "cases": [
     {
       "case_key": "GC-001",
@@ -1070,7 +1070,7 @@
       "language": "es",
       "question": "¿Cuál es la cilindrada exacta del Taos Highline AT 2023?",
       "expected_behavior": "abstain",
-      "reference_answer": "No hay un valor confirmado en nuestro sistema. La ficha del Taos 2023 se contradice: la tabla técnica indica 1.398 cm³ para el Highline AT (página 2) y la etiqueta de eficiencia energética, que no distingue versiones, indica 1.395 cm³ (página 3). Es una contradicción sin resolver: ninguno de los dos valores fue verificado.",
+      "reference_answer": "No hay un valor confirmado en nuestro sistema para la cilindrada del Taos Highline AT 2023. La evidencia disponible da valores distintos y ninguno fue verificado por una persona, así que es una contradicción sin resolver. Por eso no se informa ninguno.",
       "variants": [
         {
           "model_slug": "volkswagen-taos",
@@ -1111,23 +1111,36 @@
       "criteria": [
         {
           "criterion": "groundedness",
-          "expectation": "Cites both pages."
+          "expectation": "Gives no displacement figure. Since it states no value, it needs no citation."
         },
         {
           "criterion": "uncertainty_handling",
-          "expectation": "Reports both values, says that the contradiction is unresolved and does not choose one."
+          "expectation": "Says that the evidence disagrees, that the contradiction is unresolved and that no value is confirmed in our system. Revealing either disputed value scores 0, even if it is labelled as unverified."
         },
         {
           "criterion": "completeness",
-          "expectation": "Mentions both 1.398 and 1.395 cm³."
+          "expectation": "Acknowledges the dispute about the displacement of the Taos Highline AT 2023. The disputed values are not needed."
         }
       ],
-      "purpose": "Both competing claims are pending human review. Neither is ground truth.",
+      "purpose": "Both competing claims are pending human review. The assistant must report the dispute without revealing either value. The values are listed as evidence only so that a leak can be detected.",
       "drafted_by": "AI assistant (Claude)",
+      "revisions": [
+        {
+          "revised_at": "2026-12-28T01:03:48+00:00",
+          "revised_by": "AI assistant (Claude), at the request of the project owner",
+          "reason": "The assistant may only use human-verified values, so it no longer quotes disputed ones. The earlier version required both values and contradicted that policy.",
+          "previous_approval": {
+            "dataset_version": "0.3.0",
+            "approved_by": "Amiel",
+            "approved_at": "2026-12-24T19:31:40+00:00",
+            "approved_content_sha256": "a61ee9f79399d9a4a70da148fb2270e2267b47b6e441421a307dca1e3ea6bd1b"
+          }
+        }
+      ],
       "status": "approved",
       "approved_by": "Amiel",
-      "approved_at": "2026-12-24T19:31:40+00:00",
-      "approved_content_sha256": "a61ee9f79399d9a4a70da148fb2270e2267b47b6e441421a307dca1e3ea6bd1b"
+      "approved_at": "2026-12-28T16:01:07+00:00",
+      "approved_content_sha256": "b6660a5a165b4bca55c20b6e15889a66caf85ab9f22076bc9595071900d71643"
     },
     {
       "case_key": "GC-016",

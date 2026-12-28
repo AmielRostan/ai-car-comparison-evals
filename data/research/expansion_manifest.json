@@ -1,0 +1,1878 @@
+{
+  "version": 1,
+  "researched_on": "2026-12-25",
+  "budget": {
+    "currency": "USD",
+    "target": 20000,
+    "minimum": 16000,
+    "maximum": 25000
+  },
+  "blockers": [
+    {
+      "host": "mercadolibre.com.ar",
+      "problem": "Refuses automated visits (403).",
+      "effect": "Its adverts were seen only as search results or as copies on deautos.com."
+    },
+    {
+      "host": "autocosmos.com.ar",
+      "problem": "The address could not be resolved from this computer.",
+      "effect": "Its adverts and catalogue were seen only as search results or as copies on deautos.com."
+    },
+    {
+      "host": "ford.com.ar",
+      "problem": "Refuses automated visits (403).",
+      "effect": "The 2019 Kuga sheet and the July 2022 Territory sheet were not read."
+    },
+    {
+      "host": "chevrolet.com.ar",
+      "problem": "Refuses automated visits (403).",
+      "effect": "No manufacturer sheet for the Tracker."
+    },
+    {
+      "host": "cdn.motor1.com",
+      "problem": "Refuses automated visits (403).",
+      "effect": "A 2021 Tracker sheet was not read."
+    },
+    {
+      "host": "toyotaviola.com.ar",
+      "problem": "Its rules exclude Claude.",
+      "effect": "The dealer copy of the RAV4 catalogue was not opened."
+    },
+    {
+      "host": "autoenaccion.com.ar",
+      "problem": "Its rules exclude Claude.",
+      "effect": "A copy of the 2021 Tracker sheet was not opened."
+    }
+  ],
+  "models": [
+    {
+      "slug": "honda-accord",
+      "name": "Honda Accord",
+      "requested_years": [
+        2017,
+        2026
+      ],
+      "summary": "The 2017 EXL V6 is well documented, but no advert could be opened. The leads mostly ask more than USD 25,000.",
+      "candidates": [
+        {
+          "id": "accord-exl-v6-2017",
+          "generation": "ninth, 2016 facelift",
+          "model_years": [
+            2017
+          ],
+          "engine": "3.5 V6, 280 CV",
+          "transmission": "automatic, 6-speed",
+          "trims": [
+            "EXL V6"
+          ],
+          "evidence": "documented",
+          "source_ids": [
+            "accord-sheet-2016",
+            "accord-launch-2016"
+          ],
+          "recommended": true,
+          "budget": "not_determined",
+          "reason": "The only Accord from 2017 on that may come near the budget. Needs an advert that can be opened."
+        },
+        {
+          "id": "accord-ext-20t",
+          "generation": "tenth",
+          "model_years": [
+            2018,
+            2019
+          ],
+          "engine": "2.0 turbo, 250 CV",
+          "transmission": "automatic, 10-speed",
+          "trims": [
+            "EXT"
+          ],
+          "evidence": "press_only",
+          "source_ids": [
+            "accord-launch-2018"
+          ],
+          "recommended": false,
+          "budget": "not_determined",
+          "reason": "A different generation, engine and gearbox. The leads ask USD 31,500 or more. No 2018 car was seen."
+        }
+      ],
+      "listings": [],
+      "leads": [
+        {
+          "url": "https://autos.mercadolibre.com.ar/honda/accord/honda-accord-v6-2017",
+          "summary": "2017 EXL V6 adverts at about USD 29,000 to 32,000, one at USD 23,000 with 141,000 km and one at USD 16,000 with 160,000 km.",
+          "why_unverified": "Seen only in a search result. The site refuses automated visits, so the advert was not opened. The USD 16,000 price is far below the rest and may be a down payment."
+        },
+        {
+          "url": "https://listado.mercadolibre.com.ar/accord-2017",
+          "summary": "More 2017 V6 adverts in the same price range.",
+          "why_unverified": "Seen only in a search result. The site refuses automated visits, so the advert was not opened."
+        }
+      ],
+      "rejected": [],
+      "sources": [
+        {
+          "id": "accord-sheet-2016",
+          "kind": "manufacturer_document",
+          "title": "Honda Accord EXL V6 AT - Ficha técnica",
+          "publisher": "Honda",
+          "url": "https://www.megautos.com/wp-content/uploads/2016/10/Ficha-tecnica-nuevo-Accord.pdf",
+          "published": "2016-10-05",
+          "published_basis": "creation date in the PDF",
+          "market": "AR",
+          "market_basis": "Carried by an Argentine launch article",
+          "covers": "EXL V6 3.5, automatic",
+          "file_name": "research/honda_accord_exl_v6_2016-10.pdf",
+          "sha256": "371b72f8477e1042dc2928f2a3d0e28073a119b393a638a84221d4de820e9fa7"
+        },
+        {
+          "id": "accord-launch-2016",
+          "kind": "press_article",
+          "title": "El nuevo Honda Accord ya está en la Argentina",
+          "publisher": "Parabrisas",
+          "url": "https://parabrisas.perfil.com/noticias/noticias/2016-10-24-el-nuevo-honda-accord-ya-esta-en-la-argentina.phtml",
+          "published": "2016-10-24",
+          "published_basis": "date shown on the article",
+          "market": "AR",
+          "market_basis": "Argentine publisher writing about the local launch",
+          "covers": "EXL V6 3.5, automatic 6-speed"
+        },
+        {
+          "id": "accord-launch-2018",
+          "kind": "press_article",
+          "title": "Honda lanza el nuevo Accord",
+          "publisher": "Autoweb",
+          "url": "https://www.autoweb.com.ar/2018/10/18/honda-lanza-el-nuevo-accord/",
+          "published": "2018-10-18",
+          "published_basis": "date shown on the article",
+          "market": "AR",
+          "market_basis": "Argentine publisher writing about the local launch",
+          "covers": "EXT 2.0 turbo, automatic 10-speed"
+        }
+      ],
+      "conflicts": [
+        "Some sources give the 2.0 turbo 252 hp, a United States figure. The Argentine launch articles say 250 CV."
+      ],
+      "gaps": [
+        "No advert could be opened for any 2017 or later Accord.",
+        "No manufacturer sheet for the 2.0 turbo: the link found returns an image.",
+        "The V6 sheet gives no fuel type, seat count, performance or fuel consumption."
+      ],
+      "next_steps": [
+        "Open the Mercado Libre pages in a browser and record two or three full-price V6 adverts.",
+        "Decide whether the Accord stays in scope if every V6 asks more than USD 25,000."
+      ]
+    },
+    {
+      "slug": "honda-cr-v",
+      "name": "Honda CR-V",
+      "requested_years": [
+        2016,
+        2018
+      ],
+      "summary": "The 2016-2017 2.4 LX 2WD is the realistic choice. The 2018 1.5 turbo is a new generation and the leads are over budget.",
+      "candidates": [
+        {
+          "id": "crv-lx-2016",
+          "generation": "fourth, 2016 facelift",
+          "model_years": [
+            2016,
+            2017
+          ],
+          "engine": "2.4, 175 CV",
+          "transmission": "automatic, CVT",
+          "trims": [
+            "LX 2WD"
+          ],
+          "evidence": "documented",
+          "source_ids": [
+            "crv-sheet-2016",
+            "crv-launch-2016"
+          ],
+          "recommended": true,
+          "budget": "not_determined",
+          "reason": "Lowest price in the range and an exact Argentine sheet for 2016."
+        },
+        {
+          "id": "crv-ext-2018",
+          "generation": "fifth",
+          "model_years": [
+            2018
+          ],
+          "engine": "1.5 turbo, 190 CV",
+          "transmission": "automatic, CVT",
+          "trims": [
+            "EXT AWD"
+          ],
+          "evidence": "documented",
+          "source_ids": [
+            "crv-sheet-2018",
+            "crv-launch-2018",
+            "crv-test-2018"
+          ],
+          "recommended": false,
+          "budget": "not_determined",
+          "reason": "Well documented, but the leads ask USD 26,500 or more."
+        },
+        {
+          "id": "crv-exl-2016",
+          "generation": "fourth, 2016 facelift",
+          "model_years": [
+            2016
+          ],
+          "engine": "2.4, 175 CV",
+          "transmission": "automatic, CVT",
+          "trims": [
+            "EX-L 4WD"
+          ],
+          "evidence": "unresolved",
+          "source_ids": [],
+          "recommended": false,
+          "budget": "above",
+          "reason": "One advert only. No Argentine document for this trim was found."
+        }
+      ],
+      "listings": [
+        {
+          "url": "https://www.rosariogarage.com/index.php?action=carro/showProduct&itmId=5931105&rbrId=109",
+          "site": "rosariogarage.com",
+          "candidate_id": "crv-lx-2016",
+          "page_kind": "individual_listing",
+          "price_basis": "full_asking_price",
+          "market": "AR",
+          "advertised_title": "Honda crv - Crv 4x2",
+          "advertised_year": 2017,
+          "advertised_transmission": "Automático",
+          "asking_price": 27000000,
+          "currency": "ARS",
+          "odometer_km": 143000,
+          "location": "Rosario, Santa Fe",
+          "captured_at": "2026-12-25",
+          "confidence": "medium",
+          "note": "The advert does not name the trim; 4x2 is consistent with LX."
+        },
+        {
+          "url": "https://deautos.com/auto/honda-cr-v-2017-santa-rosa-7101c5",
+          "site": "deautos.com",
+          "candidate_id": "crv-lx-2016",
+          "page_kind": "individual_listing",
+          "price_basis": "full_asking_price",
+          "market": "AR",
+          "advertised_title": "Honda Cr-v 2017 2.4 Lx 2wd 175cv Cvt",
+          "advertised_year": 2017,
+          "advertised_trim": "LX 2WD",
+          "advertised_engine": "2.4, 175 CV",
+          "advertised_transmission": "Automática",
+          "asking_price": 31000000,
+          "currency": "ARS",
+          "odometer_km": 131000,
+          "location": "Santa Rosa, La Pampa",
+          "captured_at": "2026-12-25",
+          "confidence": "low",
+          "republished_from": "https://auto.mercadolibre.com.ar/MLA-3777302700-honda-cr-v-24-lx-2wd-175cv-cvt-_JM"
+        },
+        {
+          "url": "https://deautos.com/auto/honda-cr-v-2016-parana-61b593",
+          "site": "deautos.com",
+          "candidate_id": "crv-lx-2016",
+          "page_kind": "individual_listing",
+          "price_basis": "full_asking_price",
+          "market": "AR",
+          "advertised_title": "Honda Cr-v 2016 2.4 Lx 2wd 175cv Cvt",
+          "advertised_year": 2016,
+          "advertised_trim": "LX 2WD",
+          "advertised_engine": "2.4, 175 CV",
+          "advertised_transmission": "Automática",
+          "asking_price": 31000000,
+          "currency": "ARS",
+          "odometer_km": 170000,
+          "location": "Paraná, Entre Ríos",
+          "captured_at": "2026-12-25",
+          "confidence": "low",
+          "republished_from": "https://auto.mercadolibre.com.ar/MLA-2148289835-honda-cr-v-24-lx-2wd-175cv-cvt-_JM"
+        },
+        {
+          "url": "https://deautos.com/auto/honda-cr-v-2016-san-clemente-cfc7f1",
+          "site": "deautos.com",
+          "candidate_id": "crv-exl-2016",
+          "page_kind": "individual_listing",
+          "price_basis": "full_asking_price",
+          "market": "AR",
+          "advertised_title": "Honda Cr-v 2016 2.4 Ex-l 4wd 175cv Cvt",
+          "advertised_year": 2016,
+          "advertised_trim": "EX-L 4WD",
+          "advertised_engine": "2.4, 175 CV",
+          "advertised_transmission": "Automática",
+          "asking_price": 29000,
+          "currency": "USD",
+          "odometer_km": 72000,
+          "location": "San Clemente, Buenos Aires",
+          "captured_at": "2026-12-25",
+          "confidence": "low",
+          "republished_from": "https://auto.mercadolibre.com.ar/MLA-4191476748-honda-cr-v-24-ex-l-4wd-175cv-cvt-_JM"
+        }
+      ],
+      "leads": [
+        {
+          "url": "https://autos.mercadolibre.com.ar/honda/cr-v/2018/",
+          "summary": "2018 adverts at about USD 26,500 to 37,000.",
+          "why_unverified": "Seen only in a search result. The site refuses automated visits, so the advert was not opened."
+        }
+      ],
+      "rejected": [
+        {
+          "url": "https://deautos.com/auto/honda-cr-v-2016-santiago-del-estero-204ef3",
+          "reason": "USD 25,000 with 25,900 km. The advert says 185 CV and a conventional automatic, which is the engine before the 2016 change to 175 CV and CVT. Year, version or mileage may be wrong."
+        },
+        {
+          "url": "https://www.rosariogarage.com/index.php?action=carro/showProduct&itmId=5298718&rbrId=109",
+          "reason": "2017 2.4 LX with 80,000 km, but no price is shown."
+        }
+      ],
+      "sources": [
+        {
+          "id": "crv-sheet-2016",
+          "kind": "manufacturer_document",
+          "title": "Honda CR-V 2016 - Ficha técnica",
+          "publisher": "Honda",
+          "url": "https://motormagazine.com.ar/wp-content/uploads/2016/01/Ficha-T%C3%A9cnica-Honda-CR-V-2016.pdf",
+          "published": "2015-12-15",
+          "published_basis": "creation date in the PDF",
+          "market": "AR",
+          "market_basis": "Carried by an Argentine launch article",
+          "covers": "LX 2WD 2.4, CVT",
+          "file_name": "research/honda_crv_lx_2016.pdf",
+          "sha256": "171cf26a0bc47750bb5b6a4a2903c0e5558e4eac3236ffeb53b4deee1b9c89ed"
+        },
+        {
+          "id": "crv-launch-2016",
+          "kind": "press_article",
+          "title": "La Honda CR-V 2016 ya se vende en Argentina",
+          "publisher": "Motor Magazine",
+          "url": "https://motormagazine.com.ar/la-honda-cr-v-2016-ya-se-vende-en-argentina/",
+          "published": "2016-01",
+          "published_basis": "upload folder of the attached sheet",
+          "market": "AR",
+          "market_basis": "Argentine publisher writing about the local launch",
+          "covers": "LX 2WD 2.4, CVT"
+        },
+        {
+          "id": "crv-sheet-2018",
+          "kind": "manufacturer_document",
+          "title": "Honda New CR-V EXT AWD - Ficha técnica",
+          "publisher": "Honda",
+          "url": "http://www.cosasdeautos.com.ar/wp-content/uploads/2018/03/FichaTecnica-Honda-CR-V.pdf",
+          "published": "2018-03",
+          "published_basis": "upload folder of the file",
+          "market": "AR",
+          "market_basis": "Carried by an Argentine launch article",
+          "covers": "EXT AWD 1.5 turbo, CVT",
+          "file_name": "research/honda_crv_ext_2018-03.pdf",
+          "sha256": "3fc681289bb26564d9612153212b2b717808e27b7fd4d6820a90dd0e1f59c876"
+        },
+        {
+          "id": "crv-launch-2018",
+          "kind": "press_article",
+          "title": "Argentina: Honda lanza la nueva CR-V en una sola versión EXT AWD",
+          "publisher": "Cosas de Autos",
+          "url": "https://www.cosasdeautos.com.ar/2018/03/argentina-honda-lanza-la-nueva-cr-v-en-una-sola-version-ext-awd-a-us-57-200/",
+          "published": "2018-03-14",
+          "published_basis": "date shown on the article",
+          "market": "AR",
+          "market_basis": "Argentine publisher writing about the local launch",
+          "covers": "EXT AWD 1.5 turbo"
+        },
+        {
+          "id": "crv-test-2018",
+          "kind": "press_article",
+          "title": "Honda CR-V EXT 1.5 AT",
+          "publisher": "Auto Test",
+          "url": "https://autotest.com.ar/pruebas/honda-cr-v-ext-1-5-at/",
+          "published": "2018-05-10",
+          "published_basis": "date shown on the article",
+          "market": "AR",
+          "market_basis": "Argentine magazine testing the local version",
+          "covers": "EXT AWD 1.5 turbo"
+        }
+      ],
+      "conflicts": [
+        "Boot volumes are not comparable: the 2016 sheet says 1000 litres without a method, the 2018 sheet says 646 litres to the load cover."
+      ],
+      "gaps": [
+        "The 2016 sheet does not say whether 2017 cars are the same.",
+        "No Argentine document for the EX-L 4WD.",
+        "Neither sheet gives performance or fuel consumption."
+      ],
+      "next_steps": [
+        "Confirm that the 2016 sheet applies to 2017 cars.",
+        "Tell buyers that the 2016 LX sheet lists no stability control. The launch article says it has none.",
+        "Ask sellers for the exact trim; two adverts do not state it clearly."
+      ]
+    },
+    {
+      "slug": "ford-kuga",
+      "name": "Ford Kuga",
+      "requested_years": [
+        2017,
+        2019
+      ],
+      "summary": "One engine for the whole range and an exact Argentine sheet. Several adverts, all priced in pesos.",
+      "candidates": [
+        {
+          "id": "kuga-sel-2017",
+          "generation": "second, facelift of December 2016",
+          "model_years": [
+            2017,
+            2018,
+            2019
+          ],
+          "engine": "2.0 EcoBoost, 240 CV",
+          "transmission": "automatic, 6-speed",
+          "trims": [
+            "SEL"
+          ],
+          "evidence": "documented",
+          "source_ids": [
+            "kuga-sheet-2016",
+            "kuga-launch-2016",
+            "kuga-test-sel"
+          ],
+          "recommended": true,
+          "budget": "not_determined",
+          "reason": "Most adverts and the lowest prices of the range."
+        },
+        {
+          "id": "kuga-sel-awd-2017",
+          "generation": "second, facelift of December 2016",
+          "model_years": [
+            2017,
+            2018,
+            2019
+          ],
+          "engine": "2.0 EcoBoost, 240 CV",
+          "transmission": "automatic, 6-speed",
+          "trims": [
+            "SEL AWD"
+          ],
+          "evidence": "documented",
+          "source_ids": [
+            "kuga-sheet-2016"
+          ],
+          "recommended": false,
+          "budget": "not_determined",
+          "reason": "Same car with all-wheel drive."
+        },
+        {
+          "id": "kuga-titanium-2017",
+          "generation": "second, facelift of December 2016",
+          "model_years": [
+            2017,
+            2018,
+            2019
+          ],
+          "engine": "2.0 EcoBoost, 240 CV",
+          "transmission": "automatic, 6-speed",
+          "trims": [
+            "TITANIUM"
+          ],
+          "evidence": "documented",
+          "source_ids": [
+            "kuga-sheet-2016",
+            "kuga-test-titanium"
+          ],
+          "recommended": false,
+          "budget": "not_determined",
+          "reason": "Adds automatic emergency braking, a camera and leather. Always all-wheel drive."
+        }
+      ],
+      "listings": [
+        {
+          "url": "https://deautos.com/auto/ford-kuga-2017-san-miguel-de-tucuman-4cfbc1",
+          "site": "deautos.com",
+          "candidate_id": "kuga-sel-2017",
+          "page_kind": "individual_listing",
+          "price_basis": "full_asking_price",
+          "market": "AR",
+          "advertised_title": "Ford Kuga 2017 2.0 4x2 Sel Ecoboost At",
+          "advertised_year": 2017,
+          "advertised_trim": "SEL 4x2",
+          "advertised_engine": "2.0 EcoBoost",
+          "advertised_transmission": "Automática",
+          "asking_price": 20485000,
+          "currency": "ARS",
+          "odometer_km": 98000,
+          "location": "San Miguel de Tucumán, Tucumán",
+          "captured_at": "2026-12-25",
+          "confidence": "low",
+          "republished_from": "https://auto.mercadolibre.com.ar/MLA-4079753402-ford-kuga-20-4x2-sel-ecoboost-at-_JM"
+        },
+        {
+          "url": "https://deautos.com/auto/ford-kuga-2017-cordoba-729b56",
+          "site": "deautos.com",
+          "candidate_id": "kuga-sel-2017",
+          "page_kind": "individual_listing",
+          "price_basis": "full_asking_price",
+          "market": "AR",
+          "advertised_title": "Ford Kuga 2017 KUGA 2.0 SEL 4X2 AUT L/17",
+          "advertised_year": 2017,
+          "advertised_trim": "SEL 4x2",
+          "advertised_engine": "2.0",
+          "advertised_transmission": "Automática",
+          "asking_price": 24000000,
+          "currency": "ARS",
+          "odometer_km": 90000,
+          "location": "Córdoba",
+          "captured_at": "2026-12-25",
+          "confidence": "low",
+          "republished_from": "https://www.autocosmos.com.ar/auto/usado/ford/kuga/kuga-20-sel------4x2-aut-----l17/35886fdb34694d3cb726568d285de426"
+        },
+        {
+          "url": "https://www.rosariogarage.com/index.php?action=carro/showProduct&itmId=5796698&rbrId=107",
+          "site": "rosariogarage.com",
+          "page_kind": "individual_listing",
+          "price_basis": "full_asking_price",
+          "market": "AR",
+          "advertised_title": "UNICA MANO - KUGA 2.0 SEL",
+          "advertised_year": 2019,
+          "advertised_trim": "SEL",
+          "advertised_engine": "2.0",
+          "advertised_transmission": "Automático",
+          "asking_price": 22000000,
+          "currency": "ARS",
+          "location": "Rosario, Santa Fe",
+          "captured_at": "2026-12-25",
+          "confidence": "medium",
+          "note": "Mileage not given. The advert does not say 4x2 or 4x4."
+        },
+        {
+          "url": "https://deautos.com/auto/ford-kuga-2017-neuquen-2c856b",
+          "site": "deautos.com",
+          "candidate_id": "kuga-sel-awd-2017",
+          "page_kind": "individual_listing",
+          "price_basis": "full_asking_price",
+          "market": "AR",
+          "advertised_title": "Ford Kuga 2017 2.0 Sel At 4x4",
+          "advertised_year": 2017,
+          "advertised_trim": "SEL 4x4",
+          "advertised_engine": "2.0",
+          "advertised_transmission": "Automática",
+          "asking_price": 28000000,
+          "currency": "ARS",
+          "odometer_km": 97000,
+          "location": "Neuquén",
+          "captured_at": "2026-12-25",
+          "confidence": "low",
+          "republished_from": "https://auto.mercadolibre.com.ar/MLA-4215446416-ford-kuga-20-sel-at-4x4-_JM"
+        },
+        {
+          "url": "https://deautos.com/auto/ford-kuga-2018-resistencia-54e357",
+          "site": "deautos.com",
+          "candidate_id": "kuga-titanium-2017",
+          "page_kind": "individual_listing",
+          "price_basis": "full_asking_price",
+          "market": "AR",
+          "advertised_title": "Ford Kuga 2018 2.0 Titanium At Awd",
+          "advertised_year": 2018,
+          "advertised_trim": "Titanium AWD",
+          "advertised_engine": "2.0",
+          "advertised_transmission": "Automática",
+          "asking_price": 30000000,
+          "currency": "ARS",
+          "odometer_km": 91000,
+          "location": "Resistencia, Chaco",
+          "captured_at": "2026-12-25",
+          "confidence": "low",
+          "republished_from": "https://auto.mercadolibre.com.ar/MLA-4188382542-ford-kuga-20-titanium-at-awd-_JM"
+        }
+      ],
+      "leads": [
+        {
+          "url": "https://autos.mercadolibre.com.ar/ford/kuga/2018/",
+          "summary": "2018 Titanium adverts at about USD 14,000 to 27,000 and SEL at about USD 16,500 to 19,000.",
+          "why_unverified": "Seen only in a search result. The site refuses automated visits, so the advert was not opened."
+        }
+      ],
+      "rejected": [
+        {
+          "url": "https://deautos.com/auto/ford-kuga-2017-necochea-a9a376",
+          "reason": "Says 1.6 turbo 4x4. Parabrisas reports that Ford had stopped selling the 1.6 here, so the year or engine is wrong, or it is an older car."
+        },
+        {
+          "url": "https://www.rosariogarage.com/index.php?action=carro/showProduct&itmId=5910264&rbrId=107",
+          "reason": "2019 SEL. The text claims 185 CV and a 7-speed dual clutch; the Argentine sheet says 240 CV and a 6-speed automatic."
+        }
+      ],
+      "sources": [
+        {
+          "id": "kuga-sheet-2016",
+          "kind": "manufacturer_document",
+          "title": "Ford Kuga - Características y especificaciones",
+          "publisher": "Ford",
+          "url": "https://www.megautos.com/wp-content/uploads/2016/12/Ficha-Nuevo-Kuga.pdf",
+          "published": "2016-12-15",
+          "published_basis": "creation date in the PDF",
+          "market": "AR",
+          "market_basis": "Carried by an Argentine launch article",
+          "covers": "SEL, SEL AWD, TITANIUM; 2.0 EcoBoost, automatic 6-speed",
+          "file_name": "research/ford_kuga_2016-12.pdf",
+          "sha256": "5ecbea65a4a4199b7ff85dcb739cfb459a749fbe3ce69fdbc1489b8a5b17c3ab"
+        },
+        {
+          "id": "kuga-launch-2016",
+          "kind": "press_article",
+          "title": "Ford renovó la Kuga en Argentina",
+          "publisher": "Mega Autos",
+          "url": "https://www.megautos.com/nueva-ford-kuga-argentina/",
+          "published": "2016-12-20",
+          "published_basis": "date shown on the article",
+          "market": "AR",
+          "market_basis": "Argentine publisher writing about the local launch",
+          "covers": "SEL, SEL AWD, TITANIUM"
+        },
+        {
+          "id": "kuga-test-titanium",
+          "kind": "press_article",
+          "title": "Ford Kuga 2.0 Titanium",
+          "publisher": "Parabrisas",
+          "url": "https://parabrisas.perfil.com/noticias/test/2017-04-04-ford-kuga-2-0-titanium.phtml",
+          "published": "2017-04-04",
+          "published_basis": "date shown on the article",
+          "market": "AR",
+          "market_basis": "Argentine magazine testing the local version",
+          "covers": "TITANIUM"
+        },
+        {
+          "id": "kuga-test-sel",
+          "kind": "press_article",
+          "title": "Ford Kuga SEL 4X2",
+          "publisher": "Parabrisas",
+          "url": "https://parabrisas.perfil.com/noticias/test/2018-11-13-ford-kuga-sel-4x2.phtml",
+          "published": "2018-11-13",
+          "published_basis": "date shown on the article",
+          "market": "AR",
+          "market_basis": "Argentine magazine testing the local version",
+          "covers": "SEL 4x2"
+        }
+      ],
+      "conflicts": [
+        "Torque: the Ford sheet says 360 Nm and Parabrisas agrees (36,7 kgm). Another site says 380 Nm."
+      ],
+      "gaps": [
+        "Ford has a 2019 sheet, but its site refuses automated visits, so changes for 2019 are unknown.",
+        "The sheet gives no exact displacement, performance or fuel consumption."
+      ],
+      "next_steps": [
+        "Download the 2019 Ford sheet in a browser and compare it with this one.",
+        "Check whether SEL cars really lack a rear camera and emergency braking; the sheet says so."
+      ]
+    },
+    {
+      "slug": "volkswagen-vento-gli",
+      "name": "Volkswagen Vento GLI",
+      "requested_years": [
+        2016,
+        2018
+      ],
+      "summary": "Two adverts in dollars are inside the budget. The specifications come only from the press.",
+      "candidates": [
+        {
+          "id": "vento-gli-dsg-2016",
+          "generation": "sixth-generation Jetta body (2016-2018)",
+          "model_years": [
+            2016,
+            2017,
+            2018
+          ],
+          "engine": "2.0 TSI, 211 CV",
+          "transmission": "DSG, 6-speed",
+          "trims": [
+            "GLI"
+          ],
+          "evidence": "press_only",
+          "source_ids": [
+            "vento-launch-2016",
+            "vento-test-2017"
+          ],
+          "recommended": true,
+          "budget": "supported",
+          "reason": "Inside the budget, but the car at USD 23,000 has a modified engine."
+        },
+        {
+          "id": "vento-gli-mt-2016",
+          "generation": "sixth-generation Jetta body (2016-2018)",
+          "model_years": [
+            2016,
+            2017,
+            2018
+          ],
+          "engine": "2.0 TSI, 211 CV",
+          "transmission": "manual, 6-speed",
+          "trims": [
+            "GLI"
+          ],
+          "evidence": "press_only",
+          "source_ids": [
+            "vento-launch-2016"
+          ],
+          "recommended": false,
+          "budget": "supported",
+          "reason": "Inside the budget. The advert says the engine is standard, but exhaust and springs are not."
+        }
+      ],
+      "listings": [
+        {
+          "url": "https://www.rosariogarage.com/index.php?action=carro/showProduct&itmId=5807227&rbrId=107",
+          "site": "rosariogarage.com",
+          "candidate_id": "vento-gli-dsg-2016",
+          "page_kind": "individual_listing",
+          "price_basis": "full_asking_price",
+          "market": "AR",
+          "advertised_title": "Volkswagen Vento GLI",
+          "advertised_year": 2017,
+          "advertised_trim": "GLI",
+          "advertised_transmission": "Automático",
+          "asking_price": 23000,
+          "currency": "USD",
+          "odometer_km": 97000,
+          "location": "Rosario, Santa Fe",
+          "captured_at": "2026-12-25",
+          "confidence": "medium",
+          "note": "The advert says the engine and DSG are remapped to 286 hp, so factory figures do not apply to this car."
+        },
+        {
+          "url": "https://www.rosariogarage.com/index.php?action=carro/showProduct&itmId=5485566&rbrId=107",
+          "site": "rosariogarage.com",
+          "candidate_id": "vento-gli-mt-2016",
+          "page_kind": "individual_listing",
+          "price_basis": "full_asking_price",
+          "market": "AR",
+          "advertised_title": "Volkswagen Vento GLI 2016",
+          "advertised_year": 2016,
+          "advertised_trim": "GLI",
+          "advertised_transmission": "Manual",
+          "asking_price": 22500,
+          "currency": "USD",
+          "odometer_km": 74500,
+          "location": "Rosario, Santa Fe",
+          "captured_at": "2026-12-25",
+          "confidence": "medium",
+          "note": "The advert lists a 3 inch exhaust, a blow-off valve and lowering springs, with a standard engine."
+        },
+        {
+          "url": "https://www.rosariogarage.com/index.php?action=carro/showProduct&itmId=5922465&rbrId=107",
+          "site": "rosariogarage.com",
+          "candidate_id": "vento-gli-dsg-2016",
+          "page_kind": "individual_listing",
+          "price_basis": "full_asking_price",
+          "market": "AR",
+          "advertised_title": "volkswagen vento gli",
+          "advertised_year": 2018,
+          "advertised_trim": "GLI",
+          "advertised_engine": "2.0 TSI, 211 hp",
+          "advertised_transmission": "Automático",
+          "asking_price": 27200,
+          "currency": "USD",
+          "odometer_km": 150000,
+          "location": "Bustinza, Santa Fe",
+          "captured_at": "2026-12-25",
+          "confidence": "medium"
+        },
+        {
+          "url": "https://www.rosariogarage.com/index.php?action=carro/showProduct&itmId=5945914&rbrId=107",
+          "site": "rosariogarage.com",
+          "candidate_id": "vento-gli-dsg-2016",
+          "page_kind": "individual_listing",
+          "price_basis": "full_asking_price",
+          "market": "AR",
+          "advertised_title": "Vento gli inmaculado para exigentes permuto",
+          "advertised_year": 2017,
+          "advertised_trim": "GLI",
+          "advertised_transmission": "Automático",
+          "asking_price": 35000000,
+          "currency": "ARS",
+          "location": "Rosario, Santa Fe",
+          "captured_at": "2026-12-25",
+          "confidence": "medium",
+          "note": "Mileage not given. The advert says 'stg2', a modified engine."
+        }
+      ],
+      "leads": [
+        {
+          "url": "https://www.autocosmos.com.ar/auto/usado/volkswagen/vento-gli",
+          "summary": "2017 GLI DSG at USD 22,400 with 145,000 km, Puerto Madero.",
+          "why_unverified": "Seen only in a search result. The site could not be reached from this computer."
+        },
+        {
+          "url": "https://listado.mercadolibre.com.ar/vento-gli",
+          "summary": "2017 and 2018 GLI adverts at about USD 21,500 to 29,990.",
+          "why_unverified": "Seen only in a search result. The site refuses automated visits, so the advert was not opened."
+        }
+      ],
+      "rejected": [
+        {
+          "url": "https://deautos.com/auto/volkswagen-vento-2018-general-pico-5b9e8d",
+          "reason": "A 1.4 TSI Highline, not a GLI."
+        }
+      ],
+      "sources": [
+        {
+          "id": "vento-launch-2016",
+          "kind": "press_article",
+          "title": "El Volkswagen Vento GLI ya se vende en Argentina",
+          "publisher": "16 Válvulas",
+          "url": "https://www.16valvulas.com.ar/el-volkswagen-vento-gli-ya-se-vende-en-argentina/",
+          "published": "2016-06-07",
+          "published_basis": "date shown on the article",
+          "market": "AR",
+          "market_basis": "Argentine publisher writing about the local launch",
+          "covers": "GLI, manual and DSG"
+        },
+        {
+          "id": "vento-test-2017",
+          "kind": "press_article",
+          "title": "Volkswagen Vento GLI",
+          "publisher": "Parabrisas",
+          "url": "https://parabrisas.perfil.com/noticias/test/2017-04-04-test-volkswagen-vento-gli.phtml",
+          "published": "2017-04-04",
+          "published_basis": "date shown on the article",
+          "market": "AR",
+          "market_basis": "Argentine magazine testing the local version",
+          "covers": "GLI"
+        },
+        {
+          "id": "vento-test-later",
+          "kind": "press_article",
+          "title": "Volkswagen Vento GLI Test Drive",
+          "publisher": "Auto Test",
+          "url": "https://autotest.com.ar/pruebas/volkswagen-vento-gli-ficha-tecnica-fotos/",
+          "published": "2023-09-02",
+          "published_basis": "date shown on the article",
+          "market": "AR",
+          "market_basis": "Argentine magazine testing the local version",
+          "covers": "The later 230 CV GLI. Use it only to tell the generations apart",
+          "note": "Confirms that the first GLI of 2016 had 211 CV."
+        }
+      ],
+      "conflicts": [
+        "Some sites give 230 CV and 350 Nm for 2017. Those are figures of the later generation: the launch article and the 2017 test both say 211 CV, and the launch article 280 Nm."
+      ],
+      "gaps": [
+        "No Volkswagen sheet for the 2016-2018 GLI was found.",
+        "No standard, unmodified DSG car was found inside the budget."
+      ],
+      "next_steps": [
+        "Look for the Volkswagen Argentina sheet of 2016-2018.",
+        "Add a rule or a warning for modified cars, common in this model."
+      ]
+    },
+    {
+      "slug": "toyota-rav4",
+      "name": "Toyota RAV4",
+      "requested_years": [
+        2016,
+        2018
+      ],
+      "summary": "The 2.0 TX 4x2 is the closest to the budget. The only advert in dollars is a VX just above USD 25,000.",
+      "candidates": [
+        {
+          "id": "rav4-tx-4x2",
+          "generation": "fourth, 2016 facelift",
+          "model_years": [
+            2016,
+            2017,
+            2018
+          ],
+          "engine": "2.0, 146 CV",
+          "transmission": "automatic, CVT",
+          "trims": [
+            "TX 4x2"
+          ],
+          "evidence": "press_only",
+          "source_ids": [
+            "rav4-launch-2016",
+            "rav4-versions-2016"
+          ],
+          "recommended": true,
+          "budget": "not_determined",
+          "reason": "Lowest prices of the range, all in pesos."
+        },
+        {
+          "id": "rav4-vx-4x2",
+          "generation": "fourth, 2016 facelift",
+          "model_years": [
+            2016,
+            2017,
+            2018
+          ],
+          "engine": "2.0, 146 CV",
+          "transmission": "automatic, CVT",
+          "trims": [
+            "VX 4x2"
+          ],
+          "evidence": "press_only",
+          "source_ids": [
+            "rav4-launch-2016",
+            "rav4-versions-2016"
+          ],
+          "recommended": false,
+          "budget": "above",
+          "reason": "Seven airbags instead of three, but USD 25,500 in the one advert in dollars."
+        },
+        {
+          "id": "rav4-25-4x4",
+          "generation": "fourth, 2016 facelift",
+          "model_years": [
+            2016,
+            2017,
+            2018
+          ],
+          "engine": "2.5, 180 CV",
+          "transmission": "automatic, 6-speed",
+          "trims": [
+            "TX 4x4",
+            "VX 4x4"
+          ],
+          "evidence": "press_only",
+          "source_ids": [
+            "rav4-launch-2016",
+            "rav4-versions-2016"
+          ],
+          "recommended": false,
+          "budget": "not_determined",
+          "reason": "A different engine and gearbox. No clean advert was found."
+        }
+      ],
+      "listings": [
+        {
+          "url": "https://deautos.com/auto/toyota-rav4-2016-salta-9c8c2d",
+          "site": "deautos.com",
+          "candidate_id": "rav4-tx-4x2",
+          "page_kind": "individual_listing",
+          "price_basis": "full_asking_price",
+          "market": "AR",
+          "advertised_title": "Toyota RAV4 2016 2.0 4x2 Tx Cvt",
+          "advertised_year": 2016,
+          "advertised_trim": "TX 4x2",
+          "advertised_engine": "2.0",
+          "advertised_transmission": "Automática",
+          "asking_price": 28900000,
+          "currency": "ARS",
+          "odometer_km": 181940,
+          "location": "Salta",
+          "captured_at": "2026-12-25",
+          "confidence": "low",
+          "republished_from": "https://auto.mercadolibre.com.ar/MLA-4036039022-toyota-rav4-20-4x2-tx-cvt-_JM"
+        },
+        {
+          "url": "https://deautos.com/auto/toyota-rav4-2018-san-miguel-de-tucuman-cc2cff",
+          "site": "deautos.com",
+          "candidate_id": "rav4-tx-4x2",
+          "page_kind": "individual_listing",
+          "price_basis": "full_asking_price",
+          "market": "AR",
+          "advertised_title": "Toyota RAV4 2018 4x2 Tx Rav4 4x2 Tx",
+          "advertised_year": 2018,
+          "advertised_trim": "TX 4x2",
+          "asking_price": 28210000,
+          "currency": "ARS",
+          "odometer_km": 175100,
+          "location": "San Miguel de Tucumán, Tucumán",
+          "captured_at": "2026-12-25",
+          "confidence": "low",
+          "republished_from": "https://auto.mercadolibre.com.ar/MLA-2102884707-toyota-rav4-4x2-tx-_JM"
+        },
+        {
+          "url": "https://deautos.com/auto/toyota-rav4-2017-resistencia-0cae8e",
+          "site": "deautos.com",
+          "candidate_id": "rav4-vx-4x2",
+          "page_kind": "individual_listing",
+          "price_basis": "full_asking_price",
+          "market": "AR",
+          "advertised_title": "Toyota RAV4 2017 2.0 Vx Cvt",
+          "advertised_year": 2017,
+          "advertised_trim": "VX",
+          "advertised_engine": "2.0",
+          "advertised_transmission": "Automática",
+          "asking_price": 25500,
+          "currency": "USD",
+          "odometer_km": 98000,
+          "location": "Resistencia, Chaco",
+          "captured_at": "2026-12-25",
+          "confidence": "low",
+          "republished_from": "https://auto.mercadolibre.com.ar/MLA-4170799658-toyota-rav4-20-vx-cvt-_JM"
+        },
+        {
+          "url": "https://deautos.com/auto/toyota-rav4-2016-ushuaia-585110",
+          "site": "deautos.com",
+          "candidate_id": "rav4-vx-4x2",
+          "page_kind": "individual_listing",
+          "price_basis": "full_asking_price",
+          "market": "AR",
+          "advertised_title": "Toyota RAV4 2016 2.0 4x2 Vx Cvt",
+          "advertised_year": 2016,
+          "advertised_trim": "VX 4x2",
+          "advertised_engine": "2.0",
+          "advertised_transmission": "Automática",
+          "asking_price": 32000000,
+          "currency": "ARS",
+          "odometer_km": 105000,
+          "location": "Ushuaia, Tierra del Fuego",
+          "captured_at": "2026-12-25",
+          "confidence": "low",
+          "republished_from": "https://auto.mercadolibre.com.ar/MLA-2291901581-toyota-rav4-20-4x2-vx-cvt-_JM"
+        }
+      ],
+      "leads": [
+        {
+          "url": "https://www.kavak.com/ar/usados/toyota/rav4/2018",
+          "summary": "2018 RAV4 on sale at a dealer.",
+          "why_unverified": "Seen only in a search result; the page lists several cars."
+        }
+      ],
+      "rejected": [
+        {
+          "url": "https://deautos.com/auto/toyota-rav4-2017-santa-rosa-d67f77",
+          "reason": "The page says 2.5 4x4 VX, the address of the original advert says 2.0 4x2 TX."
+        },
+        {
+          "url": "https://deautos.com/auto/toyota-rav4-2017-corrientes-dd92f4",
+          "reason": "Same mileage and price as a 2018 advert in the same city: probably one car with two different years."
+        },
+        {
+          "url": "https://deautos.com/auto/toyota-rav4-2018-corrientes-b1f926",
+          "reason": "Same mileage and price as a 2017 advert in the same city: probably one car with two different years."
+        }
+      ],
+      "sources": [
+        {
+          "id": "rav4-equipment-2016",
+          "kind": "manufacturer_document",
+          "title": "Nueva RAV4 - Equipamiento",
+          "publisher": "Toyota",
+          "url": "https://motormagazine.com.ar/wp-content/uploads/2016/05/Ficha-T%C3%A9cnica-Nueva-Toyota-RAV4.pdf",
+          "published": "2016-05",
+          "published_basis": "upload folder of the file",
+          "market": "AR",
+          "market_basis": "Carried by an Argentine launch article",
+          "covers": "Equipment of TX and VX, 4x2 and 4x4",
+          "note": "A picture without text. It lists equipment only: no engine, size or performance figures.",
+          "file_name": "research/toyota_rav4_equipment_2016-05.pdf",
+          "sha256": "3d5877bc84a07fef2308c42f76b24ce4ce1ec9eafefb40513c15cb6f8570b3d1"
+        },
+        {
+          "id": "rav4-launch-2016",
+          "kind": "press_article",
+          "title": "Lanzamiento: Nueva Toyota RAV4 en Argentina",
+          "publisher": "Motor Magazine",
+          "url": "https://motormagazine.com.ar/lanzamiento-nueva-toyota-rav4-en-argentina/",
+          "published": "2016-07",
+          "published_basis": "prices valid for July 2016, according to the article",
+          "market": "AR",
+          "market_basis": "Argentine publisher writing about the local launch",
+          "covers": "TX and VX, 2.0 4x2 and 2.5 4x4"
+        },
+        {
+          "id": "rav4-versions-2016",
+          "kind": "press_article",
+          "title": "Nueva Toyota RAV4 4x2 y 4x4 en Argentina",
+          "publisher": "16 Válvulas",
+          "url": "https://www.16valvulas.com.ar/nueva-toyota-rav4-4x2-y-4x4-en-argentina/",
+          "published": "2016-05-19",
+          "published_basis": "date shown on the article",
+          "market": "AR",
+          "market_basis": "Argentine publisher writing about the local launch",
+          "covers": "TX and VX, 2.0 4x2 and 2.5 4x4"
+        }
+      ],
+      "conflicts": [
+        "The equipment sheet marks 17 inch alloy wheels as not available on TX, but gives 225/65R17 tyres for every version."
+      ],
+      "gaps": [
+        "No Toyota document with engine and size figures could be used. A dealer hosts a catalogue, but its site excludes Claude.",
+        "Whether the 2016 figures hold for 2018 is not confirmed."
+      ],
+      "next_steps": [
+        "Open the Toyota catalogue at the Toyota Viola dealer in a browser and check its year.",
+        "Tell buyers that TX has three airbags and VX has seven."
+      ]
+    },
+    {
+      "slug": "volkswagen-passat",
+      "name": "Volkswagen Passat",
+      "requested_years": [
+        2017,
+        2018
+      ],
+      "summary": "One version, exact Argentine sheet. The only advert in dollars asks USD 27,000, above the range.",
+      "candidates": [
+        {
+          "id": "passat-highline-2017",
+          "generation": "B8, sold here from 2017",
+          "model_years": [
+            2017,
+            2018
+          ],
+          "engine": "2.0 TSI, 220 CV",
+          "transmission": "DSG, 6-speed",
+          "trims": [
+            "Highline"
+          ],
+          "evidence": "documented",
+          "source_ids": [
+            "passat-sheet-2017",
+            "passat-test-2017"
+          ],
+          "recommended": true,
+          "budget": "above",
+          "reason": "The only version sold. Worth following if a price drops."
+        }
+      ],
+      "listings": [
+        {
+          "url": "https://www.rosariogarage.com/index.php?action=carro/showProduct&itmId=5798004&rbrId=107",
+          "site": "rosariogarage.com",
+          "candidate_id": "passat-highline-2017",
+          "page_kind": "individual_listing",
+          "price_basis": "full_asking_price",
+          "market": "AR",
+          "advertised_title": "VENDO - Passat 2.0 highline",
+          "advertised_year": 2017,
+          "advertised_trim": "Highline",
+          "advertised_engine": "2.0",
+          "advertised_transmission": "Automático",
+          "asking_price": 27000,
+          "currency": "USD",
+          "odometer_km": 170000,
+          "location": "Armstrong, Santa Fe",
+          "captured_at": "2026-12-25",
+          "confidence": "medium"
+        },
+        {
+          "url": "https://deautos.com/auto/volkswagen-passat-2017-posadas-5363fb",
+          "site": "deautos.com",
+          "candidate_id": "passat-highline-2017",
+          "page_kind": "individual_listing",
+          "price_basis": "full_asking_price",
+          "market": "AR",
+          "advertised_title": "Volkswagen Passat 2017 2.0 TSi Highline DSG",
+          "advertised_year": 2017,
+          "advertised_trim": "Highline",
+          "advertised_engine": "2.0 TSI",
+          "advertised_transmission": "Automática",
+          "asking_price": 32999990,
+          "currency": "ARS",
+          "odometer_km": 84000,
+          "location": "Posadas, Misiones",
+          "captured_at": "2026-12-25",
+          "confidence": "low",
+          "republished_from": "https://www.autocosmos.com.ar/auto/usado/volkswagen/passat/20-tsi-highline-dsg/13067102ec634807bed4f1e45426fbda"
+        },
+        {
+          "url": "https://deautos.com/auto/volkswagen-passat-2018-formosa-51d7a2",
+          "site": "deautos.com",
+          "candidate_id": "passat-highline-2017",
+          "page_kind": "individual_listing",
+          "price_basis": "full_asking_price",
+          "market": "AR",
+          "advertised_title": "Volkswagen Passat 2018 2.0 Tsi Highline 220cv Dsg",
+          "advertised_year": 2018,
+          "advertised_trim": "Highline",
+          "advertised_engine": "2.0 TSI, 220 CV",
+          "advertised_transmission": "Automática",
+          "asking_price": 33000000,
+          "currency": "ARS",
+          "odometer_km": 143000,
+          "location": "Formosa",
+          "captured_at": "2026-12-25",
+          "confidence": "low",
+          "republished_from": "https://auto.mercadolibre.com.ar/MLA-2306823065-volkswagen-passat-20-tsi-highline-220cv-dsg-_JM"
+        }
+      ],
+      "leads": [],
+      "rejected": [
+        {
+          "url": "https://www.rosariogarage.com/index.php?action=carro/showProduct&itmId=5933373&rbrId=107",
+          "reason": "A Passat CC, a different model."
+        }
+      ],
+      "sources": [
+        {
+          "id": "passat-sheet-2017",
+          "kind": "manufacturer_document",
+          "title": "Nuevo Passat - Ficha técnica",
+          "publisher": "Volkswagen",
+          "url": "https://www.megautos.com/wp-content/uploads/2017/03/Ficha-Tecnica-Nuevo-Passat.pdf",
+          "published": "2017-03-27",
+          "published_basis": "creation date in the PDF",
+          "market": "AR",
+          "market_basis": "Argentine publisher; same layout as the Argentine Tiguan sheet",
+          "covers": "Highline 2.0, DSG 6-speed",
+          "file_name": "research/volkswagen_passat_2017-03.pdf",
+          "sha256": "aeebb8cac97f1bbb51b4d7dbb262b87271b18ea0b9fdad5adf6e017a205719d4"
+        },
+        {
+          "id": "passat-test-2017",
+          "kind": "press_article",
+          "title": "Volkswagen Passat 2.0 TSI Highline",
+          "publisher": "Auto Test",
+          "url": "https://autotest.com.ar/pruebas/volkswagen-passat-2-0-tsi-highline/",
+          "published": "2017-05-13",
+          "published_basis": "date shown on the article",
+          "market": "AR",
+          "market_basis": "Argentine magazine testing the local version",
+          "covers": "Highline"
+        }
+      ],
+      "conflicts": [
+        "0 to 100 km/h: Volkswagen states 6.7 seconds, Auto Test measured 7.4.",
+        "The generation name B8 is general knowledge; neither source prints it. Auto Test only says new generation."
+      ],
+      "gaps": [
+        "The sheet gives no dimensions, boot volume or fuel consumption.",
+        "No full-price advert inside USD 16,000 to 25,000 was found."
+      ],
+      "next_steps": [
+        "Find a source for dimensions and boot volume.",
+        "Decide whether to keep a model whose dollar price is above the range."
+      ]
+    },
+    {
+      "slug": "ford-territory",
+      "name": "Ford Territory",
+      "requested_years": [
+        2021,
+        2022
+      ],
+      "summary": "A 2022 SEL at USD 22,500 is inside the budget, and the launch sheet covers SEL and Titanium.",
+      "candidates": [
+        {
+          "id": "territory-sel",
+          "generation": "first",
+          "model_years": [
+            2021,
+            2022
+          ],
+          "engine": "1.5 turbo, 143 CV",
+          "transmission": "automatic, CVT",
+          "trims": [
+            "SEL"
+          ],
+          "evidence": "documented",
+          "source_ids": [
+            "territory-sheet-2020",
+            "territory-launch-2020"
+          ],
+          "recommended": true,
+          "budget": "supported",
+          "reason": "The clearest fit of the nine: right year, trim and engine, with a full price in dollars."
+        },
+        {
+          "id": "territory-titanium",
+          "generation": "first",
+          "model_years": [
+            2021,
+            2022
+          ],
+          "engine": "1.5 turbo, 143 CV",
+          "transmission": "automatic, CVT",
+          "trims": [
+            "TITANIUM"
+          ],
+          "evidence": "documented",
+          "source_ids": [
+            "territory-sheet-2020",
+            "territory-test-2022"
+          ],
+          "recommended": false,
+          "budget": "not_determined",
+          "reason": "Adds driving assistance. Costs more; all adverts are in pesos."
+        },
+        {
+          "id": "territory-trend",
+          "generation": "first",
+          "model_years": [
+            2021,
+            2022
+          ],
+          "engine": "1.5 turbo",
+          "transmission": "automatic, CVT",
+          "trims": [
+            "Trend"
+          ],
+          "evidence": "unresolved",
+          "source_ids": [],
+          "recommended": false,
+          "budget": "not_determined",
+          "reason": "Advertised often, but the 2020 sheet lists only SEL and Titanium."
+        }
+      ],
+      "listings": [
+        {
+          "url": "https://www.rosariogarage.com/index.php?action=carro/showProduct&itmId=5920134&rbrId=107",
+          "site": "rosariogarage.com",
+          "candidate_id": "territory-sel",
+          "page_kind": "individual_listing",
+          "price_basis": "full_asking_price",
+          "market": "AR",
+          "advertised_title": "Ford Territory Sel",
+          "advertised_year": 2022,
+          "advertised_trim": "SEL",
+          "advertised_engine": "1.5",
+          "advertised_transmission": "Automático",
+          "asking_price": 22500,
+          "currency": "USD",
+          "odometer_km": 70000,
+          "location": "Pujato, Santa Fe",
+          "captured_at": "2026-12-25",
+          "confidence": "medium"
+        },
+        {
+          "url": "https://deautos.com/auto/ford-territory-2022-la-plata-ada4ad",
+          "site": "deautos.com",
+          "candidate_id": "territory-sel",
+          "page_kind": "individual_listing",
+          "price_basis": "full_asking_price",
+          "market": "AR",
+          "advertised_title": "Ford Territory 2022 1.5t Sel",
+          "advertised_year": 2022,
+          "advertised_trim": "SEL",
+          "advertised_engine": "1.5 turbo",
+          "asking_price": 34800000,
+          "currency": "ARS",
+          "odometer_km": 69000,
+          "location": "La Plata, Buenos Aires",
+          "captured_at": "2026-12-25",
+          "confidence": "low",
+          "republished_from": "https://auto.mercadolibre.com.ar/MLA-4277215040-ford-territory-15t-sel-_JM"
+        },
+        {
+          "url": "https://deautos.com/auto/ford-territory-2021-corrientes-ace0e0",
+          "site": "deautos.com",
+          "candidate_id": "territory-titanium",
+          "page_kind": "individual_listing",
+          "price_basis": "full_asking_price",
+          "market": "AR",
+          "advertised_title": "Ford Territory 2021 1.5t Titanium",
+          "advertised_year": 2021,
+          "advertised_trim": "Titanium",
+          "advertised_engine": "1.5 turbo",
+          "asking_price": 34900000,
+          "currency": "ARS",
+          "odometer_km": 66000,
+          "location": "Corrientes",
+          "captured_at": "2026-12-25",
+          "confidence": "low",
+          "republished_from": "https://auto.mercadolibre.com.ar/MLA-4075879100-ford-territory-15t-titanium-2021-azul-claro-_JM"
+        },
+        {
+          "url": "https://deautos.com/auto/ford-territory-2022-general-pico-a4a26e",
+          "site": "deautos.com",
+          "candidate_id": "territory-titanium",
+          "page_kind": "individual_listing",
+          "price_basis": "full_asking_price",
+          "market": "AR",
+          "advertised_title": "Ford Territory 2022 1.5t Titanium",
+          "advertised_year": 2022,
+          "advertised_trim": "Titanium",
+          "advertised_engine": "1.5 turbo",
+          "asking_price": 36000000,
+          "currency": "ARS",
+          "odometer_km": 44000,
+          "location": "General Pico, La Pampa",
+          "captured_at": "2026-12-25",
+          "confidence": "low",
+          "republished_from": "https://auto.mercadolibre.com.ar/MLA-4249463340-ford-territory-15t-titanium-_JM"
+        },
+        {
+          "url": "https://www.rosariogarage.com/index.php?action=carro/showProduct&itmId=5944472&rbrId=107",
+          "site": "rosariogarage.com",
+          "candidate_id": "territory-trend",
+          "page_kind": "individual_listing",
+          "price_basis": "full_asking_price",
+          "market": "AR",
+          "advertised_title": "FORD TERRITORY TREND",
+          "advertised_year": 2021,
+          "advertised_trim": "Trend",
+          "advertised_engine": "1.5 turbo",
+          "advertised_transmission": "Automático",
+          "asking_price": 33000000,
+          "currency": "ARS",
+          "odometer_km": 62000,
+          "location": "Rosario, Santa Fe",
+          "captured_at": "2026-12-25",
+          "confidence": "medium",
+          "note": "The text says 62,700 km, the data field 62,000."
+        }
+      ],
+      "leads": [],
+      "rejected": [
+        {
+          "url": "https://deautos.com/auto/ford-territory-2022-santa-rosa-6d04f8",
+          "reason": "Same city, trim and mileage as another advert at a different price: probably the same car twice."
+        },
+        {
+          "url": "https://deautos.com/auto/ford-territory-2022-santa-rosa-41e763",
+          "reason": "Same city, trim and mileage as another advert at a different price: probably the same car twice."
+        }
+      ],
+      "sources": [
+        {
+          "id": "territory-sheet-2020",
+          "kind": "manufacturer_document",
+          "title": "Ficha técnica Territory",
+          "publisher": "Ford",
+          "url": "https://www.megautos.com/wp-content/uploads/2020/08/Ficha-tecnica-Ford-Territory.pdf",
+          "published": "2020-08",
+          "published_basis": "upload folder of the file",
+          "market": "AR",
+          "market_basis": "Carried by an Argentine launch article",
+          "covers": "SEL and TITANIUM; 1.5 turbo, CVT",
+          "file_name": "research/ford_territory_2020-08.pdf",
+          "sha256": "59db72bbf619caccdc159a9c3d065d04fbcf67339f763cf5d941b54c2f672816"
+        },
+        {
+          "id": "territory-launch-2020",
+          "kind": "press_article",
+          "title": "Llegó el Ford Territory a Argentina",
+          "publisher": "Mega Autos",
+          "url": "https://www.megautos.com/ford-territory-argentina-precio/",
+          "published": "2020-08-07",
+          "published_basis": "date shown on the article",
+          "market": "AR",
+          "market_basis": "Argentine publisher writing about the local launch",
+          "covers": "SEL and Titanium"
+        },
+        {
+          "id": "territory-test-2022",
+          "kind": "press_article",
+          "title": "Test Drive Ford Territory Titanium",
+          "publisher": "Auto Test",
+          "url": "https://autotest.com.ar/pruebas/test-drive-ford-territory-titanium/",
+          "published": "2022-01-05",
+          "published_basis": "date shown on the article",
+          "market": "AR",
+          "market_basis": "Argentine magazine testing the local version",
+          "covers": "Titanium"
+        }
+      ],
+      "conflicts": [
+        "Torque range: the Ford sheet says 1500-4000 rpm, Auto Test says 1500-4400 rpm.",
+        "The second generation has a 1.8 turbo engine. Do not mix it with these cars."
+      ],
+      "gaps": [
+        "Whether the 2020 sheet holds for 2021 and 2022. Ford has a July 2022 sheet, but its site refuses automated visits.",
+        "No source explains the Trend version."
+      ],
+      "next_steps": [
+        "Download the July 2022 Ford sheet in a browser. It should settle both the years and the Trend version."
+      ]
+    },
+    {
+      "slug": "chevrolet-captiva",
+      "name": "Chevrolet Captiva",
+      "requested_years": [
+        2017,
+        2018
+      ],
+      "summary": "Seven seats and an exact catalogue for model year 2018. Few adverts, all priced in pesos.",
+      "candidates": [
+        {
+          "id": "captiva-ltz-diesel",
+          "generation": "first, 2017 facelift",
+          "model_years": [
+            2017,
+            2018
+          ],
+          "engine": "2.2 diesel, 184 CV",
+          "transmission": "automatic",
+          "trims": [
+            "LTZ 2.2D AWD AT"
+          ],
+          "evidence": "documented",
+          "source_ids": [
+            "captiva-catalogue-2018",
+            "captiva-launch-2017"
+          ],
+          "recommended": true,
+          "budget": "not_determined",
+          "reason": "The only automatic, with stability control and all airbags."
+        },
+        {
+          "id": "captiva-lt",
+          "generation": "first, 2017 facelift",
+          "model_years": [
+            2017,
+            2018
+          ],
+          "engine": "2.4 petrol, 167 CV",
+          "transmission": "manual",
+          "trims": [
+            "LT 2.4N AWD MT"
+          ],
+          "evidence": "documented",
+          "source_ids": [
+            "captiva-catalogue-2018",
+            "captiva-launch-2017"
+          ],
+          "recommended": false,
+          "budget": "not_determined",
+          "reason": "Cheaper, manual, with stability control but no side airbags."
+        },
+        {
+          "id": "captiva-ls",
+          "generation": "first, 2017 facelift",
+          "model_years": [
+            2017,
+            2018
+          ],
+          "engine": "2.4 petrol, 167 CV",
+          "transmission": "manual, 6-speed",
+          "trims": [
+            "LS 2.4N FWD MT"
+          ],
+          "evidence": "documented",
+          "source_ids": [
+            "captiva-catalogue-2018",
+            "captiva-launch-2017"
+          ],
+          "recommended": false,
+          "budget": "not_determined",
+          "reason": "The catalogue shows no stability control for this version."
+        }
+      ],
+      "listings": [
+        {
+          "url": "https://www.rosariogarage.com/index.php?action=carro/showProduct&itmId=5944066&rbrId=109",
+          "site": "rosariogarage.com",
+          "candidate_id": "captiva-ltz-diesel",
+          "page_kind": "individual_listing",
+          "price_basis": "full_asking_price",
+          "market": "AR",
+          "advertised_title": "GRAN OPORTUNIDAD - Captiva LTZ 2.2",
+          "advertised_year": 2017,
+          "advertised_trim": "LTZ",
+          "advertised_engine": "2.2 turbodiesel",
+          "advertised_transmission": "Automático",
+          "asking_price": 23900000,
+          "currency": "ARS",
+          "location": "Rosario, Santa Fe",
+          "captured_at": "2026-12-25",
+          "confidence": "medium",
+          "note": "Mileage not given. The text offers finance on part of the value; the price shown is taken as the full price."
+        },
+        {
+          "url": "https://www.rosariogarage.com/index.php?action=carro/showProduct&itmId=5922967&rbrId=109",
+          "site": "rosariogarage.com",
+          "candidate_id": "captiva-lt",
+          "page_kind": "individual_listing",
+          "price_basis": "full_asking_price",
+          "market": "AR",
+          "advertised_title": "CHEVROLET - Captiva 2.4 LT",
+          "advertised_year": 2017,
+          "advertised_trim": "LT",
+          "advertised_engine": "2.4 petrol",
+          "advertised_transmission": "Manual",
+          "asking_price": 20900000,
+          "currency": "ARS",
+          "odometer_km": 119000,
+          "location": "Ramallo, Buenos Aires",
+          "captured_at": "2026-12-25",
+          "confidence": "medium",
+          "note": "The advert says 4x2, but the catalogue lists LT only with all-wheel drive. It may be an LS or a data error."
+        }
+      ],
+      "leads": [
+        {
+          "url": "https://autos.mercadolibre.com.ar/chevrolet/captiva/",
+          "summary": "2017 adverts at about USD 13,000 to 18,500, or ARS 17 to 26 million.",
+          "why_unverified": "Seen only in a search result. The site refuses automated visits, so the advert was not opened."
+        }
+      ],
+      "rejected": [
+        {
+          "url": "https://www.rosariogarage.com/index.php?action=carro/showProduct&itmId=5858282&rbrId=109",
+          "reason": "A 2016 car, before the requested years and the facelift. The text also centres on a down payment."
+        },
+        {
+          "url": "https://deautos.com/auto/chevrolet-captiva-2016-caba-b43059",
+          "reason": "A 2016 car, before the requested years."
+        },
+        {
+          "url": "https://deautos.com/auto/chevrolet-captiva-2016-florida-87eda4",
+          "reason": "A 2016 car, before the requested years."
+        }
+      ],
+      "sources": [
+        {
+          "id": "captiva-catalogue-2018",
+          "kind": "manufacturer_document",
+          "title": "Catálogo Captiva",
+          "publisher": "General Motors de Argentina",
+          "url": "https://autocatalogarchive.com/wp-content/uploads/2021/11/Chevrolet-Captiva-2018-AR.pdf",
+          "published": "2018",
+          "published_basis": "model year printed in the document",
+          "market": "AR",
+          "market_basis": "Names General Motors de Argentina S.R.L. as issuer",
+          "covers": "LS 2.4N FWD MT, LT 2.4N AWD MT, LTZ 2.2D AWD AT",
+          "file_name": "research/chevrolet_captiva_my2018.pdf",
+          "sha256": "ea7ef32d5b51f6e1c4e5bd918e2cecf837e8600ecca13052745cdd3254ab6ca9"
+        },
+        {
+          "id": "captiva-launch-2017",
+          "kind": "press_article",
+          "title": "Así es la Chevrolet Captiva tras el restyling",
+          "publisher": "Parabrisas",
+          "url": "https://parabrisas.perfil.com/noticias/noticias/2017-03-17-chevrolet-renovo-la-captiva.phtml",
+          "published": "2017-03-17",
+          "published_basis": "date shown on the article",
+          "market": "AR",
+          "market_basis": "Argentine publisher writing about the local launch",
+          "covers": "LS FWD MT, LT AWD MT, LTZ AWD AT"
+        }
+      ],
+      "conflicts": [
+        "The catalogue says seven seats earn five stars at Euro NCAP. Which car that test covers was not checked, so do not repeat the claim."
+      ],
+      "gaps": [
+        "Whether 2017 cars match the model year 2018 catalogue.",
+        "The catalogue gives no performance or fuel consumption.",
+        "The project first listed only 2017 for this model."
+      ],
+      "next_steps": [
+        "Confirm drivetrain and trim with the seller of the LT.",
+        "Decide whether a discontinued import with few cars on sale is worth recommending; parts supply was not researched."
+      ]
+    },
+    {
+      "slug": "chevrolet-tracker",
+      "name": "Chevrolet Tracker",
+      "requested_years": [
+        2022,
+        2023
+      ],
+      "summary": "The most adverts of the nine, but no usable manufacturer sheet: Chevrolet refuses automated visits.",
+      "candidates": [
+        {
+          "id": "tracker-ltz-at",
+          "generation": "not stated",
+          "model_years": [
+            2022,
+            2023
+          ],
+          "engine": "1.2 turbo, 132 CV",
+          "transmission": "automatic, 6-speed",
+          "trims": [
+            "LTZ"
+          ],
+          "evidence": "press_only",
+          "source_ids": [
+            "tracker-specs-monkeymotor"
+          ],
+          "recommended": true,
+          "budget": "not_determined",
+          "reason": "Good balance of equipment and supply."
+        },
+        {
+          "id": "tracker-lt-mt",
+          "generation": "not stated",
+          "model_years": [
+            2022,
+            2023
+          ],
+          "engine": "1.2 turbo, 132 CV",
+          "transmission": "manual, 5-speed",
+          "trims": [
+            "LT",
+            "MT"
+          ],
+          "evidence": "press_only",
+          "source_ids": [
+            "tracker-specs-monkeymotor"
+          ],
+          "recommended": false,
+          "budget": "not_determined",
+          "reason": "Lowest peso prices. Adverts do not always name the trim."
+        },
+        {
+          "id": "tracker-premier-at",
+          "generation": "not stated",
+          "model_years": [
+            2022,
+            2023
+          ],
+          "engine": "1.2 turbo, 132 CV",
+          "transmission": "automatic, 6-speed",
+          "trims": [
+            "Premier"
+          ],
+          "evidence": "press_only",
+          "source_ids": [
+            "tracker-specs-monkeymotor"
+          ],
+          "recommended": false,
+          "budget": "not_determined",
+          "reason": "Top version, adds more driving assistance."
+        }
+      ],
+      "listings": [
+        {
+          "url": "https://www.rosariogarage.com/index.php?action=carro/showProduct&itmId=5938060&rbrId=107",
+          "site": "rosariogarage.com",
+          "candidate_id": "tracker-ltz-at",
+          "page_kind": "individual_listing",
+          "price_basis": "full_asking_price",
+          "market": "AR",
+          "advertised_title": "TRACKER - INMACULADA - TRACKER LTZ",
+          "advertised_year": 2023,
+          "advertised_trim": "LTZ",
+          "advertised_engine": "1.2 turbo, 132 hp",
+          "advertised_transmission": "Automático",
+          "asking_price": 31000000,
+          "currency": "ARS",
+          "odometer_km": 44000,
+          "location": "Carcarañá, Santa Fe",
+          "captured_at": "2026-12-25",
+          "confidence": "medium"
+        },
+        {
+          "url": "https://www.rosariogarage.com/index.php?action=carro/showProduct&itmId=5840458&rbrId=107",
+          "site": "rosariogarage.com",
+          "candidate_id": "tracker-ltz-at",
+          "page_kind": "individual_listing",
+          "price_basis": "full_asking_price",
+          "market": "AR",
+          "advertised_title": "Chevrolet Tracker LTZ",
+          "advertised_year": 2023,
+          "advertised_trim": "LTZ",
+          "advertised_transmission": "Automático",
+          "asking_price": 31000000,
+          "currency": "ARS",
+          "odometer_km": 53000,
+          "location": "Granadero Baigorria, Santa Fe",
+          "captured_at": "2026-12-25",
+          "confidence": "medium"
+        },
+        {
+          "url": "https://deautos.com/auto/chevrolet-tracker-2023-martinez-012c61",
+          "site": "deautos.com",
+          "candidate_id": "tracker-ltz-at",
+          "page_kind": "individual_listing",
+          "price_basis": "full_asking_price",
+          "market": "AR",
+          "advertised_title": "Chevrolet Tracker 2023 1.2 T Ltz At6 L20",
+          "advertised_year": 2023,
+          "advertised_trim": "LTZ",
+          "advertised_engine": "1.2 turbo",
+          "advertised_transmission": "Automática",
+          "asking_price": 28800000,
+          "currency": "ARS",
+          "odometer_km": 47000,
+          "location": "Martínez, Buenos Aires",
+          "captured_at": "2026-12-25",
+          "confidence": "low",
+          "republished_from": "https://auto.mercadolibre.com.ar/MLA-2350965909-chevrolet-tracker-12-t-ltz-at6-l20-_JM"
+        },
+        {
+          "url": "https://deautos.com/auto/chevrolet-tracker-2022-gualeguaychu-27a23c",
+          "site": "deautos.com",
+          "candidate_id": "tracker-lt-mt",
+          "page_kind": "individual_listing",
+          "price_basis": "full_asking_price",
+          "market": "AR",
+          "advertised_title": "Chevrolet Tracker 2022 1.2 Turbo Lt Mt",
+          "advertised_year": 2022,
+          "advertised_trim": "LT",
+          "advertised_engine": "1.2 turbo",
+          "advertised_transmission": "Manual",
+          "asking_price": 23900000,
+          "currency": "ARS",
+          "odometer_km": 51600,
+          "location": "Gualeguaychú, Entre Ríos",
+          "captured_at": "2026-12-25",
+          "confidence": "low",
+          "republished_from": "https://auto.mercadolibre.com.ar/MLA-4087259280-chevrolet-tracker-12-turbo-lt-mt-_JM"
+        },
+        {
+          "url": "https://www.rosariogarage.com/index.php?action=carro/showProduct&itmId=5939219&rbrId=109",
+          "site": "rosariogarage.com",
+          "candidate_id": "tracker-lt-mt",
+          "page_kind": "individual_listing",
+          "price_basis": "full_asking_price",
+          "market": "AR",
+          "advertised_title": "Chevrolet Tracker 1.2 Turbo MT",
+          "advertised_year": 2022,
+          "advertised_engine": "1.2 turbo, 132 CV",
+          "advertised_transmission": "Manual",
+          "asking_price": 28000000,
+          "currency": "ARS",
+          "odometer_km": 85000,
+          "location": "Cañada de Gómez, Santa Fe",
+          "captured_at": "2026-12-25",
+          "confidence": "medium",
+          "note": "The trim is not named."
+        },
+        {
+          "url": "https://www.rosariogarage.com/index.php?action=carro/showProduct&itmId=5931915&rbrId=107",
+          "site": "rosariogarage.com",
+          "candidate_id": "tracker-premier-at",
+          "page_kind": "individual_listing",
+          "price_basis": "full_asking_price",
+          "market": "AR",
+          "advertised_title": "Tracker Premier 2023",
+          "advertised_year": 2023,
+          "advertised_trim": "Premier",
+          "advertised_transmission": "Automático",
+          "asking_price": 32000000,
+          "currency": "ARS",
+          "odometer_km": 58000,
+          "location": "Villa Constitucion, Santa Fe",
+          "captured_at": "2026-12-25",
+          "confidence": "medium"
+        }
+      ],
+      "leads": [
+        {
+          "url": "https://deautos.com/auto/chevrolet-tracker-2022-mar-del-plata-23d280",
+          "summary": "2022 Premier at USD 16,500 with 69,000 km.",
+          "why_unverified": "The page opened, but another 2022 Premier with 53,000 km asks ARS 32,500,000 and the price looks too low. It may be a down payment; the original advert could not be opened."
+        }
+      ],
+      "rejected": [
+        {
+          "url": "https://www.rosariogarage.com/index.php?action=carro/showProduct&itmId=5939764&rbrId=109",
+          "reason": "Says 1.4 engine for 2022. The Argentine range has a 1.2 turbo."
+        },
+        {
+          "url": "https://deautos.com/auto/chevrolet-tracker-2023-gran-buenos-aires-5e947a",
+          "reason": "Copy of a Kavak advert. Kavak also shows a lower price for buyers who take finance, and the page does not say which one this is."
+        }
+      ],
+      "sources": [
+        {
+          "id": "tracker-specs-monkeymotor",
+          "kind": "press_article",
+          "title": "Ficha Técnica: Chevrolet Tracker 1.2 Turbo (2023)",
+          "publisher": "Monkey Motor",
+          "url": "https://www.monkeymotor.net/2021/07/ficha-tecnica-chevrolet-tracker-turbo.html",
+          "published": "2023-11-05",
+          "published_basis": "last update shown in the page data; first published 2021-07-10",
+          "market": "AR",
+          "market_basis": "Argentine site describing the local range",
+          "covers": "MT, LTZ and Premier; 1.2 turbo",
+          "note": "Its equipment lists are dated 2021, although the title says 2023."
+        }
+      ],
+      "conflicts": [
+        "One seller of a 2022 car gives a kerb weight of 1233 kg, Monkey Motor 1271 kg. It probably depends on the version."
+      ],
+      "gaps": [
+        "No manufacturer document for 2022 or 2023 could be opened.",
+        "Equipment differences between 2022 and 2023 are not confirmed.",
+        "The project first listed only 2023 for this model."
+      ],
+      "next_steps": [
+        "Download the Chevrolet Argentina sheet for 2022 or 2023 in a browser. A 2025 or later sheet is a different, restyled car.",
+        "Check the USD 16,500 lead on Mercado Libre."
+      ]
+    }
+  ]
+}

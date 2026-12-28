@@ -301,3 +301,39 @@ def test_approval_by_an_unknown_person_is_detected(
 
 def test_unknown_case(run: Callable[..., int], token: str) -> None:
     assert run("approve", "GC-999", token=token) == 1
+
+
+# --- GC-015, revised after its approval
+
+
+def test_gc_015_waits_for_a_new_approval() -> None:
+    """If a person has approved it since, the approval must be newer than the revision."""
+    case = pick(cli.load_dataset(cli.DEFAULT_DATASET), "GC-015")
+    [revision] = case.revisions
+    assert revision.reason and revision.previous_approval.approved_by
+    assert case.status == "draft" or case.approved_at > revision.revised_at
+    assert content_sha256(case) != revision.previous_approval.approved_content_sha256
+
+
+def test_the_earlier_gc_015_is_kept_with_its_runs() -> None:
+    [revision] = pick(cli.load_dataset(cli.DEFAULT_DATASET), "GC-015").revisions
+    snapshots = (cli.REPO_ROOT / "data" / "evaluations").glob("*/golden_snapshot.json")
+    old = [
+        case
+        for path in snapshots
+        for case in cli.load_dataset(path).cases
+        if case.case_key == "GC-015"
+    ]
+    assert old
+    for case in old:
+        assert content_sha256(case) == revision.previous_approval.approved_content_sha256
+
+
+@pytest.mark.parametrize("leak", ["1.398 cm³", "1395 cm³", "1.398 o 1.395 cm³"])
+def test_a_reference_answer_cannot_reveal_a_disputed_value(
+    evidence: sqlite3.Connection, dataset: GoldenDataset, leak: str
+) -> None:
+    case = pick(dataset, "GC-015")
+    assert validate_case(evidence, case) == []
+    case.reference_answer += f" Podría ser {leak}."
+    assert "reveals a disputed value" in "\n".join(validate_case(evidence, case))

@@ -1,5 +1,7 @@
 import hashlib
 
+from pathlib import Path
+
 from fastapi import APIRouter, HTTPException, Response, status
 
 from app.api.dependencies import CurrentReviewer, DbConnection
@@ -9,8 +11,15 @@ from app.repositories.review import (
     SpecificationNotFound,
     decide,
     load_review_queue,
+    verify_batch,
 )
-from app.schemas.review import DecisionRequest, ReviewerIdentity, ReviewQueue
+from app.schemas.review import (
+    BatchRequest,
+    BatchResult,
+    DecisionRequest,
+    ReviewerIdentity,
+    ReviewQueue,
+)
 
 router = APIRouter(tags=["evidence review"])
 
@@ -42,16 +51,36 @@ def post_decision(
         raise HTTPException(status.HTTP_409_CONFLICT, str(refusal)) from None
 
 
+@router.post("/review-batches")
+def post_batch(
+    request: BatchRequest, connection: DbConnection, reviewer: CurrentReviewer
+) -> BatchResult:
+    """Verify the listed claims of one variant, all or none. Repeating a batch changes nothing."""
+    try:
+        return verify_batch(connection, request, reviewer)
+    except SpecificationNotFound:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "No such specification.") from None
+    except DecisionRefused as refusal:
+        raise HTTPException(status.HTTP_409_CONFLICT, str(refusal)) from None
+
+
+def pdf_response(folder: Path, file_name: str | None, sha256: str | None) -> Response:
+    """A local PDF, but only if it is still the exact file its hash describes."""
+    path = folder / file_name if file_name else None
+    if path is None or not path.is_file():
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "No local file for this source.")
+    content = path.read_bytes()
+    if hashlib.sha256(content).hexdigest() != sha256:
+        raise HTTPException(status.HTTP_409_CONFLICT, "The local file is not the imported one.")
+    return Response(content, media_type="application/pdf")
+
+
 @router.get("/sources/{source_id}/file")
 def get_source_file(source_id: int, connection: DbConnection) -> Response:
     """The local PDF, but only if it is still the exact file that was imported."""
     source = connection.execute(
         "SELECT file_name, content_sha256 FROM evidence_source WHERE id = ?", (source_id,)
     ).fetchone()
-    path = SPECS_DIR / source["file_name"] if source and source["file_name"] else None
-    if path is None or not path.is_file():
+    if source is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "No local file for this source.")
-    content = path.read_bytes()
-    if hashlib.sha256(content).hexdigest() != source["content_sha256"]:
-        raise HTTPException(status.HTTP_409_CONFLICT, "The local file is not the imported one.")
-    return Response(content, media_type="application/pdf")
+    return pdf_response(SPECS_DIR, source["file_name"], source["content_sha256"])

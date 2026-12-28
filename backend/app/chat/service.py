@@ -4,7 +4,10 @@ from collections.abc import Callable, Sequence
 from contextlib import closing
 from pathlib import Path
 
+from app.chat import comparison
+from app.chat import vocabulary as vocab
 from app.chat.checks import UNKNOWN_WORDS, ModelStatement, check_reply
+from app.chat.coverage import verified_fields
 from app.chat.guardrails import (
     Decision,
     log_decision,
@@ -18,12 +21,16 @@ from app.chat.ollama import LanguageModel, LanguageModelError
 from app.chat.prompt import build_correction, build_messages, reply_schema
 from app.chat.retrieval import Retrieval, retrieve
 from app.db.database import connect_read_only
+from app.listings.search import ListingSearch, as_markdown, search, technical_note
 from app.observability.tracing import Span, current_trace_id, span
 from app.schemas.chat import (
     ChatResponse,
     ChatVariant,
     ChatWarning,
     Citation,
+    Comparison,
+    ComparisonCell,
+    ComparisonRow,
     Evidence,
     Generation,
     Statement,
@@ -124,8 +131,65 @@ class _Citations:
         return sorted(set(found))
 
 
-def _as_text(statements: list[Statement], citations: list[Citation]) -> str:
-    lines = [" ".join([s.text, *(f"[{number}]" for number in s.citations)]) for s in statements]
+NO_VALUE = {"disputed": "en disputa, sin verificar", "pending": "sin verificar"}
+
+
+def _with_citations(table: comparison.Table, citations: _Citations) -> Comparison:
+    return Comparison(
+        columns=[vocab.describe_variants(column) for column in table.columns],
+        rows=[
+            ComparisonRow(
+                label=vocab.LABELS[key],
+                cells=[
+                    ComparisonCell(
+                        text=cell.text, kind=cell.kind, citations=citations.numbers(cell.items)
+                    )
+                    for cell in cells
+                ],
+            )
+            for key, cells in table.rows
+        ],
+    )
+
+
+def _as_markdown(table: Comparison) -> list[str]:
+    def line(cells: list[str]) -> str:
+        return f"| {' | '.join(cells)} |"
+
+    return [
+        line(["Dato", *table.columns]),
+        line(["---"] * (len(table.columns) + 1)),
+        *(
+            line(
+                [
+                    row.label.capitalize(),
+                    *(
+                        " ".join([c.text, *(f"[{n}]" for n in c.citations)])
+                        if c.text
+                        else NO_VALUE.get(c.kind, "sin dato verificado")
+                        for c in row.cells
+                    ),
+                ]
+            )
+            for row in table.rows
+        ),
+        "",
+    ]
+
+
+def _as_text(
+    statements: list[Statement],
+    citations: list[Citation],
+    table: Comparison | None,
+    adverts: ListingSearch | None = None,
+) -> str:
+    lines = as_markdown(adverts.results) if adverts else []
+    lines += _as_markdown(table) if table else []
+    lines += [
+        " ".join([s.text, *(f"[{number}]" for number in s.citations)])
+        for s in statements
+        if not s.in_table
+    ]
     if citations:
         lines.append(
             "Fuentes: "
@@ -176,7 +240,13 @@ def answer_question(
             input_ms = _milliseconds(started)
     with span("evidence_retrieval") as retrieving:
         with closing(connect_read_only(db_path)) as connection:
-            retrieval = retrieve(connection, question)
+            adverts = search(connection, question)
+            retrieval = retrieve(connection, question, adverts and adverts.models)
+            advert_notes = adverts.notes if adverts else []
+            if adverts and adverts.results.items:
+                advert_notes = advert_notes + technical_note(
+                    adverts, retrieval.catalog, verified_fields(connection)
+                )
         retrieving.set(
             vehicles=len(retrieval.request.variant_ids),
             fields=len(retrieval.request.spec_keys),
@@ -185,6 +255,8 @@ def answer_question(
             pending=len(retrieval.of_kind("pending")),
             missing=len(retrieval.of_kind("missing")),
         )
+        if adverts:
+            retrieving.set(count=len(adverts.results.items))
     if guarded:
         with span("content_guardrails") as stages["content"]:
             started = time.perf_counter()
@@ -194,11 +266,17 @@ def answer_question(
             passages = safe_passages
             content_ms = _milliseconds(started)
     has_facts = bool(retrieval.of_kind("fact"))
-    skipped = bool(threat) or not has_facts
+    table = comparison.build_table(retrieval)
+    skipped = bool(threat) or not has_facts or table is not None
     if guarded:
         if threat:
             record(Decision("input", threat[0], "skip_model", threat[1], input_ms, skipped))
-        elif not retrieval.request.variant_ids and not retrieval.request.not_covered:
+        elif not (
+            retrieval.request.variant_ids
+            or retrieval.request.not_covered
+            or retrieval.request.trims_alone
+            or adverts
+        ):
             record(
                 Decision("input", "out_of_scope", "skip_model", "nothing_recognized", input_ms, skipped)
             )
@@ -238,33 +316,54 @@ def answer_question(
             )
         elif guarded:
             record(Decision("output", "none", "allow", "all_checks_passed", output_ms, False))
-    else:  # nothing verified to word, or a question that should not reach the model
+    else:  # nothing to word, a table that says it all, or a question the model should not see
         parts = []
         if has_facts:
-            with span("deterministic_fallback", reason="model_skipped") as fallback:
+            why = "comparison_table" if table and not threat else "model_skipped"
+            with span("deterministic_fallback", reason=why) as fallback:
                 parts = [(note, "system") for note in plain_facts(retrieval)]
                 fallback.set(added_facts=len(parts))
         generation = Generation(
-            mode="guarded" if threat and has_facts else "no_model",
+            mode="guarded"
+            if threat and has_facts
+            else "table"
+            if table
+            else "listings"
+            if adverts and not has_facts
+            else "no_model",
             model=None,
             attempts=0,
             rejected=[],
             duration_ms=0,
         )
     notes = [question_note(threat[0])] if threat else []
-    notes += held_back + system_notes(question, retrieval)
-    parts += [(note, "system") for note in notes]
+    conclusions = None
+    if table:
+        every_pair = comparison.wants_every_pair(question)
+        conclusions = comparison.conclusions(retrieval, table, every_pair)
+    notes += held_back + advert_notes
+    # A budget is not a wrong technical value, so the question is not checked for those.
+    notes += system_notes("" if adverts else question, retrieval, conclusions)
 
     citations = _Citations()
+    shown_table = _with_citations(table, citations) if table else None
     statements = [
-        Statement(text=note.text, origin=origin, citations=citations.numbers(note.evidence))
+        Statement(
+            text=note.text,
+            origin=origin,
+            citations=citations.numbers(note.evidence),
+            in_table=table is not None,
+        )
         for note, origin in parts
+    ] + [
+        Statement(text=note.text, origin="system", citations=citations.numbers(note.evidence))
+        for note in notes
     ]
     warnings = [ChatWarning(kind=n.warning, message=n.text) for n in notes if n.warning]
     if generation.mode == "fallback":
         warnings.append(ChatWarning(kind="fallback", message=FALLBACK_WARNING))
     return ChatResponse(
-        answer=_as_text(statements, citations.all),
+        answer=_as_text(statements, citations.all, shown_table, adverts),
         statements=statements,
         citations=citations.all,
         variants=[
@@ -274,4 +373,6 @@ def answer_question(
         evidence=list(retrieval.evidence),
         warnings=warnings,
         generation=generation,
+        comparison=shown_table,
+        listings=adverts.results if adverts else None,
     )

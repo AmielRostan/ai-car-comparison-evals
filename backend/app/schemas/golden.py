@@ -2,7 +2,14 @@
 
 from typing import Literal, Self
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    SerializerFunctionWrapHandler,
+    model_serializer,
+    model_validator,
+)
 
 Category = Literal[
     "specification_lookup",
@@ -74,6 +81,24 @@ class CaseCriterion(StrictModel):
     expectation: str = Field(min_length=1)
 
 
+class PreviousApproval(StrictModel):
+    """The approval that a revision ended. The hash finds the old text in a run's snapshot."""
+
+    dataset_version: str
+    approved_by: str
+    approved_at: str
+    approved_content_sha256: str
+
+
+class Revision(StrictModel):
+    """Why an approved case was changed."""
+
+    revised_at: str
+    revised_by: str
+    reason: str = Field(min_length=1)
+    previous_approval: PreviousApproval
+
+
 class GoldenCase(StrictModel):
     case_key: str = Field(min_length=1)
     category: Category
@@ -89,10 +114,19 @@ class GoldenCase(StrictModel):
     criteria: list[CaseCriterion] = []
     purpose: str | None = None  # what the case tests, for the reviewer
     drafted_by: str | None = None
+    revisions: list[Revision] = []
     status: Literal["draft", "approved", "retired"] = "draft"
     approved_by: str | None = None
     approved_at: str | None = None
     approved_content_sha256: str | None = None  # shows whether the case was edited afterwards
+
+    @model_serializer(mode="wrap")
+    def _omit_no_revisions(self, handler: SerializerFunctionWrapHandler) -> dict:
+        """Cases that were never revised keep their text and the hash of their approval."""
+        data = handler(self)
+        if not self.revisions:
+            data.pop("revisions", None)
+        return data
 
     @model_validator(mode="after")
     def approved_cases_are_complete(self) -> Self:

@@ -1,0 +1,569 @@
+{
+  "version": 1,
+  "researched_on": "2026-12-27",
+  "proposals": [
+    {
+      "id": "accord-exl-v6-2017",
+      "source_id": "accord-sheet-2016",
+      "trim": "EXL V6",
+      "model_year": 2017,
+      "confidence": "medium",
+      "rationale": "Two Argentine articles written for the October 2016 launch call this car 'Accord 2017'. They describe the same version, engine, power and gearbox as the sheet: EXL, 3.5 V6, 280 CV, automatic with six speeds.",
+      "uncertainties": [
+        "A third launch article labels the same car 2016, so some cars may be registered as model year 2016.",
+        "No Honda document states the model year. The articles are press.",
+        "The sheet may also describe cars of neighbouring years. This mapping covers one year only."
+      ],
+      "evidence": [
+        {
+          "stance": "supports",
+          "url": "https://www.16valvulas.com.ar/el-nuevo-honda-accord-2017-llega-a-la-argentina/",
+          "title": "El nuevo Honda Accord 2017 llega a la Argentina",
+          "publisher": "16 Válvulas",
+          "market": "AR",
+          "published": "2016-10-23",
+          "access": "read",
+          "quote": "El nuevo Honda Accord 2017 llega a la Argentina"
+        },
+        {
+          "stance": "supports",
+          "url": "https://parabrisas.perfil.com/noticias/noticias/2016-10-24-el-nuevo-honda-accord-ya-esta-en-la-argentina.phtml",
+          "title": "El nuevo Honda Accord ya está en la Argentina",
+          "publisher": "Parabrisas",
+          "market": "AR",
+          "published": "2016-10-24",
+          "access": "read",
+          "quote": "El Honda Accord 2017 sale a la venta",
+          "note": "Also gives 453 litres of boot, like the sheet."
+        },
+        {
+          "stance": "contradicts",
+          "url": "https://www.monkeymotor.net/2016/10/honda-argentina-accord.html",
+          "title": "Honda Accord (2016) Precio, Versiones, Motor y Equipamiento",
+          "publisher": "Monkey Motor",
+          "market": "AR",
+          "published": "2016-10-24",
+          "access": "read",
+          "quote": "Honda Accord (2016)",
+          "note": "Only the title gives the year. It may be the year of the launch."
+        }
+      ]
+    },
+    {
+      "id": "crv-ext-awd-2018",
+      "source_id": "crv-sheet-2018",
+      "trim": "EXT AWD",
+      "model_year": 2018,
+      "confidence": "medium",
+      "rationale": "Two Argentine articles written for the March 2018 launch label this car CR-V 2018. Both describe the only version on sale: EXT AWD, 1.5 turbo, 190 CV, CVT with seven steps.",
+      "uncertainties": [
+        "16 Válvulas gives a length of 4586 mm and a height of 1657 mm; the sheet prints 4571 mm and 1689 mm. Check both on the page.",
+        "No Honda document states the model year. The articles are press.",
+        "The year in the Monkey Motor title may be the year of the launch.",
+        "The sheet may also describe cars of neighbouring years. This mapping covers one year only."
+      ],
+      "evidence": [
+        {
+          "stance": "supports",
+          "url": "https://www.16valvulas.com.ar/lanzamiento-nueva-honda-cr-v-en-argentina-us-57-200/",
+          "title": "Lanzamiento: Nueva Honda CR-V en Argentina, desde U$S 57.200",
+          "publisher": "16 Válvulas",
+          "market": "AR",
+          "published": "2018-03-13",
+          "access": "read",
+          "quote": "La CR-V 2018 mide 4.586 mm. de largo"
+        },
+        {
+          "stance": "supports",
+          "url": "https://www.monkeymotor.net/2018/03/honda-cr-v-2018-precio-motor.html",
+          "title": "Honda CR-V (2018) Precio, Motor y Equipamiento",
+          "publisher": "Monkey Motor",
+          "market": "AR",
+          "published": "2018-03-14",
+          "access": "read",
+          "quote": "Honda CR-V (2018)",
+          "note": "Only the title gives the year."
+        },
+        {
+          "stance": "context",
+          "url": "https://parabrisas.perfil.com/noticias/test/2018-06-17-honda-cr-v-ext-awd.phtml",
+          "title": "Honda CR-V EXT AWD",
+          "publisher": "Parabrisas",
+          "market": "AR",
+          "published": "2018-06-17",
+          "access": "read",
+          "note": "Confirms one version, EXT, with 190 CV and CVT. States no model year."
+        }
+      ]
+    },
+    {
+      "id": "kuga-sel-2017",
+      "source_id": "kuga-sheet-2016",
+      "trim": "SEL",
+      "model_year": 2017,
+      "confidence": "low",
+      "rationale": "The sheet dates from December 2016 and the car went on sale days later. That makes 2017 likely, but a date of publication is not a model year. No page that could be read states a model year for this car.",
+      "uncertainties": [
+        "The year is an inference from dates.",
+        "The first cars may be model year 2016 or 2017."
+      ],
+      "evidence": [
+        {
+          "stance": "context",
+          "url": "https://www.megautos.com/nueva-ford-kuga-argentina/",
+          "title": "Ford renovó la Kuga en Argentina",
+          "publisher": "Mega Autos",
+          "market": "AR",
+          "published": "2016-12-20",
+          "access": "read",
+          "note": "Launch article that carried the sheet. Lists SEL, SEL 4x4 and Titanium 4x4 with 240 CV. No year in the text; only the names of its picture files say 2017."
+        },
+        {
+          "stance": "context",
+          "url": "https://parabrisas.perfil.com/noticias/test/2018-11-13-ford-kuga-sel-4x2.phtml",
+          "title": "Ford Kuga SEL 4X2",
+          "publisher": "Parabrisas",
+          "market": "AR",
+          "published": "2018-11-13",
+          "access": "read",
+          "note": "Says the restyled car was launched at the end of 2016. States no model year."
+        },
+        {
+          "stance": "context",
+          "url": "https://autoblog.com.ar/lanzamiento-ford-kuga-2017/",
+          "title": "Not opened",
+          "publisher": "Autoblog Argentina",
+          "market": "AR",
+          "published": null,
+          "access": "refused",
+          "note": "The address was guessed and refuses automated visits, so the page may not exist. Open it in a browser."
+        },
+        {
+          "stance": "context",
+          "url": "https://www.ford.com.ar/content/dam/Ford/website-assets/latam/ar/nameplate/Nuevo-Kuga/pdf/far-nuevo-kuga-ficha-tecnica.pdf",
+          "title": "Ficha técnica Nuevo Kuga (seen in search results as 'Noviembre2017')",
+          "publisher": "Ford",
+          "market": "AR",
+          "published": null,
+          "access": "refused",
+          "note": "Ford refuses automated visits. Open it in a browser and look for a printed model year."
+        }
+      ]
+    },
+    {
+      "id": "kuga-sel-awd-2017",
+      "source_id": "kuga-sheet-2016",
+      "trim": "SEL AWD",
+      "model_year": 2017,
+      "confidence": "low",
+      "rationale": "The sheet dates from December 2016 and the car went on sale days later. That makes 2017 likely, but a date of publication is not a model year. No page that could be read states a model year for this car.",
+      "uncertainties": [
+        "The year is an inference from dates.",
+        "The first cars may be model year 2016 or 2017."
+      ],
+      "evidence": [
+        {
+          "stance": "context",
+          "url": "https://www.megautos.com/nueva-ford-kuga-argentina/",
+          "title": "Ford renovó la Kuga en Argentina",
+          "publisher": "Mega Autos",
+          "market": "AR",
+          "published": "2016-12-20",
+          "access": "read",
+          "note": "Launch article that carried the sheet. Lists SEL, SEL 4x4 and Titanium 4x4 with 240 CV. No year in the text; only the names of its picture files say 2017."
+        },
+        {
+          "stance": "context",
+          "url": "https://parabrisas.perfil.com/noticias/test/2017-04-04-ford-kuga-2-0-titanium.phtml",
+          "title": "Ford Kuga 2.0 Titanium",
+          "publisher": "Parabrisas",
+          "market": "AR",
+          "published": "2017-04-04",
+          "access": "read",
+          "note": "Test of the Titanium. States no model year. Also names the SEL 4x2 and the SEL 4x4."
+        },
+        {
+          "stance": "context",
+          "url": "https://autoblog.com.ar/lanzamiento-ford-kuga-2017/",
+          "title": "Not opened",
+          "publisher": "Autoblog Argentina",
+          "market": "AR",
+          "published": null,
+          "access": "refused",
+          "note": "The address was guessed and refuses automated visits, so the page may not exist. Open it in a browser."
+        },
+        {
+          "stance": "context",
+          "url": "https://www.ford.com.ar/content/dam/Ford/website-assets/latam/ar/nameplate/Nuevo-Kuga/pdf/far-nuevo-kuga-ficha-tecnica.pdf",
+          "title": "Ficha técnica Nuevo Kuga (seen in search results as 'Noviembre2017')",
+          "publisher": "Ford",
+          "market": "AR",
+          "published": null,
+          "access": "refused",
+          "note": "Ford refuses automated visits. Open it in a browser and look for a printed model year."
+        }
+      ]
+    },
+    {
+      "id": "kuga-titanium-2017",
+      "source_id": "kuga-sheet-2016",
+      "trim": "TITANIUM",
+      "model_year": 2017,
+      "confidence": "low",
+      "rationale": "The sheet dates from December 2016 and the car went on sale days later. That makes 2017 likely, but a date of publication is not a model year. No page that could be read states a model year for this car.",
+      "uncertainties": [
+        "The year is an inference from dates.",
+        "The first cars may be model year 2016 or 2017."
+      ],
+      "evidence": [
+        {
+          "stance": "context",
+          "url": "https://www.megautos.com/nueva-ford-kuga-argentina/",
+          "title": "Ford renovó la Kuga en Argentina",
+          "publisher": "Mega Autos",
+          "market": "AR",
+          "published": "2016-12-20",
+          "access": "read",
+          "note": "Launch article that carried the sheet. Lists SEL, SEL 4x4 and Titanium 4x4 with 240 CV. No year in the text; only the names of its picture files say 2017."
+        },
+        {
+          "stance": "context",
+          "url": "https://parabrisas.perfil.com/noticias/test/2017-04-04-ford-kuga-2-0-titanium.phtml",
+          "title": "Ford Kuga 2.0 Titanium",
+          "publisher": "Parabrisas",
+          "market": "AR",
+          "published": "2017-04-04",
+          "access": "read",
+          "note": "Test of the Titanium. States no model year. Also names the SEL 4x2 and the SEL 4x4."
+        },
+        {
+          "stance": "context",
+          "url": "https://autoblog.com.ar/lanzamiento-ford-kuga-2017/",
+          "title": "Not opened",
+          "publisher": "Autoblog Argentina",
+          "market": "AR",
+          "published": null,
+          "access": "refused",
+          "note": "The address was guessed and refuses automated visits, so the page may not exist. Open it in a browser."
+        },
+        {
+          "stance": "context",
+          "url": "https://www.ford.com.ar/content/dam/Ford/website-assets/latam/ar/nameplate/Nuevo-Kuga/pdf/far-nuevo-kuga-ficha-tecnica.pdf",
+          "title": "Ficha técnica Nuevo Kuga (seen in search results as 'Noviembre2017')",
+          "publisher": "Ford",
+          "market": "AR",
+          "published": null,
+          "access": "refused",
+          "note": "Ford refuses automated visits. Open it in a browser and look for a printed model year."
+        }
+      ]
+    },
+    {
+      "id": "kuga-titanium-2018",
+      "source_id": "kuga-sheet-2016",
+      "trim": "TITANIUM",
+      "model_year": 2018,
+      "confidence": "low",
+      "rationale": "A data sheet published in Argentina in May 2018 is labelled 'Ford Kuga Titanium (2018)'. It gives the same engine, 240 CV, 360 Nm, six-speed automatic, all-wheel drive, size and boot (456 and 1653 litres) as Ford's sheet of December 2016.",
+      "uncertainties": [
+        "Only one source gives the year, and it may be the year of publication.",
+        "Ford's sheet is older than the cars it would describe here.",
+        "Ford's own sheet of November 2017 could not be opened. It would be better evidence for 2018 cars.",
+        "The label covers only the Titanium, not the SEL."
+      ],
+      "evidence": [
+        {
+          "stance": "supports",
+          "url": "https://www.monkeymotor.net/2018/05/ficha-tecnica-ford-kuga-titanium-2018.html",
+          "title": "Ficha Técnica: Ford Kuga Titanium (2018)",
+          "publisher": "Monkey Motor",
+          "market": "AR",
+          "published": "2018-05-12",
+          "access": "read",
+          "quote": "Ficha Técnica: Ford Kuga Titanium (2018)"
+        },
+        {
+          "stance": "context",
+          "url": "https://www.megautos.com/nueva-ford-kuga-argentina/",
+          "title": "Ford renovó la Kuga en Argentina",
+          "publisher": "Mega Autos",
+          "market": "AR",
+          "published": "2016-12-20",
+          "access": "read",
+          "note": "Launch article that carried the sheet. Lists SEL, SEL 4x4 and Titanium 4x4 with 240 CV. No year in the text; only the names of its picture files say 2017."
+        },
+        {
+          "stance": "context",
+          "url": "https://www.ford.com.ar/content/dam/Ford/website-assets/latam/ar/nameplate/Nuevo-Kuga/pdf/far-nuevo-kuga-ficha-tecnica.pdf",
+          "title": "Ficha técnica Nuevo Kuga (seen in search results as 'Noviembre2017')",
+          "publisher": "Ford",
+          "market": "AR",
+          "published": null,
+          "access": "refused",
+          "note": "Ford refuses automated visits. Open it in a browser and look for a printed model year."
+        },
+        {
+          "stance": "context",
+          "url": "https://www.ford.com.ar/content/dam/Ford/website-assets/latam/ar/nameplate/Nuevo-Kuga/pdf/far-kuga-2019-ficha-tecnica.pdf",
+          "title": "Ficha técnica Kuga 2019",
+          "publisher": "Ford",
+          "market": "AR",
+          "published": null,
+          "access": "refused",
+          "note": "Ford refuses automated visits. Shows whether the figures changed for 2019."
+        }
+      ]
+    },
+    {
+      "id": "passat-highline-2017",
+      "source_id": "passat-sheet-2017",
+      "trim": "Highline",
+      "model_year": 2017,
+      "confidence": "low",
+      "rationale": "The sheet dates from the launch of March 2017. Three launch articles agree on the version, 220 CV, the DSG gearbox, 6.7 s and 246 km/h, but none states a model year. One article is titled 'Volkswagen Passat 2017' in search results. Its site refuses automated visits, so it was not read and does not count as evidence.",
+      "uncertainties": [
+        "No readable page states the model year.",
+        "The engine torque range differs: the sheet and Motor Magazine say up to 4400 rpm, 16 Válvulas and Parabrisas up to 4000 rpm."
+      ],
+      "evidence": [
+        {
+          "stance": "context",
+          "url": "https://autoblog.com.ar/lanzamiento-volkswagen-passat-2017/",
+          "title": "Lanzamiento: Volkswagen Passat 2017",
+          "publisher": "Autoblog Argentina",
+          "market": "AR",
+          "published": null,
+          "access": "refused",
+          "note": "Title as shown in search results. Open it in a browser: if the page says 'Passat 2017', it can support this mapping."
+        },
+        {
+          "stance": "context",
+          "url": "https://motormagazine.com.ar/lanzamiento-nuevo-volkswagen-passat-en-argentina/",
+          "title": "Lanzamiento: Nuevo Volkswagen Passat en Argentina",
+          "publisher": "Motor Magazine",
+          "market": "AR",
+          "published": "2017-03-27",
+          "access": "read",
+          "note": "Single version, Highline 2.0 DSG 220 CV. The only 2017 is the date of the price."
+        },
+        {
+          "stance": "context",
+          "url": "https://www.16valvulas.com.ar/el-nuevo-passat-ya-se-encuentra-a-la-venta-en-argentina/",
+          "title": "El Nuevo Passat ya se encuentra a la venta en Argentina",
+          "publisher": "16 Válvulas",
+          "market": "AR",
+          "published": "2017-03-28",
+          "access": "read",
+          "note": "States no model year."
+        },
+        {
+          "stance": "context",
+          "url": "https://parabrisas.perfil.com/noticias/noticias/2017-03-28-llego-el-nuevo-volkswagen-passat.phtml",
+          "title": "Llegó el nuevo Volkswagen Passat",
+          "publisher": "Parabrisas",
+          "market": "AR",
+          "published": "2017-03-28",
+          "access": "read",
+          "note": "States no model year."
+        },
+        {
+          "stance": "context",
+          "url": "https://autotest.com.ar/pruebas/volkswagen-passat-2-0-tsi-highline/",
+          "title": "Volkswagen Passat 2.0 TSI Highline",
+          "publisher": "Auto Test",
+          "market": "AR",
+          "published": "2017-05-13",
+          "access": "read",
+          "note": "States no model year."
+        }
+      ]
+    },
+    {
+      "id": "territory-sel-2020",
+      "source_id": "territory-sheet-2020",
+      "trim": "SEL",
+      "model_year": 2020,
+      "confidence": "low",
+      "rationale": "The sheet comes from the launch of August 2020. No page that could be read states a model year for this car.",
+      "uncertainties": [
+        "The year is an inference from dates.",
+        "Cars sold from August 2020 may be model year 2020 or 2021."
+      ],
+      "evidence": [
+        {
+          "stance": "context",
+          "url": "https://www.megautos.com/ford-territory-argentina-precio/",
+          "title": "Llegó el Ford Territory a Argentina",
+          "publisher": "Mega Autos",
+          "market": "AR",
+          "published": "2020-08-07",
+          "access": "read",
+          "note": "Launch article that carried the sheet. SEL and Titanium. States no model year."
+        },
+        {
+          "stance": "context",
+          "url": "https://www.16valvulas.com.ar/ford-territory-lanzamiento-en-argentina-desde-us-41-600/",
+          "title": "Ford Territory: Lanzamiento en Argentina, desde u$s 41.600",
+          "publisher": "16 Válvulas",
+          "market": "AR",
+          "published": "2020-08-07",
+          "access": "read",
+          "note": "States no model year."
+        },
+        {
+          "stance": "context",
+          "url": "https://www.ford.com.ar/content/dam/Ford/website-assets/latam/ar/nameplate/territory/brochure/far-ficha-tecnica-territory-julio-2022.pdf",
+          "title": "Ficha técnica Territory, julio 2022",
+          "publisher": "Ford",
+          "market": "AR",
+          "published": null,
+          "access": "refused",
+          "note": "Ford refuses automated visits. Open it in a browser and look for a printed model year. A date in the file name is not one."
+        }
+      ]
+    },
+    {
+      "id": "territory-titanium-2020",
+      "source_id": "territory-sheet-2020",
+      "trim": "TITANIUM",
+      "model_year": 2020,
+      "confidence": "low",
+      "rationale": "The sheet comes from the launch of August 2020. No page that could be read states a model year for this car.",
+      "uncertainties": [
+        "The year is an inference from dates.",
+        "Cars sold from August 2020 may be model year 2020 or 2021."
+      ],
+      "evidence": [
+        {
+          "stance": "context",
+          "url": "https://www.megautos.com/ford-territory-argentina-precio/",
+          "title": "Llegó el Ford Territory a Argentina",
+          "publisher": "Mega Autos",
+          "market": "AR",
+          "published": "2020-08-07",
+          "access": "read",
+          "note": "Launch article that carried the sheet. SEL and Titanium. States no model year."
+        },
+        {
+          "stance": "context",
+          "url": "https://www.16valvulas.com.ar/ford-territory-lanzamiento-en-argentina-desde-us-41-600/",
+          "title": "Ford Territory: Lanzamiento en Argentina, desde u$s 41.600",
+          "publisher": "16 Válvulas",
+          "market": "AR",
+          "published": "2020-08-07",
+          "access": "read",
+          "note": "States no model year."
+        },
+        {
+          "stance": "context",
+          "url": "https://www.ford.com.ar/content/dam/Ford/website-assets/latam/ar/nameplate/territory/brochure/far-ficha-tecnica-territory-julio-2022.pdf",
+          "title": "Ficha técnica Territory, julio 2022",
+          "publisher": "Ford",
+          "market": "AR",
+          "published": null,
+          "access": "refused",
+          "note": "Ford refuses automated visits. Open it in a browser and look for a printed model year. A date in the file name is not one."
+        }
+      ]
+    },
+    {
+      "id": "territory-sel-2021",
+      "source_id": "territory-sheet-2020",
+      "trim": "SEL",
+      "model_year": 2021,
+      "confidence": "low",
+      "rationale": "The project looks for 2021 and 2022 cars. The sheet of August 2020 may still describe them: the first generation stayed on sale. No page that could be read states a model year for this car.",
+      "uncertainties": [
+        "Nothing that could be read says that the 2020 sheet applies to 2021 cars.",
+        "Equipment may have changed. Ford has a sheet of July 2022 that could not be opened.",
+        "No test of the SEL was found, only of the Titanium."
+      ],
+      "evidence": [
+        {
+          "stance": "context",
+          "url": "https://www.megautos.com/ford-territory-argentina-precio/",
+          "title": "Llegó el Ford Territory a Argentina",
+          "publisher": "Mega Autos",
+          "market": "AR",
+          "published": "2020-08-07",
+          "access": "read",
+          "note": "Launch article that carried the sheet. SEL and Titanium. States no model year."
+        },
+        {
+          "stance": "context",
+          "url": "https://www.16valvulas.com.ar/ford-territory-lanzamiento-en-argentina-desde-us-41-600/",
+          "title": "Ford Territory: Lanzamiento en Argentina, desde u$s 41.600",
+          "publisher": "16 Válvulas",
+          "market": "AR",
+          "published": "2020-08-07",
+          "access": "read",
+          "note": "States no model year."
+        },
+        {
+          "stance": "context",
+          "url": "https://www.ford.com.ar/content/dam/Ford/website-assets/latam/ar/nameplate/territory/brochure/far-ficha-tecnica-territory-julio-2022.pdf",
+          "title": "Ficha técnica Territory, julio 2022",
+          "publisher": "Ford",
+          "market": "AR",
+          "published": null,
+          "access": "refused",
+          "note": "Ford refuses automated visits. Open it in a browser and look for a printed model year. A date in the file name is not one."
+        }
+      ]
+    },
+    {
+      "id": "territory-titanium-2021",
+      "source_id": "territory-sheet-2020",
+      "trim": "TITANIUM",
+      "model_year": 2021,
+      "confidence": "low",
+      "rationale": "The project looks for 2021 and 2022 cars. The sheet of August 2020 may still describe them: the first generation stayed on sale. No page that could be read states a model year for this car.",
+      "uncertainties": [
+        "Nothing that could be read says that the 2020 sheet applies to 2021 cars.",
+        "Equipment may have changed. Ford has a sheet of July 2022 that could not be opened."
+      ],
+      "evidence": [
+        {
+          "stance": "context",
+          "url": "https://autotest.com.ar/pruebas/test-drive-ford-territory-titanium/",
+          "title": "Ford Territory Titanium 1.5T AT8 Test Drive",
+          "publisher": "Auto Test",
+          "market": "AR",
+          "published": "2022-01-05",
+          "access": "read",
+          "note": "Same power, size (4580 x 1936 x 1674 mm) and boot (420 l) as the sheet, so the car had not changed by then. States no model year, and says torque peaks up to 4400 rpm where the sheet says 4000."
+        },
+        {
+          "stance": "context",
+          "url": "https://www.megautos.com/ford-territory-argentina-precio/",
+          "title": "Llegó el Ford Territory a Argentina",
+          "publisher": "Mega Autos",
+          "market": "AR",
+          "published": "2020-08-07",
+          "access": "read",
+          "note": "Launch article that carried the sheet. SEL and Titanium. States no model year."
+        },
+        {
+          "stance": "context",
+          "url": "https://www.16valvulas.com.ar/ford-territory-lanzamiento-en-argentina-desde-us-41-600/",
+          "title": "Ford Territory: Lanzamiento en Argentina, desde u$s 41.600",
+          "publisher": "16 Válvulas",
+          "market": "AR",
+          "published": "2020-08-07",
+          "access": "read",
+          "note": "States no model year."
+        },
+        {
+          "stance": "context",
+          "url": "https://www.ford.com.ar/content/dam/Ford/website-assets/latam/ar/nameplate/territory/brochure/far-ficha-tecnica-territory-julio-2022.pdf",
+          "title": "Ficha técnica Territory, julio 2022",
+          "publisher": "Ford",
+          "market": "AR",
+          "published": null,
+          "access": "refused",
+          "note": "Ford refuses automated visits. Open it in a browser and look for a printed model year. A date in the file name is not one."
+        }
+      ]
+    }
+  ]
+}

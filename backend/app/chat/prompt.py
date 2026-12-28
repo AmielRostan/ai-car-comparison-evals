@@ -40,7 +40,7 @@ def build_messages(
         {
             "id": item.id,
             "dato": item.label,
-            "valor": item.claims[0].value,
+            "valor": item.claims[0].stated,
             "vehiculos": describe_variants(retrieval.variants(item.variant_ids)),
         }
         for item in retrieval.of_kind("fact")

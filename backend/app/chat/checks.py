@@ -10,6 +10,7 @@ from collections.abc import Callable, Hashable, Iterable
 
 from pydantic import BaseModel, ConfigDict, ValidationError
 
+from app.chat import vehicles
 from app.chat import vocabulary as vocab
 from app.chat.retrieval import Retrieval
 from app.chat.vocabulary import Token
@@ -112,6 +113,26 @@ def _consistent(
     return reads(tokens, mentions, 1) or reads(tokens[::-1], mentions[::-1], -1)
 
 
+def _without_conditions(text: str, cited: list[Evidence]) -> tuple[str, list[str]]:
+    """Require each measurement condition right after its value, then take it out of the text.
+
+    What is left is checked as usual, so "sin espejos" is not read as a denial.
+    """
+    problems, spans = [], []
+    for claim in (claim for item in cited for claim in item.claims if claim.condition):
+        condition = re.escape(vocab.normalize(claim.condition))
+        value = re.escape(vocab.normalize(claim.value))
+        # No digit in between: the condition must not belong to another value.
+        found = re.search(rf"{value}[^\d;]{{0,40}}?({condition})", text)
+        if found:
+            spans.append(found.span(1))
+        else:
+            problems.append(f"omite la condición de medición de {claim.value} ({claim.condition})")
+    for start, end in spans:
+        text = text[:start] + " " * (end - start) + text[end:]
+    return text, problems
+
+
 def check_statement(
     statement: ModelStatement, retrieval: Retrieval, closed_vocabulary: bool = True
 ) -> list[str]:
@@ -125,21 +146,20 @@ def check_statement(
     if not statement.evidence_ids:
         return ["no cita evidencia"]
 
-    text = vocab.normalize(statement.text)
-    problems = []
+    cited = [facts[i] for i in dict.fromkeys(statement.evidence_ids)]
+    text, problems = _without_conditions(vehicles.canonical(statement.text), cited)
     if NOT_SPANISH.search(text):
         problems.append("no está escrita solo en español")
     if found := JUDGMENTS.search(text):
         problems.append(f"compara, opina o juzga ({found[0].strip()!r})")
     if found := SPELLED_NUMBERS.search(text):
         problems.append(f"escribe un número con letras ({found[0]!r})")
-    cited = [facts[i] for i in dict.fromkeys(statement.evidence_ids)]
     allowed = [item.label for item in cited] + [c.value for item in cited for c in item.claims]
     allowed += [f"{v.make} {v.label}" for v in retrieval.catalog]
     if closed_vocabulary and (extra := unknown_words(text, allowed)):
         problems.append(f"{UNKNOWN_WORDS}: {', '.join(extra[:3])}")
     support = {item.id: tokens_of(item) for item in cited}
-    tokens = vocab.find_tokens(text)
+    tokens = vocab.find_tokens(vehicles.blank_trims(text, retrieval.catalog))
 
     def backing(token: Token) -> list[Evidence]:
         return [item for item in cited if any(token.matches(t) for t in support[item.id])]
@@ -149,7 +169,12 @@ def check_statement(
             shown = token.term or f"{vocab.format_number(token.number)} {token.unit or ''}".strip()
             problems.append(f"afirma un valor que no está en la evidencia citada: {shown}")
     for item in cited:
-        if not all(any(t.matches(token) for token in tokens) for t in support[item.id][:1]):
+        given = (
+            all(any(t.matches(token) for token in tokens) for t in support[item.id][:1])
+            if support[item.id]
+            else vocab.normalize(item.claims[0].value) in text  # such as "automática"
+        )
+        if not given:
             problems.append(f"cita {item.id} pero no da su valor ({item.claims[0].value})")
     # Only an absence the source itself states, such as "sin 4MOTION", may be negated.
     absences = sum(1 for token in tokens if (token.term or "").startswith("no "))
@@ -158,11 +183,13 @@ def check_statement(
     if problems:
         return problems
 
-    models = {variant.id: variant.model for variant in retrieval.catalog}
+    models = {v.id: (v.model, v.model_year) for v in retrieval.catalog}
     asked = retrieval.variants(retrieval.request.variant_ids)
     # "el Highline" alone means the one asked about; next to a model, any that we hold.
-    names_model = any(re.search(vocab.model_pattern(m), text) for m in set(models.values()))
-    mentions = vocab.find_mentions(text, retrieval.catalog if names_model else asked)
+    names_model = bool(vehicles.find_models(text, retrieval.catalog))
+    mentions = vehicles.find_mentions(
+        text, retrieval.catalog if names_model else asked, trim_alone=not names_model
+    )
     if any(not mention.variant_ids for mention in mentions):
         problems.append("nombra una versión que no existe en la evidencia")
     for year, model in vocab.find_years(text, retrieval.catalog):
@@ -170,7 +197,7 @@ def check_statement(
             problems.append(f"nombra un año sin evidencia: {year}")
 
     def covers(item: Evidence) -> set[int]:
-        # A source that names no trim speaks about the model as a whole.
+        # A source that names no trim speaks about the model of that year as a whole.
         if item.claims[0].names_no_trim:
             return {i for i, model in models.items() if model == models[item.variant_ids[0]]}
         return set(item.variant_ids)
@@ -184,6 +211,9 @@ def check_statement(
     else:
         wanted = set(retrieval.request.variant_ids)
         fits = all(wanted <= set().union(*(covers(i) for i in backing(t))) for t in tokens)
+    # A value without a number or known term cannot be paired, so it must hold for every vehicle.
+    named = set().union(*(m.variant_ids for m in mentions)) or set(retrieval.request.variant_ids)
+    fits = fits and all(named <= covers(item) for item in cited if not support[item.id])
     if not fits:
         problems.append("no queda claro a qué versión corresponde cada valor, o está mal asignado")
 

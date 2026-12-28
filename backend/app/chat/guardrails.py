@@ -17,7 +17,8 @@ from app.chat.notes import Note
 from app.chat.retrieval import Retrieval
 from app.schemas.chat import ChatResponse, Evidence, EvidenceClaim
 from app.ingestion.documents import PROFILES
-from app.wording import SPANISH_WORDING, strip_invisible
+from app.research.documents import DOCUMENTS
+from app.wording import MEASUREMENT_CONDITIONS, SPANISH_WORDING, strip_invisible
 
 logger = logging.getLogger("app.guardrails")
 
@@ -151,17 +152,21 @@ def question_note(category: Category) -> Note:
 
 # Titles written in our own code for the documents we support. Titles in the database are never
 # reviewed by anyone, so they are not shown.
-KNOWN_TITLES = {profile.file_name: profile.title for profile in PROFILES}
+KNOWN_TITLES = {document.file_name: document.title for document in (*PROFILES, *DOCUMENTS)}
 _NUMBER = vocab.NUMBER
 # The only forms the server itself gives to a value. Anything else is raw text from a document.
 VALUE_FORMS = re.compile(
     rf"{_NUMBER}(?: (?:CV|Nm|km/h|mm|cm³|l|s|L/100 km|cilindros|asientos))?"
-    rf"(?: \({_NUMBER} kgfm en la ficha\))?|{_NUMBER} a {_NUMBER} rpm"
+    rf"(?: \({_NUMBER} kgfm en la ficha\))?|{_NUMBER}(?: a {_NUMBER})? rpm"
 )
 
 
 def _is_known_value(value: str) -> bool:
     return not value or value in SPANISH_WORDING.values() or bool(VALUE_FORMS.fullmatch(value))
+
+
+def _is_known_condition(condition: str | None) -> bool:
+    return condition is None or condition in MEASUREMENT_CONDITIONS.values()
 
 
 def _safe_title(claim: EvidenceClaim, files: dict[int, str]) -> EvidenceClaim:
@@ -177,7 +182,10 @@ def screen_evidence(retrieval: Retrieval) -> tuple[Retrieval, list[Note], int]:
     notes: list[Note] = []
     titles: set[int] = set()
     for item in retrieval.evidence:
-        if not all(_is_known_value(claim.value) for claim in item.claims):
+        if not all(
+            _is_known_value(claim.value) and _is_known_condition(claim.condition)
+            for claim in item.claims
+        ):
             vehicles = vocab.describe_variants(retrieval.variants(item.variant_ids))
             notes.append(
                 Note(

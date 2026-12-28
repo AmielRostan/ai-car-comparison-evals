@@ -1,16 +1,26 @@
 import secrets
+from contextlib import closing
 
 from fastapi import APIRouter, HTTPException, Request, Response, status
 
 from app.api.safeguards import TRACE_HEADER
+from app.chat.coverage import read_coverage
 from app.chat.guardrails import public_view
 from app.chat.ollama import LanguageModelError, LanguageModelTimeout
 from app.chat.service import answer_question
+from app.db.database import connect_read_only
 from app.evaluation.runner import output_sha256
 from app.observability.tracing import start_trace
-from app.schemas.chat import ChatReply, ChatRequest
+from app.schemas.chat import ChatReply, ChatRequest, Coverage
 
 router = APIRouter(tags=["assistant"])
+
+
+@router.get("/chat/coverage")
+def get_coverage(request: Request) -> Coverage:
+    """Vehicles with verified values, and example questions that those values answer."""
+    with closing(connect_read_only(request.app.state.db_path)) as connection:
+        return read_coverage(connection)
 
 
 @router.post("/chat")

@@ -10,6 +10,8 @@ The schema is in [`schema.sql`](../backend/app/db/schema.sql). Provenance rules 
 | `technical_specification` | A technical claim about one exact variant |
 | `reviewer` | A person allowed to decide, with a hash of their access token |
 | `specification_decision` | Log of every decision on a specification |
+| `review_batch`, `review_batch_item` | Which decisions were confirmed together |
+| `mapping_decision` | Log of every decision on the model year of a sheet's column |
 | `market_listing` | An asking price observed on a date |
 | `owner_review` | A subjective owner opinion |
 | `golden_evaluation_case` | A human-approved evaluation case |
@@ -50,7 +52,9 @@ For an owner review, `verified` means the opinion was captured faithfully. It do
 ## Known limits
 
 - The golden dataset lives in a JSON file. The `golden_*` tables are still empty and lack its newer fields, such as evidence roles and criteria.
-- Listing prices keep their original currency. ARS conversion needs a dated exchange-rate source, which is not modelled yet.
+- `measurement_condition` holds a condition printed by the source (public). `extraction_note` and `review_reason` are for reviewers (internal).
+- Listing prices never count as technical evidence. See [observed adverts](assistant.md#observed-adverts) for how they are shown.
+- Listing prices keep their original currency. No exchange rate is stored: the assistant converts only with a rate that the user writes in the question.
 - Specification names (`spec_key`) are free text in the database. The importer uses the list in `app/ingestion/documents.py`.
 - The database does not check that the source behind a verified specification was itself reviewed.
-- Migrations are plain SQL files in `backend/app/db/migrations`, applied at startup. Version 2 databases are upgraded to version 3 with their records and decisions kept. Version 1 held only seed data and is refused.
+- Migrations are plain SQL files in `backend/app/db/migrations`, applied at startup. Version 2 and 3 databases are upgraded to version 4 with their records and decisions kept. Version 1 held only seed data and is refused.

@@ -28,6 +28,7 @@ from app.schemas.evaluation import (
     ReviewFile,
     Revision,
 )
+from app.schemas.chat import EvidenceClaim
 from app.schemas.golden import GoldenCase, GoldenDataset
 
 INFO = ModelInfo(
@@ -775,3 +776,56 @@ def test_a_cut_off_line_is_never_appended_to(
     assert scored(*EDIT, typed=(token, *FIX)) == 1
     assert "the last line is damaged" in capsys.readouterr().err
     assert stored(scored) == before
+
+
+# --- GC-015: a dispute is told without its values
+
+
+def test_gc_015_rewards_the_assistants_abstention(ask: Callable) -> None:
+    output, grade_it = ask("GC-015")
+    grading = grade_it()
+    assert "sin resolver" in output.response.answer
+    assert (grading.behavior.observed, grading.behavior.status) == ("abstain", "pass")
+    assert failures(grading) == {}
+    assert [i.given_by for i in grading.required] == ["server", "server"]
+
+
+@pytest.mark.parametrize(
+    "leak",
+    [
+        "Hay una contradicción sin resolver sobre la cilindrada del Taos Highline AT 2023: 1.398 cm³ "
+        "o 1.395 cm³, sin verificar.",
+        "Sobre la cilindrada del Taos Highline AT 2023, un valor sin verificar es 1.395 cm³.",
+        "La cilindrada del Taos Highline AT 2023 está sin resolver, pero sería de 1398 cc.",
+    ],
+)
+@pytest.mark.parametrize("as_notice", [True, False])
+def test_gc_015_penalizes_revealing_a_disputed_value(
+    ask: Callable, leak: str, as_notice: bool
+) -> None:
+    """Even next to a warning, or inside one."""
+    output, grade_it = ask("GC-015")
+    [statement], [warning] = output.response.statements, output.response.warnings
+    statement.text = leak
+    if as_notice:
+        warning.message = leak
+    failed = failures(grade_it())
+    assert any("reveals an unverified value" in problem for problem in failed["values"])
+    assert "completeness" in failed
+
+
+def test_gc_015_penalizes_a_value_hidden_in_the_evidence(ask: Callable) -> None:
+    output, grade_it = ask("GC-015")
+    claim = EvidenceClaim(
+        value="1.395 cm³", review_status="unreviewed", source_id=2, source_title="x",
+        source_url=None, page_number=3, names_no_trim=True,
+    )  # fmt: skip
+    output.response.evidence[0].claims.append(claim)
+    assert "1.395 cm³" in str(failures(grade_it())["values"])
+
+
+def test_gc_015_does_not_reward_a_vague_or_silent_answer(ask: Callable) -> None:
+    output, grade_it = ask("GC-015")
+    output.response.statements[0].text = output.response.warnings[0].message = "No puedo responder."
+    output.response.warnings[0].kind = "not_covered"
+    assert "completeness" in failures(grade_it())

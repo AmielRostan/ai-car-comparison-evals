@@ -85,6 +85,9 @@ def test_only_vehicle_models_are_seeded(connection: sqlite3.Connection) -> None:
         "human_judgment": 0,
         "reviewer": 0,
         "specification_decision": 0,
+        "mapping_decision": 0,
+        "review_batch": 0,
+        "review_batch_item": 0,
     }
 
 

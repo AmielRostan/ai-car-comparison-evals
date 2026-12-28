@@ -27,7 +27,8 @@ class ExtractedSpec:
     page: int | None = None
     locator: str | None = None
     excerpt: str | None = None
-    note: str | None = None
+    note: str | None = None  # for the reviewer only
+    condition: str | None = None  # printed by the source, a key of MEASUREMENT_CONDITIONS
 
 
 @dataclass(frozen=True)
@@ -57,6 +58,8 @@ def assign_to_columns(centres: list[float], edges: tuple[float, ...]) -> list[in
     is centred on the columns it covers. Every column must be covered once.
     """
     columns = len(edges) - 1
+    if columns == 1 and len(centres) == 1:
+        return [0]  # nothing to tell apart, so alignment does not matter
     for cuts in combinations(range(1, columns), len(centres) - 1):
         bounds = (0, *cuts, columns)
         spans = list(zip(bounds, bounds[1:], strict=False))

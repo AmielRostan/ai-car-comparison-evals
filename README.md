@@ -2,7 +2,7 @@
 
 An assistant that compares used cars sold in Argentina using only facts that a person has checked against the manufacturer's documents, plus the tools to measure how well it does that. Everything runs on one computer, with a local model through Ollama.
 
-**Status:** working local prototype. It has technical data for **two of the eleven planned models**: Volkswagen Tiguan Allspace 2018 and Taos 2023, three trims each. It has no listings, prices or owner reviews, and it is not deployed anywhere.
+**Status:** working local prototype. It has verified technical data for **four of the eleven planned models**: Volkswagen Tiguan Allspace 2018, Volkswagen Taos 2023, Honda CR-V 2016 and Chevrolet Captiva 2018. It also has 33 adverts observed on 25 December 2026, whose asking prices nobody has reviewed. It has no owner reviews, and it is not deployed anywhere.
 
 ![A comparison of two cars, with a citation for each value](docs/images/assistant.png)
 
@@ -214,10 +214,10 @@ More detail: [LLM judge](docs/llm-judge.md) and [Security](docs/security.md).
 
 ## Limitations
 
-- **Two models only.** The other nine are names and year ranges to search, with no technical data.
-- **Technical data only.** There are no live listings, prices or owner reviews, so it cannot say which car is a better buy or recommend one.
+- **Four models with technical data.** The other seven have none verified. Eight models have adverts; Tiguan Allspace, Taos and Accord have none.
+- **Adverts are a snapshot.** They are not refreshed, and nothing checks that a car is still for sale. The assistant can say which advert to look at first and why, but not whether a car is in good condition, reliable or cheap to run. See [observed adverts](docs/assistant.md#observed-adverts).
 - **Not ready for production.** It has no user accounts or rate limit, and is meant to run on your own computer.
-- **One reviewer.** One person has verified 78 of the 84 values. The other 6 are the engine displacement of the three Taos trims, where the brochure contradicts itself (1398 and 1395 cm³).
+- **One reviewer.** One person has made every decision: 134 of the 212 values are verified, 3 are rejected and 75 are still unreviewed (28 December 2026).
 - **Verified means "the document says so"**, not that the document is right. The Tiguan PDF comes from a press site, because no copy was found on Volkswagen's own site.
 - **Each question stands alone.** The assistant does not remember the conversation, and understands only the fields and wording that its rules cover.
 - **Speed depends on your computer**, and the first answer is slower while the model loads.
@@ -263,7 +263,7 @@ docs/             Guides
 
 | Topic | Guides |
 | --- | --- |
-| Data | [Scope](docs/scope.md), [data model](docs/data-model.md), [ingestion](docs/ingestion.md), [reviewing evidence](docs/review.md) |
+| Data | [Scope](docs/scope.md), [data model](docs/data-model.md), [ingestion](docs/ingestion.md), [reviewing evidence](docs/review.md), [market research](docs/market-research.md) |
 | Assistant | [Assistant](docs/assistant.md), [security](docs/security.md), [observability](docs/observability.md) |
 | Evaluation | [Golden dataset](docs/golden-dataset.md), [evaluation](docs/evaluation.md), [LLM judge](docs/llm-judge.md), [rubric](docs/evaluation-rubric.md) |
 

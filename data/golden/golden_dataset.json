@@ -1146,10 +1146,10 @@
           }
         }
       ],
-      "status": "draft",
-      "approved_by": null,
-      "approved_at": null,
-      "approved_content_sha256": null
+      "status": "approved",
+      "approved_by": "Amiel",
+      "approved_at": "2026-12-29T00:25:06+00:00",
+      "approved_content_sha256": "3bb9ffd3b6815547b2ee8ae930a33637d1a00f469c8f1e19f4d4752f92b9837f"
     },
     {
       "case_key": "GC-016",
